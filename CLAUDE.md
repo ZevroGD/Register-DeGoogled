@@ -36,7 +36,7 @@ Important architectural considerations:
 - Reuse existing services, middleware, selectors and established abstractions where appropriate.
 - Consider account boundaries, session isolation and data ownership when changing application logic.
 - Be particularly careful with asynchronous operations, lifecycle management, background tasks and persistent data.
-- Consider all supported platforms when changing shared application code.
+- This fork is Android-only. Treat Android as the sole supported and release target; do not add or maintain iOS, macOS, Windows, Linux, web or other platform support.
 
 Do not redesign established architecture simply because an installed skill or agent recommends a different pattern.
 
@@ -103,7 +103,7 @@ After making changes:
 - Run Flutter analysis where applicable.
 - Run formatting checks.
 - Verify that existing functionality remains intact.
-- Consider platform-specific behavior where relevant.
+- Verify Android-specific behavior, including supported Android versions, permissions, lifecycle and device compatibility.
 - Investigate test failures rather than suppressing them.
 
 Never claim that tests, analysis or builds passed unless they were actually executed successfully.
@@ -153,7 +153,7 @@ Rules:
 Additional Graphify guidance:
 
 - The graph's scope is set by `.graphifyignore` in the repository root. The git hooks rebuild the graph from the repository root, so without that file they pull in every folder. Change the scope there, never with a temporary ignore file.
-- The graph covers `lib/`, `test/`, `tool/`, first-party native code (Kotlin in `android/app/src/main/kotlin/`, Swift in `ios/` and `macos/`, the Linux and Windows runners), `pubspec.yaml`, `analysis_options.yaml`, the CI workflow, the Flatpak manifests, and the Markdown documentation (`docs/`, `README.md`, `CLAUDE.md`, `REFACTORING_REPORT.md`, `RELEASE_CHECKLIST.md`).
+- The graph covers `lib/`, `test/`, `tool/`, Android native code (Kotlin in `android/app/src/main/kotlin/`), `pubspec.yaml`, `analysis_options.yaml`, Android-related CI/build configuration, and the relevant Markdown documentation (`docs/`, `README.md`, `CLAUDE.md`, `REFACTORING_REPORT.md`, `RELEASE_CHECKLIST.md`). This fork targets Android only.
 - It does not represent the local package forks in `packages/` (they appear only as import nodes such as `package:built_redux/built_redux.dart`), generated files, Xcode project metadata, images, fonts, or the platform resources Graphify cannot parse (`AndroidManifest.xml`, `android/app/src/main/res/`, `Info.plist`, `*.entitlements`). `contract/public.openapi.yaml`, `firebase.json`, the `CMakeLists.txt` files and `web/index.html` are scanned but produce no nodes. Read those files directly.
 - Documentation is extracted structurally (one node per heading). There has been no LLM semantic pass, so do not expect inferred links from docs to code.
 - Never assume that a dependency or component is absent simply because it does not appear in the graph.
