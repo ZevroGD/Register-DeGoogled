@@ -33,11 +33,30 @@ jobs:
       - name: Check formatting
         run: dart format --output=none --set-exit-if-changed lib test tool
       - name: Analyze
-        run: flutter analyze
+        run: |
+          set +e
+          flutter analyze > analyze.txt 2>&1
+          code=$?
+          cat analyze.txt
+          if [ $code -ne 0 ]; then
+            msg=$(head -c 30000 analyze.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=flutter analyze::$msg"
+          fi
+          exit $code
       - name: Test
+        if: ${{ !cancelled() }}
         # The live notification-server contract tests skip themselves
         # without DR_NOTIFICATIONS_E2E_URL.
-        run: flutter test
+        run: |
+          set +e
+          flutter test --reporter failures-only > test.txt 2>&1
+          code=$?
+          tail -n 400 test.txt
+          if [ $code -ne 0 ]; then
+            msg=$(tail -c 30000 test.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=flutter test::$msg"
+          fi
+          exit $code
 
   android-debug:
     name: Android debug build
