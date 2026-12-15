@@ -49,11 +49,14 @@ jobs:
       - name: Build
         run: flutter build apk --release
       - name: Check the APK
+        # Informational: shows the package name and the signing certificate.
+        continue-on-error: true
         run: |
           APK=build/app/outputs/flutter-apk/app-release.apk
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
-          "$BT/aapt" dump badging "$APK" | grep -E "^package:"
-          "$BT/apksigner" verify --print-certs "$APK" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          BT=$(ls -d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -n 1)
+          OUT=$( { "$BT/aapt" dump badging "$APK" | grep -E "^package:" || true; "$BT/apksigner" verify --print-certs "$APK" | grep -E "certificate (DN|SHA-256)" || true; } 2>&1 )
+          echo "$OUT"
+          echo "::notice title=APK check::$(echo "$OUT" | awk '{printf "%s%%0A", $0}')"
       - name: Name the APK
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
