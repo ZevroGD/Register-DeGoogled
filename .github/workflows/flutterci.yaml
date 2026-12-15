@@ -53,7 +53,8 @@ jobs:
           code=$?
           tail -n 400 test.txt
           if [ $code -ne 0 ]; then
-            msg=$(tail -c 30000 test.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            { grep -n -E ' -[0-9]+: ' test.txt | grep -E '\[E\]' | head -n 40; grep -E 'Some tests failed|All tests passed' test.txt; grep -n -A18 -E '^\s*Expected:|EXCEPTION CAUGHT|Test failed' test.txt | head -n 160; } > test-failures.txt
+            msg=$(head -c 30000 test-failures.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
             echo "::error title=flutter test::$msg"
           fi
           exit $code

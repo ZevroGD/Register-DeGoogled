@@ -53,7 +53,7 @@ Future<void> _mountStudyData(
   StudyData data;
   try {
     data = await studyDataService.load(scope);
-  } on StudyDataUnreadable catch (error) {
+  } on StudyDataUnreadable {
     session.ensureCurrent();
     if (!quiet) showSnackBar(tr('error.savedDataUnreadable'));
     return;
