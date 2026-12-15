@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-
 /// The key of the saved login block that marks its account as signed out.
 ///
 /// The user signed out of the account but kept it on the device: its

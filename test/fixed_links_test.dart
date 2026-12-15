@@ -231,7 +231,6 @@ void main() {
 
       expect(browser.launches, isEmpty);
     });
-
   });
 
   group('places', () {

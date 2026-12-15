@@ -133,7 +133,6 @@ void main() {
         expect(find.byType(GlassPage), findsNothing);
       });
     }
-
   });
 
   group('network protocol', () {

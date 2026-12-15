@@ -161,8 +161,7 @@ class AndroidWidgetSnapshotService {
 
   void scheduleSync(AppState state, {String reason = 'state-change'}) {
     if (!state.loginState.loggedIn || state.settingsState.noDataSaving) {
-      unawaited(flush(state: state, reason: reason)
-          .catchError((Object _) {}));
+      unawaited(flush(state: state, reason: reason).catchError((Object _) {}));
       return;
     }
     _pendingState = state;

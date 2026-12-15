@@ -179,9 +179,9 @@ class Wrapper {
     if (!_appInForeground || _url == null) return Future<void>.value();
     return dio
         .get<dynamic>(
-      "${baseAddress}logout",
-      options: Options(extra: <String, Object?>{_serverLogoutExtra: true}),
-    )
+          "${baseAddress}logout",
+          options: Options(extra: <String, Object?>{_serverLogoutExtra: true}),
+        )
         .then<void>((_) {}, onError: (Object _) {});
   }
 

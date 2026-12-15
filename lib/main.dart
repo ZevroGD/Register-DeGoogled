@@ -223,7 +223,6 @@ Future<void> _initializeAfterFirstFrame({
   unawaited(startupTimeline.step(
       'p6_restore_preferences', () => _restoreUserPreferences(store)));
 
-
   onSchoolProxyUnavailable = _showSchoolProxyUnavailable;
 
   schoolNotifications.refresh = () async {
