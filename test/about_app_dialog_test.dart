@@ -1,8 +1,24 @@
+import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/about_app_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'privacy_ui_test.dart' show app;
+Widget app(Widget home,
+        {Brightness brightness = Brightness.light,
+        Locale locale = const Locale('de')}) =>
+    MaterialApp(
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate
+      ],
+      theme: ThemeData(brightness: brightness),
+      home: home,
+    );
 
 void main() {
   for (final size in [

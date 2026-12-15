@@ -45,6 +45,9 @@ jobs:
           exit $code
       - name: Test
         if: ${{ !cancelled() }}
+        # The reminder tests expect the time zone of the developers (Europe/Rome).
+        env:
+          TZ: Europe/Rome
         # The live notification-server contract tests skip themselves
         # without DR_NOTIFICATIONS_E2E_URL.
         run: |
