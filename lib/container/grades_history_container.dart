@@ -1,5 +1,4 @@
 import 'package:dr/actions/app_actions.dart';
-import 'package:dr/analytics_service.dart';
 import 'package:dr/app_clock.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/grades/grade_history.dart';
@@ -27,16 +26,7 @@ class GradesHistoryContainer extends StatelessWidget {
     );
   }
 
-  /// That the history was opened, in Legacy or in the new design.
-  static void logOpened() {
-    AnalyticsService.product
-        .event('tab_changed', {'feature': 'grades', 'tab_id': 'history'});
-    AnalyticsService.product.event(
-        'feature_action', {'feature': 'grades', 'action': 'change_view'});
-  }
-
   static void _showHistory(BuildContext context, AppState state) {
-    logOpened();
     final comparison = compareGradeSemesters(
       subjects: state.gradesState.subjects,
       currentSemester: Semester.second,

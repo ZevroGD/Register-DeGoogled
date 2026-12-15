@@ -44,43 +44,16 @@ const String _messagesCacheKey = 'messages';
 const String _absencesCacheKey = 'absences';
 const String _certificateCacheKey = 'certificate';
 
-/// The analytics feature of each kind of cached page, by the prefix of its key.
-const _cacheFeatures = {
-  'dashboard': 'homework',
-  'calendar': 'timetable',
-  'notifications': 'notifications',
-  'messages': 'messages',
-  'absences': 'absences',
-  'profile': 'register',
-  'certificate': 'register'
-};
-
 bool _isFresh(UtcDateTime? timestamp, Duration ttl) {
   if (timestamp == null) {
-    diagnostics.update('cache_hit', false);
     return false;
   }
   final age = realNow.difference(timestamp);
-  final fresh = !age.isNegative && age < ttl;
-  diagnostics.update('cache_hit', fresh);
-  if (fresh) {
-    diagnostics.update('data_source', 'cache');
-    diagnostics.safeLog('cache_hit');
-  }
-  return fresh;
+  return !age.isNegative && age < ttl;
 }
 
-bool _isRuntimeCacheFresh(String key, Duration ttl) {
-  final fresh = _isFresh(_runtimeCacheTimes[key], ttl);
-  final feature = _cacheFeatures[key.split(':').first];
-  if (fresh && feature != null) {
-    unawaited(AnalyticsService.product
-        .event('cache_result', {'feature': feature, 'result': 'hit'}));
-    unawaited(AnalyticsService.product.event(
-        'data_source_used', {'feature': feature, 'data_source': 'cache'}));
-  }
-  return fresh;
-}
+bool _isRuntimeCacheFresh(String key, Duration ttl) =>
+    _isFresh(_runtimeCacheTimes[key], ttl);
 
 /// Marks [key] fresh for the session that loaded it. A load that finishes
 /// after the app has switched account must not make the new account's cache
@@ -124,51 +97,11 @@ Future<void> _runCoalescedLoad(String key, Future<void> Function() load) async {
   }
 
   final future = Future<void>(() async {
-    final product = AnalyticsService.product;
-    final epoch = product.sessionEpoch;
-    final stopwatch = Stopwatch()..start();
-    final previousCacheTime = _runtimeCacheTimes[key];
-    final prefix = key.split(':').first;
-    final feature = _cacheFeatures[prefix];
-    if (feature != null) {
-      unawaited(product
-          .event('cache_result', {'feature': feature, 'result': 'miss'}));
-    }
-    diagnostics.update('cache_hit', false);
-    diagnostics.safeLog('cache_miss');
     try {
       await load();
-      if (feature != null && product.isSession(epoch)) {
-        unawaited(product.event('refresh_result', {
-          'feature': feature,
-          'result': _runtimeCacheTimes[key] != previousCacheTime
-              ? 'success'
-              : 'failed',
-          'data_source': wrapper.demoMode ? 'local' : 'remote',
-          'duration_bucket': AnalyticsSchema.duration(stopwatch.elapsed)
-        }));
-      }
     } on StaleSessionException {
-      // The account was left while loading: nothing to report or to retry.
+      // The account was left while loading: nothing to retry.
       return;
-    } catch (e, stack) {
-      if (feature != null && product.isSession(epoch)) {
-        unawaited(product.event('refresh_result', {
-          'feature': feature,
-          'result': 'failed',
-          'data_source': 'unknown',
-          'duration_bucket': AnalyticsSchema.duration(stopwatch.elapsed)
-        }));
-      }
-      diagnostics.report(
-          e,
-          stack,
-          e is ParseException || e is FormatException
-              ? DiagnosticError.parser
-              : key == _notificationsCacheKey
-                  ? DiagnosticError.notification
-                  : DiagnosticError.caught);
-      rethrow;
     }
   });
   _inFlightLoads[key] = future;

@@ -18,16 +18,12 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:dr/analytics_schema.dart';
-import 'package:dr/analytics_service.dart';
 import 'package:dr/app_clock.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/i18n/app_language.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/platform_adapter.dart';
-import 'package:dr/privacy_log.dart';
 import 'package:dr/reminders/local_reminder_assessments.dart';
 import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart';
@@ -177,47 +173,7 @@ extension CalendarSyncService on Never {
     // Completed whatever happens below: a later sync waits for it.
     try {
       await previous;
-      final product = AnalyticsService.product;
-      final epoch = product.sessionEpoch;
-      final stopwatch = Stopwatch()..start();
-      void reportResult(String result) {
-        if (!product.isSession(epoch)) return;
-        unawaited(product.event('calendar_sync_result', {
-          'result': result,
-          'duration_bucket': AnalyticsSchema.duration(stopwatch.elapsed)
-        }));
-        unawaited(product.event('sync_completed', {
-          'sync_type': 'calendar',
-          'result': result,
-          'duration_bucket': AnalyticsSchema.duration(stopwatch.elapsed)
-        }));
-      }
-
-      unawaited(AnalyticsService.product
-          .event('sync_started', {'sync_type': 'calendar'}));
-      try {
-        diagnostics.values({
-          'background_task': 'sync',
-          'sync_running': true,
-          'operation': 'sync'
-        });
-        diagnostics.safeLog('sync_started');
-        try {
-          final result = await operation();
-          diagnostics.update(
-              'last_sync_result', result == false ? 'partial' : 'success');
-          diagnostics.safeLog('sync_completed');
-          reportResult(result == false ? 'partial' : 'success');
-          return result;
-        } catch (e, stack) {
-          diagnostics.update('last_sync_result', 'failed');
-          reportResult('failed');
-          diagnostics.report(e, stack, DiagnosticError.background);
-          rethrow;
-        }
-      } finally {
-        diagnostics.values({'sync_running': false, 'background_task': 'none'});
-      }
+      return await operation();
     } finally {
       done.complete();
     }
@@ -321,10 +277,8 @@ extension CalendarSyncService on Never {
       try {
         await _deleteEvent(entry.value.eventId);
         updatedRecords.remove(entry.key);
-      } catch (e, trace) {
-        diagnostics.report(e, trace, DiagnosticError.background);
+      } catch (_) {
         success = false;
-        privacyLog('technical_operation');
       }
     }
 
@@ -385,10 +339,8 @@ extension CalendarSyncService on Never {
           calendarId: calendarId,
           fingerprint: item.fingerprint,
         );
-      } catch (e, trace) {
-        diagnostics.report(e, trace, DiagnosticError.background);
+      } catch (_) {
         success = false;
-        privacyLog('technical_operation');
       }
     }
 
@@ -434,11 +386,9 @@ extension CalendarSyncService on Never {
     for (final entry in records.entries) {
       try {
         await _deleteEvent(entry.value.eventId);
-      } catch (e, trace) {
-        diagnostics.report(e, trace, DiagnosticError.background);
+      } catch (_) {
         success = false;
         remaining[entry.key] = entry.value;
-        privacyLog('technical_operation');
       }
     }
 
@@ -734,16 +684,8 @@ extension CalendarSyncService on Never {
       return requestPermissionOverride!();
     }
 
-    final product = AnalyticsService.product;
-    final epoch = product.sessionEpoch;
     final granted = await _calendarSyncMethodChannel
         .invokeMethod<bool>('requestCalendarPermission');
-    if (product.isSession(epoch)) {
-      unawaited(product.event('permission_result', {
-        'permission_type': 'calendar',
-        'result': granted == true ? 'granted' : 'denied'
-      }));
-    }
     return granted ?? false;
   }
 
@@ -796,7 +738,6 @@ extension CalendarSyncService on Never {
       if (calendars.any((calendar) => calendar.id == preferredCalendarId)) {
         return preferredCalendarId;
       }
-      privacyLog('technical_operation');
       return null;
     }
     return _getDefaultCalendarId();
@@ -861,9 +802,7 @@ extension CalendarSyncService on Never {
               <String, Object>{'calendarId': calendarId, 'eventIds': eventIds},
             );
       return existing?.toSet();
-    } catch (e, trace) {
-      diagnostics.report(e, trace, DiagnosticError.background);
-      privacyLog('technical_operation');
+    } catch (_) {
       return null;
     }
   }
@@ -894,9 +833,7 @@ extension CalendarSyncService on Never {
         records[record.syncKey] = record;
       }
       return records;
-    } catch (e, trace) {
-      diagnostics.report(e, trace, DiagnosticError.storage);
-      privacyLog('technical_operation');
+    } catch (_) {
       return <String, CalendarSyncRecord>{};
     }
   }

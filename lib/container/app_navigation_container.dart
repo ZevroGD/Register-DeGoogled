@@ -20,7 +20,6 @@ import 'package:dr/app_state.dart';
 import 'package:dr/container/active_account_container.dart';
 import 'package:dr/container/profile_menu_container.dart';
 import 'package:dr/dashboard_events.dart';
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/main.dart';
 import 'package:dr/middleware/middleware.dart';
 import 'package:dr/profile_picture.dart';
@@ -90,7 +89,6 @@ class AppNavigationContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    diagnostics.screen(current.name);
     return ValueListenableBuilder<int>(
       valueListenable: openProfileShellPages,
       builder: (context, profilePages, _) =>

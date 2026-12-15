@@ -72,14 +72,11 @@ Future<void> _archiveMessage(
     // Reload the server labels so restored messages return to their original folder.
     try {
       await api.actions.messagesActions.load();
-    } catch (e, stack) {
-      diagnostics.report(e, stack, DiagnosticError.http);
-    }
+    } catch (_) {}
   } on StaleSessionException {
     rethrow;
-  } catch (e, stack) {
+  } catch (_) {
     await api.actions.messagesActions.archiveMessageFailed(action.payload);
-    diagnostics.report(e, stack, DiagnosticError.http);
     showSnackBar(tr(failureKey));
   }
 }
@@ -135,8 +132,6 @@ Future<void> _replyMessage(
       acceptEmptyResponse: true,
     );
     if (!_replyAccepted(response)) {
-      diagnostics.report(const FormatException('Reply not acknowledged'),
-          StackTrace.current, DiagnosticError.http);
       if (identical(wrapper, session)) showSnackBar(tr('messages.replyFailed'));
       return;
     }
@@ -150,8 +145,7 @@ Future<void> _replyMessage(
     }
     await api.actions.messagesActions.repliedMessage(action.payload);
     _markRuntimeCacheStale(_messagesCacheKey);
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.http);
+  } catch (_) {
     if (identical(wrapper, session)) showSnackBar(tr('messages.replyFailed'));
   } finally {
     pending.remove(action.payload.messageId);

@@ -20,7 +20,6 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:collection/collection.dart';
-import 'package:dr/analytics_service.dart';
 import 'package:dr/container/login_page.dart';
 import 'package:dr/external_links.dart';
 import 'package:dr/i18n/app_localizations.dart';
@@ -360,7 +359,6 @@ class _LoginPageContentState extends State<LoginPageContent>
     } else {
       widget.onLogin(
           _usernameController.text, _passwordController.text, submitUrl);
-      AnalyticsService.logCustomEvent('login_attempt');
     }
   }
 
@@ -462,7 +460,7 @@ class _LoginPageContentState extends State<LoginPageContent>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(l10n.text('privacyConsent.cancel')),
+            child: Text(l10n.text('common.cancel')),
           ),
           FilledButton(
             style: FilledButton.styleFrom(

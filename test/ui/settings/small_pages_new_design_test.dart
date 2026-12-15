@@ -17,7 +17,6 @@ import 'package:dr/ui/debug_page.dart';
 import 'package:dr/ui/glass_page.dart';
 import 'package:dr/ui/glass_surface.dart';
 import 'package:dr/ui/network_protocol_page.dart';
-import 'package:dr/ui/privacy_data_details_page.dart';
 import 'package:dr/ui/dashboard_columns.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -93,10 +92,6 @@ final _pages = <String, (Widget, String)>{
     const NetworkProtocolPage(),
     'network-protocol-app-header'
   ),
-  'privacy details': (
-    const PrivacyDataDetailsPage(),
-    'privacy-details-app-header'
-  ),
   'credits': (const CreditsPage(), 'credits-app-header'),
 };
 
@@ -139,25 +134,6 @@ void main() {
       });
     }
 
-    testWidgets('privacy details from the root navigator stay legacy',
-        (tester) async {
-      tester.view.physicalSize = _phone;
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final store = createStore(initialState: _state(), newDesign: true);
-      await pumpApp(tester, store: store, home: DaysContainer());
-      await settleFor(tester);
-      // As the consent dialog opens it, above the shell.
-      Navigator.of(tester.element(find.byType(DaysContainer)),
-              rootNavigator: true)
-          .push(MaterialPageRoute<void>(
-        builder: (_) => const PrivacyDataDetailsPage(),
-      ));
-      await _settle(tester);
-      expect(find.byType(PrivacyDataDetailsPage), findsOneWidget);
-      expect(_key('privacy-details-app-header'), findsNothing);
-      expect(find.byType(Card), findsWidgets);
-    });
   });
 
   group('network protocol', () {
@@ -213,11 +189,6 @@ void main() {
 
   group('bottom gap', () {
     for (final (name, page, list) in [
-      (
-        'privacy details',
-        const PrivacyDataDetailsPage(),
-        'privacy-details-list'
-      ),
       ('credits', const CreditsPage(), 'credits-list'),
     ]) {
       testWidgets('$name ends above the bar', (tester) async {

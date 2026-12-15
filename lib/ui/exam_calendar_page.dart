@@ -828,7 +828,7 @@ class _StudyPhaseEditorState extends State<_StudyPhaseEditor> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text(context.l10n.text('privacyConsent.cancel')),
+            child: Text(context.l10n.text('common.cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(_phases),
@@ -889,7 +889,7 @@ class _StudyPhaseEditorState extends State<_StudyPhaseEditor> {
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(dialogContext),
-                child: Text(context.l10n.text('privacyConsent.cancel'))),
+                child: Text(context.l10n.text('common.cancel'))),
             FilledButton(
               onPressed: () {
                 final phase = StudyPhase.fromForm(

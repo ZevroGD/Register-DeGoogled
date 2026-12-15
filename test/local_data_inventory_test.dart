@@ -23,7 +23,6 @@ import 'package:built_redux/built_redux.dart';
 import 'package:dr/account_scope.dart';
 import 'package:dr/actions/app_actions.dart';
 import 'package:dr/actions/login_actions.dart';
-import 'package:dr/analytics_service.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/assessment_attachments.dart';
 import 'package:dr/calendar_sync_service.dart';
@@ -31,7 +30,6 @@ import 'package:dr/class_register_cache.dart';
 import 'package:dr/local_data_inventory.dart';
 import 'package:dr/middleware/middleware.dart';
 import 'package:dr/page_payload_cache.dart';
-import 'package:dr/product_analytics.dart';
 import 'package:dr/study_data/study_data_service.dart';
 import 'package:dr/wrapper.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -375,65 +373,6 @@ void main() {
       // Entries in the calendar of the device are not the app's to remove.
       expect(p.getString('calendarSyncRecords'), isNotNull);
     });
-
-    test('forgets its analytics identifier and keeps the others', () async {
-      const mine = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
-      const anna = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
-      final analytics = AnalyticsService.product.store;
-      await analytics.write(
-          'analyticsIdentityMapV4',
-          jsonEncode({
-            jsonEncode([_school, 'max']): mine,
-            jsonEncode([_school, 'anna']): anna,
-          }));
-      await secureStorage.write(
-          key: 'login',
-          value: jsonEncode({'user': 'max', 'pass': 'p', 'url': _school}));
-
-      await store.actions.loginActions.removeCurrentAccount();
-      await AnalyticsService.product.flush();
-
-      expect(jsonDecode((await analytics.read('analyticsIdentityMapV4'))!), {
-        jsonEncode([_school, 'anna']): anna,
-      });
-    });
-
-    test('deletes its grade fingerprints and keeps the others (#174)',
-        () async {
-      const mine = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
-      const anna = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
-      final analytics = AnalyticsService.product.store;
-      await analytics.write(
-          'analyticsIdentityMapV4',
-          jsonEncode({
-            jsonEncode([_school, 'max']): mine,
-            jsonEncode([_school, 'anna']): anna,
-          }));
-      for (final id in [mine, anna]) {
-        for (final semester in ['1', '2']) {
-          await analytics.write(
-              '$academicSnapshotKeyPrefix$id:school_0001:2026_2027:$semester',
-              '[81]');
-        }
-      }
-      await secureStorage.write(
-          key: 'login',
-          value: jsonEncode({'user': 'max', 'pass': 'p', 'url': _school}));
-
-      await store.actions.loginActions.removeCurrentAccount();
-      await AnalyticsService.product.flush();
-
-      for (final semester in ['1', '2']) {
-        expect(
-            await analytics.read('$academicSnapshotKeyPrefix$mine:'
-                'school_0001:2026_2027:$semester'),
-            isNull);
-        expect(
-            await analytics.read('$academicSnapshotKeyPrefix$anna:'
-                'school_0001:2026_2027:$semester'),
-            '[81]');
-      }
-    });
   });
 
   group('the grade-deadline overrides (#175)', () {
@@ -571,7 +510,6 @@ void main() {
         'downloads': LocalDataCategory.download,
         'downloadVersions': LocalDataCategory.appOwnedCache,
         'schoolNotificationState': LocalDataCategory.appOwnedCache,
-        'analyticsIdentity': LocalDataCategory.appOwnedCache,
         'calendarSyncRecords': LocalDataCategory.export,
       });
     });
@@ -619,7 +557,6 @@ void main() {
       'lib/ui/days.dart': {'_gradeDeadlinePreferenceStorageKey()'},
     };
     const globalWrites = <String, Set<String>>{
-      'lib/analytics_service.dart': {"'lastObservedAppVersion'"},
       'lib/android_widget/android_widget_service.dart': {
         'androidWidgetSnapshotStorageKey'
       },
@@ -637,8 +574,6 @@ void main() {
       // How the notification center is filtered on this device, like the
       // theme. Holds no content and no account.
       'lib/notification_feed.dart': {'notificationFilterPreferenceKey'},
-      'lib/privacy_consent.dart': {'marker', 'privacyDecisionKey'},
-      'lib/product_analytics.dart': {"'analyticsInstallationNamespaceV4'"},
       'lib/settings_persistence_service.dart': {'globalSettingsPreferenceKey'},
       // Public announcements and read state of the installation, not of an
       // account: login and logout must not touch them. The cached content

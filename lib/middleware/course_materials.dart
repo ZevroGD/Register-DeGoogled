@@ -355,7 +355,6 @@ Future<bool> _isCurrentCourseMaterialVersion(
     final versions = await _loadCourseMaterialVersions(session.scope);
     return versions[entry.uniqueName] == entry.contentVersion;
   } catch (_) {
-    privacyLog('technical_operation');
     return false;
   }
 }
@@ -376,7 +375,6 @@ Future<void> _rememberCourseMaterialVersion(
         _courseMaterialVersionsKeyFor(scope), jsonEncode(versions));
   } catch (_) {
     // The file is revalidated on the next open.
-    privacyLog('technical_operation');
   }
 }
 
@@ -538,7 +536,6 @@ Future<({List<int>? bytes, bool stop})> _downloadCourseMaterialCandidate(
         _materialLog('request_failed',
             {'method': method, 'errorType': error.runtimeType.toString()});
       }
-      privacyLog('technical_operation');
       return null;
     }
   }

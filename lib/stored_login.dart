@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:dr/diagnostics_service.dart';
 
 /// The key of the saved login block that marks its account as signed out.
 ///
@@ -19,7 +18,6 @@ Map<String, dynamic> decodeStoredLogin(String? raw) {
     if (decoded is! Map<String, dynamic>) {
       throw const FormatException('Invalid saved login structure');
     }
-    var damaged = decoded.containsKey('url') && decoded['url'] is! String;
     bool validAccount(dynamic value) =>
         value is Map &&
         value['user'] is String &&
@@ -36,8 +34,6 @@ Map<String, dynamic> decodeStoredLogin(String? raw) {
           'pass': decoded['pass'],
           if (decoded[signedOutKey] == true) signedOutKey: true,
         });
-      } else {
-        damaged = true;
       }
     }
     final accounts = decoded['otherAccounts'];
@@ -51,17 +47,9 @@ Map<String, dynamic> decodeStoredLogin(String? raw) {
               'url': account['url'],
             }
       ];
-      damaged |= (result['otherAccounts'] as List).length != accounts.length;
-    } else if (accounts != null) {
-      damaged = true;
-    }
-    if (damaged) {
-      diagnostics.report(const FormatException('Invalid saved account'),
-          StackTrace.current, DiagnosticError.storage);
     }
     return result;
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.storage);
+  } catch (_) {
     return <String, dynamic>{};
   }
 }

@@ -51,8 +51,7 @@ Future<void> _logout(
     try {
       await operation();
       return true;
-    } catch (error, stack) {
-      diagnostics.report(error, stack, DiagnosticError.storage);
+    } catch (_) {
       return false;
     }
   }
@@ -318,8 +317,7 @@ Future<void> _login(
       );
     }
     await api.actions.setUrl(url);
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.login);
+  } catch (error) {
     if (failureDispatched) return;
     wrapper.logout(hard: true);
     await fail(
@@ -453,7 +451,7 @@ Future<void> _requestPassReset(
         (result["message"] as String?)!,
       );
     }
-  } catch (e) {
+  } catch (_) {
     if (!wrapper.isAppInForeground) return;
     if (await cannotConnectTo(api.state.url!)) {
       final noConnectionMessage = await _loginText(

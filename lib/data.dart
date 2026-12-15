@@ -22,7 +22,6 @@ import 'package:built_value/serializer.dart';
 import 'package:collection/collection.dart';
 
 import 'package:dr/app_state.dart';
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/grades/grade_average.dart';
 import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart';
@@ -211,8 +210,6 @@ int? parseBackendGradeHundredths(String? grade) {
     final result = int.tryParse(hundredths.toString());
     if (result != null) return result;
   }
-  diagnostics.report(const FormatException('Invalid backend grade'),
-      StackTrace.current, DiagnosticError.parser);
   return null;
 }
 

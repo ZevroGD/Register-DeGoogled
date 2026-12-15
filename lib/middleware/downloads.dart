@@ -42,7 +42,6 @@ Future<String> _getAttachmentDownloadDirectory() {
           .first
           .path;
     } catch (_) {
-      privacyLog('technical_operation');
       return (await getApplicationDocumentsDirectory()).path;
     }
   }();
@@ -85,9 +84,7 @@ Future<void> _deleteAccountDownloads(AccountScope scope) async {
     } else if (await Directory(folder).exists()) {
       await Directory(folder).delete(recursive: true);
     }
-  } catch (_) {
-    privacyLog('technical_operation');
-  }
+  } catch (_) {}
 }
 
 /// Downloads a file.
@@ -106,7 +103,6 @@ Future<bool> downloadFile(
   final loggedIn = await session.wrapper.ensureLoggedIn();
   session.ensureCurrent();
   if (!loggedIn) {
-    privacyLog('technical_operation');
     return false;
   }
 
@@ -115,7 +111,6 @@ Future<bool> downloadFile(
   final saveFile =
       kIsWeb ? null : await _attachmentFile(fileName, session.scope);
   if (saveFile == null && !kIsWeb) {
-    privacyLog('technical_operation');
     return false;
   }
   if (saveFile != null && await saveFile.exists()) {
@@ -138,7 +133,6 @@ Future<bool> downloadFile(
       );
       session.ensureCurrent();
       if (!relogin) {
-        privacyLog('technical_operation');
         return false;
       }
     }
@@ -152,7 +146,6 @@ Future<bool> downloadFile(
       );
       session.ensureCurrent();
       if (result.statusCode != 200) {
-        privacyLog('technical_operation');
         return false;
       }
       bytes = result.data ?? const <int>[];
@@ -162,7 +155,6 @@ Future<bool> downloadFile(
     } catch (_) {
       // A request that failed because the session was retired is no failure.
       session.ensureCurrent();
-      privacyLog('technical_operation');
       return false;
     }
 
@@ -173,14 +165,11 @@ Future<bool> downloadFile(
           await _writeFileAtomically(saveFile, bytes);
           return true;
         } catch (_) {
-          privacyLog('technical_operation');
           return false;
         }
       case DownloadValidation.loginPage:
-        privacyLog('technical_operation');
         continue;
       case DownloadValidation.invalid:
-        privacyLog('technical_operation');
         return false;
     }
   }
@@ -320,7 +309,6 @@ Future<bool> _canOpenFileIn(_Session session, String fileName) async {
 Future<void> openFile(String fileName) async {
   // Web: downloadFile has already handed the document to the browser.
   if (kIsWeb) return;
-  privacyLog('technical_operation');
   final file = await _attachmentFile(fileName, _Session.capture().scope);
   if (file == null || !await _openDownloadedFile(file)) {
     showSnackBar(tr('courseMaterials.openFailed'));

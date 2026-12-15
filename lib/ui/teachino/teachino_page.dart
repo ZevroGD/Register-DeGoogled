@@ -26,7 +26,6 @@
 
 import 'dart:async';
 
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/middleware/middleware.dart' show StaleSessionException;
 import 'package:dr/teachino/teachino_api.dart';
@@ -415,8 +414,7 @@ class _TeachinoWebPageState extends State<TeachinoWebPage> {
         // Swiping from the edge goes back in the website, as in Safari.
         await platform.setAllowsBackForwardNavigationGestures(true);
       }
-    } catch (error, stack) {
-      diagnostics.report(error, stack, DiagnosticError.caught);
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         _phase = _Phase.failed;
@@ -445,8 +443,7 @@ class _TeachinoWebPageState extends State<TeachinoWebPage> {
     try {
       await clearTeachinoWebData(controller: _controller);
       return true;
-    } catch (error, stack) {
-      diagnostics.report(error, stack, DiagnosticError.storage);
+    } catch (_) {
       return false;
     }
   }
@@ -479,11 +476,8 @@ class _TeachinoWebPageState extends State<TeachinoWebPage> {
     } on StaleSessionException {
       // The app left the account; it closes this page itself.
       return;
-    } catch (error, stack) {
+    } catch (error) {
       if (!mounted || attempt != _attempt) return;
-      if (error is! TeachinoException) {
-        diagnostics.report(error, stack, DiagnosticError.caught);
-      }
       _fail(error);
     }
   }
@@ -639,8 +633,7 @@ class _TeachinoWebPageState extends State<TeachinoWebPage> {
         for (final file in result?.files ?? const <PlatformFile>[])
           if (file.path case final path?) Uri.file(path).toString(),
       ];
-    } catch (error, stack) {
-      diagnostics.report(error, stack, DiagnosticError.caught);
+    } catch (_) {
       return const [];
     }
   }
@@ -738,10 +731,7 @@ class _TeachinoBrowserPageState extends State<TeachinoBrowserPage> {
       if (!opened) throw const _BrowserUnavailable();
     } on StaleSessionException {
       return;
-    } catch (error, stack) {
-      if (error is! TeachinoException && error is! _BrowserUnavailable) {
-        diagnostics.report(error, stack, DiagnosticError.caught);
-      }
+    } catch (error) {
       _update(() => _failure = error);
     } finally {
       _update(() => _opening = false);

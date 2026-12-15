@@ -17,7 +17,6 @@
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
 import 'package:built_collection/built_collection.dart';
-import 'package:dr/analytics_service.dart';
 import 'package:dr/app_clock.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/app_subject_translation_controller.dart';
@@ -44,8 +43,6 @@ import 'package:dr/ui/glass_page.dart' show GlassPanel;
 import 'package:dr/ui/glass_segmented_control.dart';
 import 'package:dr/ui/glass_surface.dart' show DesignTokens, showGlassSheet;
 import 'package:dr/ui/network_protocol_page.dart';
-import 'package:dr/ui/privacy_consent_dialog.dart';
-import 'package:dr/ui/privacy_data_details_page.dart';
 import 'package:dr/ui/readable_content.dart';
 import 'package:dr/ui/reminder_settings.dart';
 import 'package:dr/ui/school_notification_settings.dart';
@@ -54,7 +51,6 @@ import 'package:dr/ui/subject_swatch_picker.dart';
 import 'package:dr/util.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:responsive_scaffold/responsive_scaffold.dart';
 
 part 'settings/calendar_sync_page.dart';
@@ -604,13 +600,6 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
       }
     }
   }
-
-  static String _rateStoreKey(AppStore store) => switch (store) {
-        AppStore.googlePlay => 'settings.advanced.ratePlayStore',
-        AppStore.appStore => 'settings.advanced.rateAppStore',
-        AppStore.microsoftStore => 'settings.advanced.rateMicrosoftStore',
-        AppStore.flathub => 'settings.advanced.rateFlathub',
-      };
 
   String _favoriteSubjectsSummary(AppLocalizations l10n) {
     if (widget.vm.favoriteSubjects.isEmpty) {
@@ -1252,8 +1241,6 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
   Widget _buildPrivacySection(AppLocalizations l10n) => _SettingsSectionCard(
         title: l10n.text('privacySettings.title'),
         children: [
-          // The web app has no optional purposes (no Firebase): only the links.
-          if (!kIsWeb) ..._buildPrivacyChoices(l10n),
           ListTile(
             key: const Key('settings-privacy-policy'),
             leading: const Icon(Icons.privacy_tip_outlined),
@@ -1270,28 +1257,6 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           ),
         ],
       );
-
-  List<Widget> _buildPrivacyChoices(AppLocalizations l10n) => [
-        const _TechnicalIdTile(),
-        for (final category in ['diagnostics', 'usage', 'academic'])
-          ListTile(
-              title: Text(l10n.text('privacyCategory.$category.title')),
-              subtitle: Text(
-                  '${l10n.text('privacyCategory.$category.body')}\n${l10n.text((category == 'diagnostics' ? AnalyticsService.privacy.decision.diagnosticsAllowed : category == 'usage' ? AnalyticsService.privacy.decision.analyticsAllowed : AnalyticsService.privacy.decision.academicStatsAllowed) ? 'privacySettings.enabled' : 'privacySettings.disabled')}')),
-        ListTile(
-            title: Text(l10n.text('privacySettings.change')),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () async {
-              await showPrivacyOptionsForm(context);
-              if (mounted) setState(() {});
-            }),
-        ListTile(
-            title: Text(l10n.text('privacyDetails.title')),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                settings: const RouteSettings(name: '/privacy_details'),
-                builder: (_) => const PrivacyDataDetailsPage()))),
-      ];
 
   Widget _buildAdvancedSection(AppLocalizations l10n) {
     return _SettingsSectionCard(
@@ -1319,13 +1284,6 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             "https://docs.google.com/forms/d/e/1FAIpQLSdvhDufKHMVh4FzAUj5FiaGUjc8ma1DbD3NkRRHdWr4eE16hg/viewform?usp=pp_url&entry.804572866=${Uri.encodeQueryComponent(appVersion)}",
           ),
         ),
-        if (currentAppStore case final store?)
-          ListTile(
-            leading: const Icon(Icons.star_rate_outlined),
-            title: Text(l10n.text(_rateStoreKey(store))),
-            trailing: const Icon(Icons.open_in_new),
-            onTap: () => openStoreReviews(store),
-          ),
         ListTile(
           leading: const Icon(Icons.code),
           trailing: const Icon(Icons.open_in_new),
@@ -1673,89 +1631,4 @@ bool _isSyncCalendarMissing(
       snapshot.connectionState == ConnectionState.done &&
       !(snapshot.data ?? const <CalendarSyncCalendar>[])
           .any((calendar) => calendar.id == selectedId);
-}
-
-/// The pseudonymous identifier of the open account for privacy requests.
-/// It reads the identifier again whenever the analytics gate, the open account
-/// or the stored identifier changes, so it appears without leaving the page.
-class _TechnicalIdTile extends StatefulWidget {
-  const _TechnicalIdTile();
-
-  @override
-  State<_TechnicalIdTile> createState() => _TechnicalIdTileState();
-}
-
-class _TechnicalIdTileState extends State<_TechnicalIdTile> {
-  late Future<String?> _id;
-
-  @override
-  void initState() {
-    super.initState();
-    _id = AnalyticsService.product.currentPseudonymousId();
-    AnalyticsService.product.identityChanges.addListener(_reload);
-  }
-
-  @override
-  void dispose() {
-    AnalyticsService.product.identityChanges.removeListener(_reload);
-    super.dispose();
-  }
-
-  void _reload() {
-    if (!mounted) return;
-    setState(() {
-      _id = AnalyticsService.product.currentPseudonymousId();
-    });
-  }
-
-  /// Why there is no identifier. It exists only once usage analytics ran for
-  /// the open account; a consent that this build or device cannot act on
-  /// (no Firebase, desktop) creates none, and must not read as "never allowed".
-  String _none(AppLocalizations l10n) {
-    if (!AnalyticsService.privacy.decision.analyticsAllowed) {
-      return l10n.text('privacySettings.technicalId.none');
-    }
-    if (!AnalyticsService.product.enabled) {
-      return l10n.text('privacySettings.technicalId.unavailable');
-    }
-    return l10n.text('privacySettings.technicalId.pending');
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return FutureBuilder<String?>(
-      future: _id,
-      builder: (context, snapshot) {
-        // Not the previous read while the next one runs: after an account
-        // switch that would be the identifier of another account.
-        final id = snapshot.connectionState == ConnectionState.done
-            ? snapshot.data
-            : null;
-        return ListTile(
-          key: const Key('settings-technical-id'),
-          leading: const Icon(Icons.fingerprint),
-          title: Text(l10n.text('privacySettings.technicalId')),
-          subtitle: Text(id == null
-              ? _none(l10n)
-              : '$id\n${l10n.text('privacySettings.technicalId.hint')}'),
-          trailing: id == null
-              ? null
-              : IconButton(
-                  key: const Key('settings-technical-id-copy'),
-                  tooltip: l10n.text('privacySettings.technicalId.copy'),
-                  icon: const Icon(Icons.copy_rounded),
-                  onPressed: () async {
-                    await Clipboard.setData(ClipboardData(text: id));
-                    if (context.mounted) {
-                      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-                          content:
-                              Text(l10n.text('network.copiedToClipboard'))));
-                    }
-                  },
-                ),
-        );
-      },
-    );
-  }
 }

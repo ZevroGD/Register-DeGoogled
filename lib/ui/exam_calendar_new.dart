@@ -887,7 +887,7 @@ class _SheetActions extends StatelessWidget {
         children: [
           TextButton(
             onPressed: cancel,
-            child: Text(context.l10n.text('privacyConsent.cancel')),
+            child: Text(context.l10n.text('common.cancel')),
           ),
           FilledButton(onPressed: confirm, child: Text(confirmLabel)),
         ],

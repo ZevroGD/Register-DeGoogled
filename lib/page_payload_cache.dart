@@ -18,7 +18,6 @@
 import 'dart:convert';
 
 import 'package:dr/account_scope.dart';
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/local_data_inventory.dart';
 import 'package:dr/middleware/middleware.dart' show secureStorage;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -95,8 +94,7 @@ Future<void> removeLegacyPlainCaches() async {
 Future<String?> readAccountCache(String key) async {
   try {
     return await secureStorage.read(key: key);
-  } catch (e, stack) {
-    diagnostics.report(e, stack, DiagnosticError.storage);
+  } catch (_) {
     return null;
   }
 }
@@ -107,8 +105,7 @@ Future<void> writeAccountCache(String key, String value) async {
   if (!localDataPolicy.mayStoreCaches) return;
   try {
     await secureStorage.write(key: key, value: value);
-  } catch (e, stack) {
-    diagnostics.report(e, stack, DiagnosticError.storage);
+  } catch (_) {
     rethrow;
   }
 }
@@ -165,8 +162,7 @@ class PagePayloadSnapshot<T> {
             ? storedFingerprint!
             : fingerprintForPagePayload(payload),
       );
-    } catch (e, stack) {
-      diagnostics.report(e, stack, DiagnosticError.storage);
+    } catch (_) {
       return null;
     }
   }
@@ -182,18 +178,11 @@ class PagePayloadCacheService {
       return null;
     }
     final snapshot = PagePayloadSnapshot.tryParse(raw, parsePayload);
-    diagnostics.values({
-      'cache_hit': snapshot != null,
-      'data_source': snapshot != null ? 'cache' : 'unknown'
-    });
-    diagnostics.safeLog(snapshot != null ? 'cache_hit' : 'cache_miss');
     return snapshot;
   }
 
   Future<void> save<T>(String key, PagePayloadSnapshot<T> snapshot) async {
-    diagnostics.update('operation', 'save');
     await writeAccountCache(key, json.encode(snapshot.toJson()));
-    diagnostics.safeLog('cache_write');
   }
 }
 

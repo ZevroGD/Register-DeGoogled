@@ -20,9 +20,7 @@ import 'dart:convert';
 
 import 'package:collection/collection.dart';
 import 'package:dr/app_clock.dart';
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/host_platform.dart';
-import 'package:dr/privacy_log.dart';
 import 'package:dr/school_proxy.dart';
 import 'package:dr/utc_date_time.dart';
 import 'package:flutter/foundation.dart';
@@ -220,8 +218,6 @@ O tryParse<O, I>(
   try {
     return parse(input);
   } catch (e, trace) {
-    diagnostics.update('operation', 'parse');
-    diagnostics.safeLog('parser_failed');
     if (e is ParseException && e.hasEnoughContext) {
       // let parseExceptions bubble up, do not nest them
       rethrow;
@@ -229,7 +225,6 @@ O tryParse<O, I>(
     final failure = ParseException(
         stringifyMaybeJson(input), e.toString(), trace,
         hasEnoughContext: hasEnoughContext);
-    diagnostics.report(failure, trace, DiagnosticError.parser);
     throw failure;
   }
 }
@@ -283,9 +278,6 @@ Never _unexpectedType<T>(dynamic value) {
 
 String? getString(dynamic value) {
   if (value == null) return null;
-  if (value is! String) {
-    privacyLog('technical_operation');
-  }
   return value.toString();
 }
 
@@ -439,7 +431,7 @@ Future<bool> cannotConnectTo(String url) async {
       return false;
     }
     noInternet = result.statusCode != 200;
-  } catch (e) {
+  } catch (_) {
     noInternet = true;
   }
   return noInternet;

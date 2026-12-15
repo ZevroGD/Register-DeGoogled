@@ -22,7 +22,6 @@ import 'package:collection/collection.dart' show IterableExtension;
 import 'package:dr/actions/dashboard_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
-import 'package:dr/privacy_log.dart';
 import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart';
 
@@ -278,8 +277,7 @@ GradeGroupSubmission? _parseGradeGroupSubmission(Map data) {
         ..gradeGroupId = getInt(data["gradeGroupId"]) ?? (isLink ? 0 : null)
         ..userId = getInt(data["userId"]) ?? (isLink ? 0 : null),
     );
-  } catch (e) {
-    privacyLog('technical_operation');
+  } catch (_) {
     // TODO: figure out a way to notify the user about this failure.
     return null;
   }

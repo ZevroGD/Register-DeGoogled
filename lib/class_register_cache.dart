@@ -17,7 +17,6 @@
 
 import 'dart:convert';
 
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/page_payload_cache.dart';
 
 class ClassRegisterPayloadSnapshot {
@@ -79,8 +78,7 @@ class ClassRegisterPayloadSnapshot {
             ? storedFingerprint!
             : fingerprintForPayload(payload),
       );
-    } catch (e, stack) {
-      diagnostics.report(e, stack, DiagnosticError.storage);
+    } catch (_) {
       return null;
     }
   }
@@ -93,11 +91,6 @@ class ClassRegisterCacheService {
       return null;
     }
     final snapshot = ClassRegisterPayloadSnapshot.tryParse(raw);
-    diagnostics.values({
-      'cache_hit': snapshot != null,
-      'data_source': snapshot != null ? 'cache' : 'unknown'
-    });
-    diagnostics.safeLog(snapshot != null ? 'cache_hit' : 'cache_miss');
     return snapshot;
   }
 

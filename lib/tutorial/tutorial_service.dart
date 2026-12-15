@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:built_redux/built_redux.dart';
 import 'package:dr/actions/app_actions.dart';
-import 'package:dr/analytics_service.dart';
 import 'package:dr/app_language_controller.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/main.dart';
@@ -104,9 +103,7 @@ class TutorialService extends ChangeNotifier {
       _designAskedThisRun = true;
       if (!context.mounted) return;
       final store = _storeOf(context);
-      unawaited(AnalyticsService.product
-          .event('onboarding_step', {'step_id': 'welcome', 'action': 'shown'}));
-      final finished = await Navigator.of(context, rootNavigator: true).push(
+      await Navigator.of(context, rootNavigator: true).push(
         IntroTour.route(
           language: appLanguageController.language,
           onLanguageSelected: (language) =>
@@ -116,10 +113,6 @@ class TutorialService extends ChangeNotifier {
           onDesignChosen: (legacy) => unawaited(_chooseDesign(store, legacy)),
         ),
       );
-      unawaited(AnalyticsService.product.event('onboarding_step', {
-        'step_id': 'complete',
-        'action': finished == true ? 'completed' : 'skipped',
-      }));
     } finally {
       _active = false;
       notifyListeners();

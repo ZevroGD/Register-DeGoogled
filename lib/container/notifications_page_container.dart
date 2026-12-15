@@ -17,7 +17,6 @@
 
 import 'package:built_collection/built_collection.dart';
 import 'package:dr/actions/app_actions.dart';
-import 'package:dr/analytics_service.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
 import 'package:dr/middleware/middleware.dart';
@@ -56,8 +55,6 @@ class NotificationPageContainer extends StatelessWidget {
             onMarkRead: actions.notificationsActions.delete.call,
             onMarkAllRead: actions.notificationsActions.deleteAll.call,
             onOpenMessage: (id) {
-              AnalyticsService.product.event(
-                  'notification_opened', {'notification_type': 'general'});
               actions.routingActions.showMessage(id);
             },
             lastFetched: vm.lastFetched,

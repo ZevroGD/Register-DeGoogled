@@ -95,31 +95,6 @@ class MainActivity: FlutterFragmentActivity() {
         biometricAppLockChannel = BiometricAppLockChannel(this).also { channel ->
             channel.register(flutterEngine.dartExecutor.binaryMessenger)
         }
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dr/privacy_bootstrap")
-            .setMethodCallHandler { call, result ->
-                when (call.method) {
-                    // Do not initialize a development build with stale generated
-                    // Firebase resources from a previously configured build.
-                    "ready" -> result.success(PrivacyApplication.ready &&
-                        resources.getBoolean(R.bool.firebase_configured))
-                    "installationSource" -> {
-                        try {
-                        val installer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                            packageManager.getInstallSourceInfo(packageName).installingPackageName
-                        } else {
-                            @Suppress("DEPRECATION")
-                            packageManager.getInstallerPackageName(packageName)
-                        }
-                        result.success(when (installer) {
-                            "com.android.vending" -> "play_store"
-                            null -> "manual"
-                            else -> "other"
-                        })
-                        } catch (_: Exception) { result.success("unknown") }
-                    }
-                    else -> result.notImplemented()
-                }
-            }
         // The calendar provider is reached through binder calls that can take
         // tens of milliseconds each. Dart runs on the main thread, so handling
         // them there stopped every frame while the sync wrote, which made the

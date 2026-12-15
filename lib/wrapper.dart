@@ -26,10 +26,8 @@ import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:dr/app_clock.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/demo.dart';
-import 'package:dr/diagnostics_network.dart';
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/main.dart';
-import 'package:dr/privacy_log.dart';
+import 'package:dr/protocol_address.dart';
 import 'package:dr/school_api_endpoints.dart';
 import 'package:dr/school_config_parser.dart';
 import 'package:dr/school_proxy.dart';
@@ -184,10 +182,7 @@ class Wrapper {
       "${baseAddress}logout",
       options: Options(extra: <String, Object?>{_serverLogoutExtra: true}),
     )
-        .then<void>((_) {}, onError: (Object error, StackTrace stack) {
-      diagnostics.report(error, stack, DiagnosticError.login);
-      privacyLog('technical_operation');
-    });
+        .then<void>((_) {}, onError: (Object _) {});
   }
 
   Wrapper({this.allowInsecureConnections = false}) {
@@ -207,7 +202,6 @@ class Wrapper {
     } else {
       dio.interceptors.add(CookieManager(cookieJar));
     }
-    dio.interceptors.add(DiagnosticsInterceptor());
     dio.interceptors.add(InterceptorsWrapper(onRequest: (options, handler) {
       // Only the logout request of a retiring session may still go out.
       final allowed = _appInForeground ||
@@ -382,11 +376,9 @@ class Wrapper {
         ))
             .data,
       )!;
-    } catch (e, stack) {
-      diagnostics.report(e, stack, DiagnosticError.login);
+    } catch (e) {
       _clearCookies();
       loggedInCompleter.complete(false);
-      privacyLog('technical_operation');
       if (_mapRequestError(e).isConnectionIssue || await refreshNoInternet()) {
         noInternet = true;
       }
@@ -399,7 +391,6 @@ class Wrapper {
       return null;
     }
     if (getBool(response["loggedIn"]) ?? false) {
-      privacyLog('technical_operation');
       lastInteraction = DateTime.now();
       this.user = user;
       this.pass = pass;
@@ -418,15 +409,13 @@ class Wrapper {
         if (!loggedInCompleter.isCompleted) {
           loggedInCompleter.complete(false);
         }
-        privacyLog('technical_operation');
         error =
             "Die Sitzung wurde direkt nach dem Login beendet. Das passiert oft, wenn dasselbe Konto gleichzeitig auf mehreren Geräten verwendet wird.";
         _serverLogoutTime = null;
         _sessionRefreshTimer?.cancel();
         _clearCookies();
         return null;
-      } catch (failure, stack) {
-        diagnostics.report(failure, stack, DiagnosticError.login);
+      } catch (failure) {
         error = _mapRequestError(failure).message;
         noInternet = _mapRequestError(failure).isConnectionIssue;
         _serverLogoutTime = null;
@@ -440,7 +429,6 @@ class Wrapper {
       }
       loggedInCompleter.complete(true);
     } else {
-      privacyLog('technical_operation');
       loggedInCompleter.complete(false);
       error = 'login.credentialsRejected';
       switch (getString(response["error"])) {
@@ -533,8 +521,6 @@ class Wrapper {
             : retryLostConnection && _mapRequestError(error).isLostConnection;
         if (mayRetry && !didRetry) {
           didRetry = true;
-          diagnostics.update('request_retry_count', 1);
-          diagnostics.safeLog('request_retry');
           await Future<void>.delayed(requestRetryDelay);
           continue;
         }
@@ -571,7 +557,6 @@ class Wrapper {
       )!;
     } catch (e) {
       _loggedIn = Future.value(false);
-      privacyLog('technical_operation');
       error = _mapRequestError(e).message;
       return null;
     }
@@ -601,12 +586,6 @@ class Wrapper {
     if (isSchoolLoginPage(source)) {
       throw UnexpectedLogoutException();
     }
-    diagnostics.values({
-      'parser': 'authentication',
-      'feature': 'authentication',
-      'operation': 'parse',
-      'response_format': 'html'
-    });
     config = tryParse(source, parseSchoolConfig);
   }
 
@@ -627,21 +606,16 @@ class Wrapper {
         _loggedIn = Future.value(false);
       }
       if (forceRelogin) {
-        privacyLog('technical_operation');
         _loggedIn = Future.value(false);
         _lastUnexpectedLogout = DateTime.now();
       } else if (isRetryAfterUnexpectedLogout) {
         // If we noticed an unexpected logout, we set the loggedIn flag here and try logging in again.
         // Since this has the potential of ending up in an infinite loop we only attempt a login following an unexpected logout
         // at most once every minute.
-        if (_lastUnexpectedLogout
+        if (!(_lastUnexpectedLogout
                 ?.add(const Duration(minutes: 1))
                 .isAfter(DateTime.now()) ??
-            false) {
-          privacyLog('technical_operation');
-          privacyLog('technical_operation');
-        } else {
-          privacyLog('technical_operation');
+            false)) {
           _loggedIn = Future.value(false);
           _lastUnexpectedLogout = DateTime.now();
         }
@@ -688,8 +662,6 @@ class Wrapper {
       url,
       operation: "$method $url",
       demoResponse: () {
-        diagnostics.resetRequest();
-        diagnostics.update('data_source', 'local');
         return getDemoResponse(url, args);
       },
       request: () => method == "POST"
@@ -808,7 +780,6 @@ class Wrapper {
       isRetryAfterUnexpectedLogout: isRetryAfterUnexpectedLogout,
       forceRelogin: forceRelogin,
     )) {
-      privacyLog('technical_operation');
       return null;
     }
     if (!_appInForeground) {
@@ -860,7 +831,6 @@ class Wrapper {
     // forced relogin, then fail quietly instead of surfacing an exception.
     if (responseData is String && isSchoolLoginPage(responseData)) {
       if (unexpectedLogoutRetryCount >= 2) {
-        privacyLog('technical_operation');
         error = "Die Sitzung konnte nicht automatisch erneuert werden.";
         _loggedIn = Future.value(false);
         return null;
@@ -875,14 +845,13 @@ class Wrapper {
 
   void _addProtocolItem(String url, dynamic responseData) {
     onAddProtocolItem?.call(NetworkProtocolItem((b) => b
-      ..address = DiagnosticSanitizer.endpoint(url)
+      ..address = protocolAddress(url)
       ..response = responseData == null ? 'failed' : 'completed'
       ..parameters = '[redacted]'));
   }
 
   Future<void> _handleError(Exception e) async {
     if (!_appInForeground) return;
-    privacyLog('technical_operation');
     final requestError = _mapRequestError(e);
     if (requestError.isConnectionIssue || await refreshNoInternet()) {
       noInternet = true;
@@ -941,9 +910,7 @@ class Wrapper {
       _serverLogoutTime =
           parseSessionExpiration(result['newExpiration'], DateTime.now());
       _scheduleSessionRefresh();
-    } catch (error, stack) {
-      diagnostics.report(error, stack, DiagnosticError.login);
-      privacyLog('technical_operation');
+    } catch (_) {
       logout(hard: safeMode, logoutForcedByServer: true);
       return;
     }
@@ -961,10 +928,7 @@ class Wrapper {
       if (logoutForcedByServer) {
         try {
           onLogout?.call();
-        } catch (error, stack) {
-          diagnostics.report(error, stack, DiagnosticError.login);
-          privacyLog('technical_operation');
-        }
+        } catch (_) {}
       }
       _url = user = pass = null;
       _serverLogoutTime = null;

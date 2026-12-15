@@ -314,7 +314,6 @@ void _startCalendarBackgroundLoad(
   unawaited(_ensureSubstituteTeacherHistoryLoaded(api)
       .catchError((Object error, StackTrace stack) {
     logCalendarLoad(CalendarLoadEvent.backgroundError);
-    diagnostics.report(error, stack, DiagnosticError.caught);
   }));
 }
 

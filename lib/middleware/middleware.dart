@@ -39,9 +39,6 @@ import 'package:dr/actions/profile_actions.dart';
 import 'package:dr/actions/routing_actions.dart';
 import 'package:dr/actions/save_pass_actions.dart';
 import 'package:dr/actions/settings_actions.dart';
-import 'package:dr/analytics_schema.dart';
-import 'package:dr/analytics_school_ids.dart';
-import 'package:dr/analytics_service.dart';
 import 'package:dr/android_widget/android_widget_service.dart';
 import 'package:dr/app_clock.dart';
 import 'package:dr/app_language_controller.dart';
@@ -64,7 +61,6 @@ import 'package:dr/container/settings_page.dart';
 import 'package:dr/course_materials.dart';
 import 'package:dr/data.dart';
 import 'package:dr/demo.dart' show demoCourseMaterials;
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/external_links.dart';
 import 'package:dr/host_platform.dart';
 import 'package:dr/i18n/app_language.dart';
@@ -74,7 +70,6 @@ import 'package:dr/main.dart';
 import 'package:dr/notification_feed.dart';
 import 'package:dr/page_payload_cache.dart';
 import 'package:dr/platform_adapter.dart';
-import 'package:dr/privacy_log.dart';
 import 'package:dr/profile_picture.dart';
 import 'package:dr/reminders/reminder_sync.dart';
 import 'package:dr/school_api_endpoints.dart';
@@ -98,7 +93,6 @@ import 'package:dr/ui/glass_surface.dart' show NewDesignTheme;
 import 'package:dr/ui/grade_calculator.dart' show GradeCalculator;
 import 'package:dr/ui/grades_chart_page.dart' show GradesChartPage;
 import 'package:dr/ui/launch/app_launch_animation.dart';
-import 'package:dr/ui/privacy_consent_dialog.dart';
 import 'package:dr/ui/school_notification_opt_in.dart';
 import 'package:dr/ui/server_notifications/server_notification_routes.dart';
 import 'package:dr/ui/settings_page_new.dart' show SettingsSheetActions;
@@ -124,7 +118,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 part 'absences.dart';
-part 'analytics.dart';
 part 'calendar.dart';
 part 'certificate.dart';
 part 'course_materials.dart';
@@ -210,8 +203,6 @@ List<Middleware<AppState, AppStateBuilder, AppActions>> middleware({
 }) =>
     [
       if (includeErrorMiddleware) _errorMiddleware,
-      _productAnalyticsMiddleware,
-      _diagnosticsMiddleware,
       _saveStateMiddleware,
       _staleSessionMiddleware,
       (MiddlewareBuilder<AppState, AppStateBuilder, AppActions>()
@@ -248,13 +239,6 @@ NextActionHandler _errorMiddleware(
 ) =>
     (ActionHandler next) => (Action action) async {
           Future<void> handleError(dynamic e, StackTrace? trace) async {
-            unawaited(AnalyticsService.product.event('error_presented', {
-              'feature': 'unknown',
-              'error_category': e is ParseException ? 'parsing' : 'unknown'
-            }));
-            diagnostics.report(
-                e as Object, trace ?? StackTrace.empty, DiagnosticError.caught);
-            privacyLog('technical_operation');
             await navigatorKey?.currentState?.push(
               MaterialPageRoute<void>(
                 fullscreenDialog: true,
@@ -429,8 +413,7 @@ Future<void> _loadAccounts(
       if (raw != null && json.encode(login) != raw) {
         await secureStorage.write(key: 'login', value: json.encode(login));
       }
-    } catch (e, stack) {
-      diagnostics.report(e, stack, DiagnosticError.storage);
+    } catch (_) {
       // A failed repair must not discard the valid accounts already recovered.
       showSnackBar(tr('error.savedDataLoadFailed'));
     }
@@ -509,7 +492,6 @@ Future<void> _loadAccounts(
     await WidgetsBinding.instance.endOfFrame;
   }
   await _checkShowUnmaintainedAlert();
-  await _checkShowPrivacyConsentAlert();
   schoolNotificationStartupReady.value = true;
 }
 
@@ -592,7 +574,6 @@ Future<void> _loggedIn(
   final session = _Session.capture();
   final key = getStorageKey(action.payload.username, wrapper.loginAddress);
   if (!api.state.loginState.loggedIn && !action.payload.secondaryOnlineLogin) {
-    privacyLog('technical_operation');
     final state = await _readFromStorage(key);
     // The saved state of this account must not be mounted into another one.
     session.ensureCurrent();
@@ -604,9 +585,8 @@ Future<void> _loggedIn(
         await next(action);
       } on StaleSessionException {
         rethrow;
-      } catch (e) {
+      } catch (_) {
         showSnackBar(tr('error.savedDataLoadFailed'));
-        privacyLog('technical_operation');
         await next(action);
       }
     } else {
@@ -794,15 +774,4 @@ Future<void> _checkShowUnmaintainedAlert() async {
 
 Future<void> _showWelcomeDialog() async {
   await showWelcomeDialog(navigatorKey!.currentContext!);
-}
-
-Future<void> _checkShowPrivacyConsentAlert() async {
-  // The web app has no optional purposes (no Firebase), so nothing to ask.
-  if (kIsWeb) return;
-  final context = navigatorKey?.currentContext;
-  if (context == null || !context.mounted) {
-    return;
-  }
-
-  await showPrivacyConsentDialog(context);
 }

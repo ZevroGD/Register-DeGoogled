@@ -18,8 +18,6 @@
 import 'dart:convert';
 
 import 'package:dr/app_state.dart';
-import 'package:dr/diagnostics_service.dart';
-import 'package:dr/privacy_log.dart';
 import 'package:dr/serializers.dart';
 import 'package:dr/study_data/study_data_service.dart';
 import 'package:dr/util.dart';
@@ -68,9 +66,7 @@ class SettingsPersistenceService {
       if (deserialized is SettingsState) {
         return deserialized;
       }
-    } catch (error, stackTrace) {
-      diagnostics.report(error, stackTrace, DiagnosticError.storage);
-      privacyLog('technical_operation');
+    } catch (_) {
       if (throwIfUnreadable) throw const StudyDataUnreadable();
     }
     return null;
@@ -118,8 +114,7 @@ class SettingsPersistenceService {
         },
         giveUp: () => write != _writes,
       );
-    } catch (e, stack) {
-      diagnostics.report(e, stack, DiagnosticError.storage);
+    } catch (_) {
       rethrow;
     }
   }

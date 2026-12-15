@@ -46,19 +46,15 @@ Future<void> _mountStudyData(
   try {
     await studyDataMigration.ensureQuarantined();
     legacyStudyDataRevision.value++;
-  } on StudyDataUnreadable catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.storage);
+  } on StudyDataUnreadable catch (_) {
     unreadable = true;
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.storage);
-  }
+  } catch (_) {}
   session.ensureCurrent();
   StudyData data;
   try {
     data = await studyDataService.load(scope);
-  } on StudyDataUnreadable catch (error, stack) {
+  } on StudyDataUnreadable catch (error) {
     session.ensureCurrent();
-    diagnostics.report(error, stack, DiagnosticError.storage);
     if (!quiet) showSnackBar(tr('error.savedDataUnreadable'));
     return;
   }
@@ -98,9 +94,7 @@ Future<void> _offerLegacyStudyData(
     // The account was left before the question was asked.
   } on StudyDataUnreadable {
     // Asked at the next start.
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.storage);
-  }
+  } catch (_) {}
 }
 
 Map<String, String> _legacyStudyArgs({int? exams, int? notes, int? files}) {
@@ -316,8 +310,7 @@ Future<void> _assignLegacyStudyData(
             )));
   } on StaleSessionException {
     rethrow;
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.storage);
+  } catch (_) {
     legacyStudyDataRevision.value++;
     showSnackBar(tr('studyData.legacy.assignFailed'));
   }
@@ -334,8 +327,7 @@ Future<void> _discardLegacyStudyData(
     await statePersistenceService.runExclusive(studyDataMigration.discard);
     legacyStudyDataRevision.value++;
     showSnackBar(tr('studyData.legacy.discarded'));
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.storage);
+  } catch (_) {
     legacyStudyDataRevision.value++;
     showSnackBar(tr('studyData.legacy.discardFailed'));
   }
@@ -366,9 +358,7 @@ Future<void> _persistStudyData(
             : requested,
       );
     });
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.storage);
-  }
+  } catch (_) {}
 }
 
 bool _studyDataChanged(SettingsState before, SettingsState after) =>

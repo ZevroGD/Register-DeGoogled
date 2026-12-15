@@ -21,7 +21,6 @@ import 'dart:convert';
 import 'package:dr/actions/app_actions.dart';
 import 'package:dr/android_widget/android_widget_snapshot.dart';
 import 'package:dr/app_state.dart';
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/host_platform.dart';
 import 'package:dr/main.dart';
 import 'package:flutter/foundation.dart';
@@ -142,7 +141,6 @@ class AndroidWidgetSnapshotService {
     final operation = _tail.then((_) => work());
     _tail = operation.catchError((Object error, StackTrace stack) {
       _trace('operation-failed', 'queue', 'type=${error.runtimeType}');
-      diagnostics.report(error, stack, DiagnosticError.storage);
     });
     return operation;
   }
@@ -164,9 +162,7 @@ class AndroidWidgetSnapshotService {
   void scheduleSync(AppState state, {String reason = 'state-change'}) {
     if (!state.loginState.loggedIn || state.settingsState.noDataSaving) {
       unawaited(flush(state: state, reason: reason)
-          .catchError((Object error, StackTrace stack) {
-        diagnostics.report(error, stack, DiagnosticError.storage);
-      }));
+          .catchError((Object _) {}));
       return;
     }
     _pendingState = state;
@@ -174,9 +170,7 @@ class AndroidWidgetSnapshotService {
     _trace('scheduled', reason, 'debounceMs=${debounce.inMilliseconds}');
     _pendingSave?.cancel();
     _pendingSave = Timer(debounce, () {
-      unawaited(flush().catchError((Object error, StackTrace stack) {
-        diagnostics.report(error, stack, DiagnosticError.storage);
-      }));
+      unawaited(flush().catchError((Object _) {}));
     });
   }
 

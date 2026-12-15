@@ -40,7 +40,7 @@ Future<String?> showTwoFactorCodeDialog(
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(context.l10n.text('privacyConsent.cancel')),
+              child: Text(context.l10n.text('common.cancel')),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(

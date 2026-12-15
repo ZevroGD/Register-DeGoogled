@@ -34,7 +34,6 @@ import 'package:dr/platform_adapter.dart';
 import 'package:dr/reducer/reducer.dart';
 import 'package:dr/ui/about_app_dialog.dart';
 import 'package:dr/ui/login_page_content.dart';
-import 'package:dr/ui/privacy_data_details_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,16 +49,6 @@ const _errorForm =
     'https://docs.google.com/forms/d/e/1FAIpQLScTmSAZzj0bjwX_8IHVx9dVTTVrncJJpZo_D20dF7mrnU_zdQ/viewform';
 const _fork = 'https://github.com/Tobias-Bucci/digitales_register';
 const _original = 'https://github.com/miDeb/digitales_register';
-const _storeApp =
-    'market://details?id=it.bucci.digitalesregister&showAllReviews=true';
-const _storeWeb =
-    'https://play.google.com/store/apps/details?id=it.bucci.digitalesregister';
-const _appStoreReview =
-    'https://apps.apple.com/us/app/digitales-register-s%C3%BCdtirol/id6823350366?action=write-review';
-const _microsoftStoreApp = 'ms-windows-store://review/?ProductId=9N6033B6640C';
-const _microsoftStoreWeb = 'https://apps.microsoft.com/detail/9N6033B6640C';
-const _flathub =
-    'https://flathub.org/en/apps/io.github.tobias_bucci.digitales_register';
 const _contact = 'buccitobias774@gmail.com';
 
 /// The system browser and mail app: records what it is asked to open.
@@ -243,120 +232,6 @@ void main() {
       expect(browser.launches, isEmpty);
     });
 
-    testWidgets('the Play Store app opens the reviews', (tester) async {
-      await pumpHome(tester, const Scaffold());
-
-      expect(await openPlayStoreReviews('it.bucci.digitalesregister'), isTrue);
-      await settle(tester);
-
-      expect(browser.urls, [_storeApp]);
-      expect(find.text(_failed), findsNothing);
-    });
-
-    for (final (name, opens) in [
-      ('cannot open the reviews', false),
-      ('is missing', null),
-    ]) {
-      testWidgets('the Play Store website opens if the Store app $name',
-          (tester) async {
-        browser.opens = (url) => url.startsWith('market:') ? opens : true;
-        await pumpHome(tester, const Scaffold());
-
-        expect(
-            await openPlayStoreReviews('it.bucci.digitalesregister'), isTrue);
-        await settle(tester);
-
-        expect(browser.urls, [_storeApp, _storeWeb]);
-        expect(browser.launches.last.$2.webOnlyWindowName, '_blank');
-        expect(find.text(_failed), findsNothing);
-      });
-    }
-
-    testWidgets('neither the Store app nor the website tells the user once',
-        (tester) async {
-      browser.opens = (_) => false;
-      await pumpHome(tester, const Scaffold());
-
-      expect(await openPlayStoreReviews('it.bucci.digitalesregister'), isFalse);
-      await settle(tester);
-
-      expect(browser.urls, [_storeApp, _storeWeb]);
-      expect(find.text(_failed), findsOneWidget);
-    });
-  });
-
-  group('app stores', () {
-    for (final (os, store) in [
-      (HostOperatingSystem.android, AppStore.googlePlay),
-      (HostOperatingSystem.iOS, AppStore.appStore),
-      (HostOperatingSystem.macOS, AppStore.appStore),
-      (HostOperatingSystem.windows, AppStore.microsoftStore),
-      (HostOperatingSystem.linux, AppStore.flathub),
-    ]) {
-      test('${os.name} rates the app in ${store.name}', () {
-        HostPlatform.debugOverride = os;
-        expect(currentAppStore, store);
-      });
-    }
-
-    test('the Android check of the tests wins over the host', () {
-      isAndroidOverride = () => true;
-      expect(currentAppStore, AppStore.googlePlay);
-    });
-
-    for (final (store, urls) in [
-      (AppStore.googlePlay, [_storeApp]),
-      (AppStore.appStore, [_appStoreReview]),
-      (AppStore.microsoftStore, [_microsoftStoreApp]),
-      (AppStore.flathub, [_flathub]),
-    ]) {
-      testWidgets('${store.name} opens its reviews', (tester) async {
-        await pumpHome(tester, const Scaffold());
-
-        expect(await openStoreReviews(store), isTrue);
-        await settle(tester);
-
-        expect(browser.urls, urls);
-        expect(find.text(_failed), findsNothing);
-      });
-    }
-
-    for (final (name, opens) in [
-      ('cannot open the reviews', false),
-      ('is missing', null),
-    ]) {
-      testWidgets('the Microsoft Store website opens if the Store app $name',
-          (tester) async {
-        browser.opens =
-            (url) => url.startsWith('ms-windows-store:') ? opens : true;
-        await pumpHome(tester, const Scaffold());
-
-        expect(await openStoreReviews(AppStore.microsoftStore), isTrue);
-        await settle(tester);
-
-        expect(browser.urls, [_microsoftStoreApp, _microsoftStoreWeb]);
-        expect(browser.launches.last.$2.webOnlyWindowName, '_blank');
-        expect(find.text(_failed), findsNothing);
-      });
-    }
-
-    for (final (store, urls) in [
-      (AppStore.appStore, [_appStoreReview]),
-      (AppStore.microsoftStore, [_microsoftStoreApp, _microsoftStoreWeb]),
-      (AppStore.flathub, [_flathub]),
-    ]) {
-      testWidgets('${store.name} that does not open tells the user once',
-          (tester) async {
-        browser.opens = (_) => false;
-        await pumpHome(tester, const Scaffold());
-
-        expect(await openStoreReviews(store), isFalse);
-        await settle(tester);
-
-        expect(browser.urls, urls);
-        expect(find.text(_failed), findsOneWidget);
-      });
-    }
   });
 
   group('places', () {
@@ -428,66 +303,6 @@ void main() {
           prefixOnly: true);
     });
 
-    testWidgets('the settings: Play Store reviews', (tester) async {
-      await useLargeSurface(tester);
-      isAndroidOverride = () => true;
-      browser.opens = (_) => false;
-      await pumpApp(tester,
-          store: englishStore(), home: SettingsPageContainer());
-
-      await tapText(tester, 'Rate on Google Play Store');
-
-      expect(browser.urls, [_storeApp, _storeWeb]);
-      expect(find.text(_failed), findsOneWidget);
-    });
-
-    // Each platform offers the store that publishes the app there, and only
-    // that one.
-    const rateLabels = {
-      AppStore.googlePlay: 'Rate on Google Play Store',
-      AppStore.appStore: 'Rate on the App Store',
-      AppStore.microsoftStore: 'Rate on the Microsoft Store',
-      AppStore.flathub: 'Rate on Flathub',
-    };
-    for (final (os, store, address) in [
-      (HostOperatingSystem.iOS, AppStore.appStore, _appStoreReview),
-      (HostOperatingSystem.macOS, AppStore.appStore, _appStoreReview),
-      (HostOperatingSystem.linux, AppStore.flathub, _flathub),
-    ]) {
-      testWidgets('the settings on ${os.name}: ${store.name} reviews',
-          (tester) async {
-        await useLargeSurface(tester);
-        HostPlatform.debugOverride = os;
-        Future<void> open() => pumpApp(tester,
-            store: englishStore(), home: SettingsPageContainer());
-        await checkLinks(tester, open, {rateLabels[store]!: address});
-
-        await open();
-        await tester.pump(const Duration(milliseconds: 500));
-        for (final other in AppStore.values.where((s) => s != store)) {
-          expect(
-              find.text(rateLabels[other]!, skipOffstage: false), findsNothing,
-              reason: other.name);
-        }
-      });
-    }
-
-    // The tests run as Windows.
-    testWidgets('the settings on Windows: Microsoft Store reviews',
-        (tester) async {
-      await useLargeSurface(tester);
-      browser.opens = (_) => false;
-      await pumpApp(tester,
-          store: englishStore(), home: SettingsPageContainer());
-
-      await tapText(tester, 'Rate on the Microsoft Store');
-
-      expect(browser.urls, [_microsoftStoreApp, _microsoftStoreWeb]);
-      expect(find.text(_failed), findsOneWidget);
-      expect(find.text('Rate on Google Play Store', skipOffstage: false),
-          findsNothing);
-    });
-
     testWidgets('the login page', (tester) async {
       await useLargeSurface(tester);
       Future<void> open() => pumpApp(
@@ -523,21 +338,6 @@ void main() {
         expect(tester.getSize(button).width, greaterThanOrEqualTo(48),
             reason: label);
       }
-    });
-
-    // Both designs of the page call the same two handlers; outside the shell
-    // of the new design the page shows its Legacy look.
-    testWidgets('the privacy details', (tester) async {
-      await useLargeSurface(tester);
-      await checkLinks(
-        tester,
-        () => pumpHome(tester, const PrivacyDataDetailsPage()),
-        {
-          _contact: 'mailto:$_contact',
-          'Firebase privacy and data processing':
-              'https://firebase.google.com/support/privacy',
-        },
-      );
     });
 
     testWidgets('the error page of the error middleware', (tester) async {

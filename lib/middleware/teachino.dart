@@ -84,9 +84,7 @@ Future<Uri> teachinoSignInUrl({required String launchUrl}) async {
 Future<void> _deleteObsoleteTeachinoCodes(AccountScope scope) async {
   try {
     await secureStorage.delete(key: teachinoStudentCodesKey(scope));
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.storage);
-  }
+  } catch (_) {}
 }
 
 /// Wipes the Teachino session of the web view, when the app signs out or
@@ -94,7 +92,5 @@ Future<void> _deleteObsoleteTeachinoCodes(AccountScope scope) async {
 Future<void> _clearTeachinoWebSession() async {
   try {
     await clearTeachinoWebData();
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.storage);
-  }
+  } catch (_) {}
 }

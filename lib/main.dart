@@ -22,7 +22,6 @@ import 'dart:async';
 
 import 'package:built_redux/built_redux.dart';
 import 'package:dr/actions/app_actions.dart';
-import 'package:dr/analytics_service.dart';
 import 'package:dr/android_widget/android_widget_service.dart';
 import 'package:dr/app_clock.dart';
 import 'package:dr/app_language_controller.dart';
@@ -40,7 +39,6 @@ import 'package:dr/container/profile_container.dart';
 import 'package:dr/container/request_pass_reset_container.dart';
 import 'package:dr/container/settings_page.dart';
 import 'package:dr/desktop.dart';
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/i18n/app_language.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/middleware/middleware.dart';
@@ -109,8 +107,6 @@ Future<void> main() async {
   scaffoldKey = GlobalKey();
   scaffoldMessengerKey = GlobalKey();
   secureStorage = getFlutterSecureStorage();
-  await startupTimeline.step(
-      'p1_privacy_analytics', () => AnalyticsService.initLich());
   await startupTimeline.step('p1_app_clock', appClock.initialize);
   await _loadStartupUserPreferences();
   await startupTimeline.step('p1_legacy_cleanup', () async {
@@ -125,10 +121,6 @@ Future<void> main() async {
     middleware: middleware(),
   );
   startupTimeline.mark('p1_store_created');
-  AnalyticsService.refreshContext = () async {
-    await refreshProductAnalyticsContext(store.state);
-    await submitAcademicSummary(store.state);
-  };
   await startupTimeline.step(
     'p1_widget_launch_handler',
     () => AndroidWidgetPlatformBridge().registerLaunchHandler(
@@ -156,10 +148,6 @@ Future<void> main() async {
           .whenComplete(() {
         appLaunchGate.open();
         serverNotifications.isLoggedIn = () => store.state.loginState.loggedIn;
-        // Bugs only, as a category and a sanitized stack, and only with the
-        // diagnostics consent. Network failures never get this far.
-        serverNotifications.onUnexpectedError = (error, stack) =>
-            diagnostics.report(error, stack, DiagnosticError.notification);
         unawaited(serverNotifications.start());
       }),
     ),
@@ -231,14 +219,10 @@ Future<void> _initializeAfterFirstFrame({
   }
   startupTimeline.mark('p2_first_frame');
 
-  unawaited(AnalyticsService.initLich());
   unawaited(startupTimeline.step('p6_package_info', _loadPackageInfo));
   unawaited(startupTimeline.step(
       'p6_restore_preferences', () => _restoreUserPreferences(store)));
 
-  await AnalyticsService.logCustomEvent("app_first_frame", <String, Object>{
-    "elapsedMs": startupStopwatch.elapsedMilliseconds,
-  });
 
   onSchoolProxyUnavailable = _showSchoolProxyUnavailable;
 
@@ -397,12 +381,7 @@ Future<void> _loadStartupUserPreferences() async {
       AppLanguage.fromCode(_startupSettingsState.languageCode),
     ),
   );
-  final stopwatch = Stopwatch()..start();
   await startupTimeline.step('p1_theme', themeController.load);
-  stopwatch.stop();
-  await AnalyticsService.logCustomEvent("theme_loaded", <String, Object>{
-    "elapsedMs": stopwatch.elapsedMilliseconds,
-  });
 }
 
 Future<void> _loadPackageInfo() async {
@@ -473,9 +452,6 @@ class RegisterApp extends StatelessWidget {
               // The browser tab's title; native builds keep their app name.
               title: kIsWeb ? 'Digitales Register' : '',
               navigatorObservers: [
-                DiagnosticsNavigatorObserver(
-                    onScreen: (screen) =>
-                        unawaited(AnalyticsService.logScreenView(screen))),
                 if (kIsWeb) WebUrlSync.instance,
               ],
               scaffoldMessengerKey: scaffoldMessengerKey,
@@ -617,13 +593,6 @@ class LifecycleObserver with WidgetsBindingObserver {
   LifecycleObserver(this.onForeground, this.onBackground);
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    diagnostics.update(
-        'app_state',
-        state == AppLifecycleState.resumed
-            ? 'foreground'
-            : state == AppLifecycleState.paused
-                ? 'background'
-                : state.name);
     if (state == AppLifecycleState.resumed) {
       _foreground = true;
       // On every resume, also while an earlier one still runs: its prompt may
@@ -654,7 +623,6 @@ class LifecycleObserver with WidgetsBindingObserver {
         durationMs: timer.elapsedMilliseconds,
         detail: 'authenticated=$authenticated');
     if (!authenticated || !_foreground) return;
-    await AnalyticsService.logCustomEvent("app_opened");
     onForeground();
     runtimeTrace('AppStartup', 'resume-refresh-dispatched',
         durationMs: timer.elapsedMilliseconds);

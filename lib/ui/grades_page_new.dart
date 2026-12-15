@@ -127,7 +127,6 @@ class GradesPageNew extends StatelessWidget {
   final GradesPageCallbacks callbacks;
 
   void _showHistory(BuildContext context) {
-    GradesHistoryContainer.logOpened();
     showGradesHistoryPanel(
       context,
       comparison: compareGradeSemesters(

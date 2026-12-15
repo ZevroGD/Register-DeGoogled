@@ -178,7 +178,6 @@ Future<void> _retryUnreadableSavedState(
     // The account was left in the meantime.
   } catch (_) {
     // Still unreadable. The next action looks again after the interval.
-    privacyLog('technical_operation');
   } finally {
     _retryingUnreadable = false;
   }
@@ -197,7 +196,6 @@ Future<void> _writeToStorage(
   required bool deleting,
 }) async {
   if (_unreadableStorageKeys.contains(key) && !deleting) {
-    privacyLog('technical_operation');
     return;
   }
   await secureStorage.write(key: escapeKey(key), value: txt);
@@ -215,13 +213,11 @@ Future<String?> _readFromStorage(String key) async {
       final value = await secureStorage.read(key: escapeKey(key));
       _unreadableStorageKeys.remove(key);
       return value;
-    } catch (e, stack) {
-      privacyLog('technical_operation');
+    } catch (_) {
       if (attempt == 0) {
         await Future<void>.delayed(storageReadRetryDelay);
         continue;
       }
-      diagnostics.report(e, stack, DiagnosticError.storage);
       _unreadableStorageKeys.add(key);
       showSnackBar(tr('error.savedDataUnreadable'));
       return null;
@@ -240,8 +236,7 @@ Future<void> _saveNoData(
     // user in the settings before this action is dispatched.
     try {
       await _deleteCurrentAccountData(api.state, LocalDataTrigger.stopSaving);
-    } catch (error, stack) {
-      diagnostics.report(error, stack, DiagnosticError.storage);
+    } catch (_) {
       showSnackBar(tr('settings.storeData.deleteFailed'));
     }
   }

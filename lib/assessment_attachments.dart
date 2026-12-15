@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:dr/account_scope.dart';
 import 'package:dr/host_platform.dart';
-import 'package:dr/privacy_log.dart';
 import 'package:dr/util.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -209,7 +208,5 @@ Future<void> deleteAssessmentAttachmentFolder(AccountScope scope) async {
     } else if (await folder.exists()) {
       await folder.delete(recursive: true);
     }
-  } catch (_) {
-    privacyLog('technical_operation');
-  }
+  } catch (_) {}
 }

@@ -57,8 +57,7 @@ Future<void> _refreshAbsences(
     unawaited(api.actions.absencesActions.notLoaded());
     await _handleUnexpectedLogout(api, 'load');
     return;
-  } catch (error, stack) {
-    diagnostics.report(error, stack, DiagnosticError.http);
+  } catch (_) {
     unawaited(api.actions.absencesActions.notLoaded());
     return;
   }

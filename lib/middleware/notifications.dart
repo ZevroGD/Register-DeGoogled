@@ -64,11 +64,6 @@ Future<void> _deleteNotification(
   ActionHandler next,
   Action<Notification> action,
 ) async {
-  diagnostics.update(
-      'notification_type',
-      action.payload.type == 'message'
-          ? 'general'
-          : (action.payload.type ?? 'unknown'));
   final session = _Session.capture();
   await _rememberViewedSchoolNotifications([action.payload]);
   await next(action);

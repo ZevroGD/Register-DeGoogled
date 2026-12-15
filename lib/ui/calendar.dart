@@ -19,7 +19,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:dr/analytics_service.dart';
 import 'package:dr/calendar_load_log.dart';
 import 'package:dr/container/calendar_container.dart';
 import 'package:dr/container/calendar_detail_container.dart';
@@ -113,7 +112,6 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
         _dateRangeOpacityController.drive(_dateRangeOpacityTween);
 
     unawaited(_loadWeek(widget.vm.currentMonday));
-    AnalyticsService.logCustomEvent('calendar_viewed');
 
     super.initState();
   }

@@ -18,7 +18,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:dr/app_state.dart';
-import 'package:dr/diagnostics_service.dart';
 import 'package:dr/serializers.dart';
 import 'package:dr/study_data/study_data_service.dart';
 import 'package:dr/util.dart';
@@ -161,14 +160,12 @@ class AppStatePersistenceService {
       return;
     }
 
-    diagnostics.values({'operation': 'save', 'data_source': 'local'});
     try {
       await retryStorageWrite(
         () => request.writer(storageKey, toPersist),
         giveUp: () => generation != _generation,
       );
-    } catch (e, stack) {
-      diagnostics.report(e, stack, DiagnosticError.storage);
+    } catch (_) {
       _tryAgainLater(request, generation);
       onWriteFailed?.call();
       rethrow;
