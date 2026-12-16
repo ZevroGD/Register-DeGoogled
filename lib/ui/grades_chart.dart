@@ -36,11 +36,6 @@ class _Selection {
 }
 
 class GradesChart extends StatelessWidget {
-  /// How far from a grade a touch still selects it, in pixels. Without a limit
-  /// the selection snaps to the nearest grade wherever the finger is, however
-  /// far away, and cannot be cleared by dragging into empty space.
-  static const int maxSelectionDistancePx = 32;
-
   final VoidCallback? goFullscreen;
   final bool isFullscreen;
   final bool colorGrades;
@@ -215,7 +210,6 @@ class GradesChart extends StatelessWidget {
                   ? [
                       charts.SelectNearest(
                         eventTrigger: charts.SelectionTrigger.tapAndDrag,
-                        maximumDomainDistancePx: maxSelectionDistancePx,
                       ),
                     ]
                   : null,

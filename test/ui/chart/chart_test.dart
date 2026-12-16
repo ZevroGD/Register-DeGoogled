@@ -3,7 +3,6 @@ import 'package:charts_flutter/flutter.dart' as charts;
 import 'package:dr/app_state.dart';
 import 'package:dr/container/grades_chart_container.dart';
 import 'package:dr/data.dart';
-import 'package:dr/ui/grades_chart.dart';
 import 'package:dr/ui/grades_chart_page.dart';
 import 'package:dr/utc_date_time.dart';
 import 'package:flutter/material.dart';
@@ -173,43 +172,5 @@ void main() {
         chart.defaultRenderer! as charts.LineRendererConfig<DateTime>;
 
     expect(renderer.includePoints, isTrue);
-  });
-  testWidgets('the fullscreen chart selects only grades near the touch',
-      (tester) async {
-    final state = buildGradesPageState().rebuild(
-      (b) => b.gradesState.subjects = ListBuilder<Subject>(<Subject>[
-        buildSubject(
-          name: 'Fach1',
-          gradesAll: <Semester, BuiltList<GradeAll>>{
-            Semester.first: BuiltList<GradeAll>(<GradeAll>[
-              buildGradeAll(
-                date: UtcDateTime(2021, 1, 2),
-                grade: 775,
-                type: 'Schularbeit1',
-              ),
-              buildGradeAll(
-                date: UtcDateTime(2021, 3, 2),
-                grade: 800,
-                type: 'Schularbeit2',
-              ),
-            ]),
-          },
-        ),
-      ]),
-    );
-    final store = createStore(initialState: state);
-
-    await pumpApp(
-      tester,
-      store: store,
-      home: const Material(child: GradesChartContainer(isFullscreen: true)),
-    );
-    await settleFor(tester);
-
-    final chart = tester
-        .widget<charts.TimeSeriesChart>(find.byType(charts.TimeSeriesChart));
-    final nearest = chart.behaviors!.whereType<charts.SelectNearest>().single;
-
-    expect(nearest.maximumDomainDistancePx, GradesChart.maxSelectionDistancePx);
   });
 }
