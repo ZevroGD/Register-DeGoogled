@@ -6,8 +6,6 @@ on:
     paths-ignore: ["README.md"]
   pull_request:
   workflow_dispatch:
-  release:
-    types: [published]
 
 permissions:
   contents: read
@@ -82,55 +80,9 @@ jobs:
           dart run build_runner build --delete-conflicting-outputs
       - name: Build
         # Compiles the native code of the forks in packages/ (workmanager,
-        # biometric storage, file picker, FlutterFire). A debug build needs
-        # no signing key, no google-services.json and uploads nothing to
-        # Crashlytics; a release build would.
+        # biometric storage, file picker). A debug build needs no signing key;
+        # the signed release build is in android-release.yaml.
         run: flutter build apk --debug
-
-  build-linux:
-    name: Linux ${{ matrix.arch }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: x64
-            runner: ubuntu-22.04
-          - arch: arm64
-            runner: ubuntu-22.04-arm
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Linux build and runtime dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev \
-            libsecret-1-dev libjsoncpp-dev libstdc++-12-dev curl git unzip xz-utils \
-            zip python3 dpkg-dev desktop-file-utils appstream xdg-utils \
-            gnome-keyring dbus-x11 xvfb x11-utils libgl1-mesa-dri
-      - name: Set up Flutter on the native architecture
-        # Git bootstrap downloads the matching Linux Dart SDK on both architectures.
-        run: |
-          git clone --depth 1 --branch 3.47.7 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/flutter/bin/flutter" --version
-      - name: Build and validate release packages
-        run: bash tool/build_linux.sh "${{ matrix.arch }}"
-      - name: Test platform policies and package validation
-        run: |
-          flutter test test/telemetry_capabilities_test.dart test/assessment_attachments_test.dart
-          python3 tool/test_linux_packaging.py
-      - name: Smoke test the native release
-        run: bash tool/smoke_linux.sh "${{ matrix.arch }}"
-      - name: Test the portable installation
-        run: |
-          for archive in build/linux/packages/*.tar.gz; do
-            bash tool/test_linux_install.sh "$archive"
-          done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: linux-${{ matrix.arch }}
-          path: build/linux/packages/*
-          if-no-files-found: error
 
   test-packages:
     name: Package fork ${{ matrix.package }}
@@ -153,22 +105,3 @@ jobs:
         run: flutter test
       - name: Check that the tests changed no tracked files
         run: git diff --exit-code -- "packages/${{ matrix.package }}"
-
-  publish-linux:
-    if: github.event_name == 'release'
-    needs: build-linux
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: linux-*
-          path: packages
-          merge-multiple: true
-      - name: Attach both architectures to the published release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" packages/* --clobber
