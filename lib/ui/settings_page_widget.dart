@@ -30,6 +30,7 @@ import 'package:dr/i18n/app_language.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/legal_links.dart';
 import 'package:dr/platform_adapter.dart';
+import 'package:dr/project_links.dart';
 import 'package:dr/theme/app_palette.dart';
 import 'package:dr/theme_controller.dart';
 import 'package:dr/tutorial/tutorial_service.dart';
@@ -1280,25 +1281,19 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           leading: const Icon(Icons.feedback),
           title: Text(l10n.text('settings.advanced.feedback')),
           trailing: const Icon(Icons.open_in_new),
-          onTap: () => openExternalLink(
-            "https://docs.google.com/forms/d/e/1FAIpQLSdvhDufKHMVh4FzAUj5FiaGUjc8ma1DbD3NkRRHdWr4eE16hg/viewform?usp=pp_url&entry.804572866=${Uri.encodeQueryComponent(appVersion)}",
-          ),
+          onTap: () => openExternalLink(feedbackUrl(appVersion)),
         ),
         ListTile(
           leading: const Icon(Icons.code),
           trailing: const Icon(Icons.open_in_new),
           title: Text(l10n.text('settings.advanced.sourceFork')),
-          onTap: () => openExternalLink(
-            "https://github.com/Tobias-Bucci/digitales_register",
-          ),
+          onTap: () => openExternalLink(forkProjectUrl),
         ),
         ListTile(
           leading: const Icon(Icons.code),
           trailing: const Icon(Icons.open_in_new),
           title: Text(l10n.text('settings.advanced.sourceOriginal')),
-          onTap: () => openExternalLink(
-            "https://github.com/miDeb/digitales_register",
-          ),
+          onTap: () => openExternalLink(originalProjectUrl),
         ),
         ListTile(
           leading: const Icon(Icons.info_outline),

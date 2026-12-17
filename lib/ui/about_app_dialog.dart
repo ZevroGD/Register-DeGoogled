@@ -1,6 +1,7 @@
 import 'package:dr/external_links.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/legal_links.dart';
+import 'package:dr/project_links.dart';
 import 'package:dr/ui/glass_surface.dart' show GlassRimBorder;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -144,11 +145,11 @@ class AboutAppDialog extends StatelessWidget {
                             _link(
                                 context,
                                 l10n.text('settings.advanced.sourceFork'),
-                                'https://github.com/Tobias-Bucci/digitales_register'),
+                                forkProjectUrl),
                             _link(
                                 context,
                                 l10n.text('settings.advanced.sourceOriginal'),
-                                'https://github.com/miDeb/digitales_register'),
+                                originalProjectUrl),
                             _link(context, 'GNU GPLv3',
                                 'https://www.gnu.org/licenses/gpl-3.0.html'),
                             ListTile(

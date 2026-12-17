@@ -12,7 +12,7 @@ import '../support/test_harness.dart';
 // recognizers.
 
 const _oldProject = 'https://github.com/miDeb/digitales_register';
-const _newProject = 'https://github.com/Tobias-Bucci/digitales_register';
+const _newProject = 'https://github.com/ZevroGD/Register-DeGoogled';
 
 /// The links the dialog shows, in order.
 List<TextSpan> _links(WidgetTester tester) {
@@ -73,7 +73,7 @@ void main() {
 
     expect(_links(tester).map((span) => span.text), [
       'github.com/mideb/digitales_register',
-      'github.com/Tobias-Bucci/digitales_register',
+      'github.com/ZevroGD/Register-DeGoogled',
     ]);
   });
 

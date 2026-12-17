@@ -1,8 +1,8 @@
-> 2026-10-24 correction: current notice version is **5**. References below to
-> v4 and atLeast14 describe the previous policy. Current authorization requires
-> a completed v5 decision and the corresponding purpose consent, without an age
-> gate. New decisions do not store age. Platform exclusions and data boundaries
-> remain. For current iOS provisioning, see [iOS setup](IOS_FIREBASE_SETUP.md).
+> This document was written for the upstream app. In Register-DeGoogled the
+> Google/Firebase usage statistics, crash reporting and the privacy-consent
+> flow were removed, together with their rows below. The rows about polls and
+> announcements (`api.digitalesregister.com`) still apply: that server is not
+> run by this fork's maintainer.
 
 > 2026-11-07 addition: in-app announcements (issue #78). See the table rows
 > "App announcements" and the section "Notification server and Cloudflare". The
@@ -34,11 +34,6 @@
 > with the app data. Not sent anywhere and no analytics event. See the row
 > "Settings, favorites, …".
 
-> 2026-11-07 review: the public privacy policy (de, en, it, lld) now matches this
-> notice. The open review notes in the notice were resolved: register data stay
-> between the device and the school register, announcements rest on legitimate
-> interest, GA4 and BigQuery retention are 14 months as confirmed by the owner.
-
 # Privacy data inventory — version 4 (historical audit)
 
 Audited 2026-10-01 against this repository. Controller for this app fork, confirmed by the owner: see the privacy notice in the app. The school/register provider's roles and necessary-processing legal bases require legal review. This is an implementation inventory, not a legal compliance guarantee.
@@ -56,11 +51,6 @@ The app uses the selected school's existing API, not a newly introduced first-pa
 | Timetable, lesson topics, homework, class-register entries and course materials, API | Requested educational display and downloads | Personal or contextual education data | Caches/downloads remain until replaced/deleted; provider duration unknown. The homework summary, class register and course material caches are in the encrypted secure storage, under a key with a hash of school and user instead of their names (#169); older plain-text copies in SharedPreferences are deleted at start. The Android home-screen widget snapshot (homework, timetable, averages) stays in plain SharedPreferences on Android only, because the native widget reads it without the app; it is inside the app sandbox, with backup off. No other platform writes this copy (#173): iOS gives its widget its own app-group file, and on web, Windows, Linux, macOS and iOS an older copy is deleted at start | Necessary functions; Legal review required | Same |
 | School messages, confirmation actions and attachments, API | Requested communication functions with register provider | Personal/free text | Local cache/removal; remote message retention set by provider | Necessary functions; Legal review required | Same |
 | Settings, favorites, subject aliases, study notes, reminder/assessment plans, user | SharedPreferences and existing locally persisted app state; local functionality. Includes the markers that the intro was seen and a design was chosen (`designChoiceMade`). The dashboard's grade-deadline dates are stored per account under a key with a hash of school and user (`gradeDeadlineOverrides-v2-<hash>`); the older key with the user name and school address is moved on the account's first dashboard load and deleted (#175) | Can contain personal free text | Change/remove entries or delete app data; no uniform TTL | Requested local functionality; Legal review required | Same |
-| Privacy choices, current notice version, coarse age state and change time, user | One local SharedPreferences record; authorize separate telemetry purposes | Local personal preference; no exact age/birth date/year | New decision replaces record; app-data deletion removes it. Never uploaded as age/consent properties | Local consent management; Legal review required for necessary storage | Same |
-| Random UUIDv4 per installation/local saved account; installation namespace | Analytics account separation; encrypted local lookup map. Uploaded UUID never encodes username/email; no cross-device identity | Pseudonymous, not anonymous | Local map entry until the account is removed from the device (#142) or storage is deleted. SDK user ID clears on logout/revocation; server history is separate | Usage consent, current v5 (age confirmation in the dialog, not stored, no age gate) | Firebase only on Android and iOS (`lib/telemetry_capabilities.dart`, #162); no-op on macOS, Windows, Linux and the web |
-| Fixed screens/actions/results and nine allowlisted properties | Optional usage statistics to Google/Firebase; school_id additionally requires academic consent and non-demo | Pseudonymous; automatic SDK app/device/session and network context can identify indirectly | Project-reported GA4 14 months/reset on activity; not a blanket TTL for aggregate reports. Separate BigQuery retention required | Usage consent, current v5 (age confirmation in the dialog, not stored, no age gate) | Android; iOS only with real Firebase config; off on macOS (as the policy says, #162), Windows and Linux |
-| Canonical total average normalized to integer tenths, year/semester and count buckets | Additional pseudonymous school/grade aggregates to Firebase. No individual grades, subjects, teacher, class or attendance fields | Pseudonymous educational statistics tied to UUID and internal school ID | Local normalized fingerprint (`analyticsSnapshotV4:<analytics id>:<school>:<year>:<semester>` in the encrypted secure storage) deduplicates across sessions. Removing an account deletes its fingerprints with its identifier; a choice without grade statistics or without usage analytics deletes all of them (#174). Export needs own TTL. No server deletion workflow | Additional academic AND usage consent, current v5 (age confirmation in the dialog, not stored, no age gate), non-demo, unambiguous school | Same supported telemetry targets |
-| Sanitized fixed error codes, filtered Dart symbol frames, fixed technical keys/breadcrumbs; native automatic reports | Crashlytics to Google/Firebase for technical diagnostics; no Crashlytics account user identifier | Technical installation/session identifiers; native reports have platform metadata beyond Dart sanitizer | Disable and delete unsent reports on denial/withdrawal. Google describes 90 days before beginning removal from live/backup systems. Already uploaded reports not removed by local revocation | Diagnostics consent, current v5 (age confirmation in the dialog, not stored, no age gate) | Android; configured iOS; macOS, Windows and Linux no-op (#162) |
 | Network protocol entries / Wrapper | Local technical request category and completed/failed state only. No request/response payloads, URL host, query or multipart filename recorded | Minimized technical category; underlying request still contains necessary register data | Bounded existing protocol state; local removal/app storage controls | Necessary troubleshooting UI; no additional collection | Same core platforms |
 | Calendar events and sync records / register/user | Explicit sync writes events to selected device calendar using existing native channel. Calendar account provider may sync independently | Personal education/schedule content | Disable/cleanup supported app sync; remove remaining events and cloud copies in calendar provider. Local sync IDs in preferences until removed | Separate calendar permission/user action, not telemetry consent; Legal review required | Android native calendar adapter only; iOS/Windows currently unsupported fallback |
 | Downloaded files / local assessment attachment copies | Filesystem and user-chosen external readers; Android external cache copy for opening | May contain personal school documents | Delete attachments/downloads; reader/calendar/provider copies independently | Requested file function; Legal review required | Same core platforms |
@@ -81,15 +71,7 @@ The app uses the selected school's existing API, not a newly introduced first-pa
 
 ## Explicit absences and engineering limits
 
-- No active Firebase Cloud Messaging, push token handling, Firebase Performance, Advertising ID, ATT prompt, Ads linking, remarketing, user-provided Analytics data or precise location collection was found/added. `pubspec.yaml` contains no FCM dependency. `flutter_local_notifications` and `workmanager` are used only for the on-device school notifications and reminders above (local notifications and background checks, no push delivery or push token).
-- Necessary register data are not Analytics/Crashlytics event input. Automatic native crash metadata cannot be filtered by the Dart sanitizer; verify device traffic and crash behavior before release.
-- Firebase initialization errors close gates; optional telemetry failures never prevent login/navigation/core operations. One failed initialization is cached for the process.
-- Academic statistics use `overallGradeAverage(state)`, the same canonical function as displayed averages, plus eligibility/provenance/completeness checks. Empty grade sets are not contributed.
-- Published groups require at least 30 distinct pseudonymous identifiers. This is an internal engineering rule, not a statutory anonymity threshold.
-- Google contract applicability, international transfer safeguards, necessary-processing bases and handling of health-related register data require legal review. EU BigQuery location does not prove EU-only Firebase processing.
-- Secure local account ID lookup and normalized fingerprints are not sent to Firebase. A person on multiple devices can count as multiple pseudonymous users.
 
-References: [Firebase privacy](https://firebase.google.com/support/privacy), [Store checklist](STORE_PRIVACY_CHECKLIST.md). App notice exists in de/it/en/lld catalogs and includes the confirmed contact.
 
 ## Native exports (Issue #12)
 

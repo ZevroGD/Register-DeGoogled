@@ -24,6 +24,7 @@ import 'package:dr/container/login_page.dart';
 import 'package:dr/external_links.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/legal_links.dart';
+import 'package:dr/project_links.dart';
 import 'package:dr/school_search.dart';
 import 'package:dr/theme/auth_tokens.dart';
 import 'package:dr/ui/auth_layout.dart';
@@ -476,11 +477,7 @@ class _LoginPageContentState extends State<LoginPageContent>
   }
 
   Future<void> _sendFeedback() async {
-    await openExternalLink(Uri.https(
-      'docs.google.com',
-      '/forms/d/e/1FAIpQLSdvhDufKHMVh4FzAUj5FiaGUjc8ma1DbD3NkRRHdWr4eE16hg/viewform',
-      <String, String>{'usp': 'pp_url', 'entry.804572866': appVersion},
-    ).toString());
+    await openExternalLink(feedbackUrl(appVersion));
   }
 
   Widget _schoolField(AppLocalizations l10n) {

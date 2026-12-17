@@ -70,6 +70,7 @@ import 'package:dr/notification_feed.dart';
 import 'package:dr/page_payload_cache.dart';
 import 'package:dr/platform_adapter.dart';
 import 'package:dr/profile_picture.dart';
+import 'package:dr/project_links.dart';
 import 'package:dr/reminders/reminder_sync.dart';
 import 'package:dr/school_api_endpoints.dart';
 import 'package:dr/school_config_parser.dart';
@@ -246,9 +247,7 @@ NextActionHandler _errorMiddleware(
                       : e is ParseException
                           ? 'error.parse'
                           : 'error.generic',
-                  onContact: () => openExternalLink(
-                    "https://docs.google.com/forms/d/e/1FAIpQLScTmSAZzj0bjwX_8IHVx9dVTTVrncJJpZo_D20dF7mrnU_zdQ/viewform",
-                  ),
+                  onContact: () => openExternalLink(feedbackUrl(appVersion)),
                 ),
               ),
             );

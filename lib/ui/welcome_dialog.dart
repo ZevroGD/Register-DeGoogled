@@ -17,12 +17,10 @@
 
 import 'package:dr/external_links.dart';
 import 'package:dr/main.dart' show tr;
+import 'package:dr/project_links.dart';
 import 'package:dr/ui/dialog.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-
-const _originalProjectLink = 'https://github.com/miDeb/digitales_register';
-const _forkProjectLink = 'https://github.com/Tobias-Bucci/digitales_register';
 
 /// Shows the dialog that greets a new user and links both projects.
 Future<void> showWelcomeDialog(BuildContext context) {
@@ -43,9 +41,9 @@ class WelcomeDialog extends StatefulWidget {
 
 class _WelcomeDialogState extends State<WelcomeDialog> {
   final _originalProject = TapGestureRecognizer()
-    ..onTap = () => openExternalLink(_originalProjectLink);
+    ..onTap = () => openExternalLink(originalProjectUrl);
   final _forkProject = TapGestureRecognizer()
-    ..onTap = () => openExternalLink(_forkProjectLink);
+    ..onTap = () => openExternalLink(forkProjectUrl);
 
   @override
   void dispose() {
@@ -73,7 +71,7 @@ class _WelcomeDialogState extends State<WelcomeDialog> {
             ),
             TextSpan(text: tr('about.welcome.bodyMiddle')),
             TextSpan(
-              text: 'github.com/Tobias-Bucci/digitales_register',
+              text: 'github.com/ZevroGD/Register-DeGoogled',
               style: linkStyle,
               recognizer: _forkProject,
             ),

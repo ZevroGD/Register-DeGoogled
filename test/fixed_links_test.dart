@@ -44,10 +44,8 @@ import 'support/test_harness.dart';
 
 const _failed = 'This link could not be opened';
 const _feedbackForm =
-    'https://docs.google.com/forms/d/e/1FAIpQLSdvhDufKHMVh4FzAUj5FiaGUjc8ma1DbD3NkRRHdWr4eE16hg/viewform?usp=pp_url&entry.804572866=';
-const _errorForm =
-    'https://docs.google.com/forms/d/e/1FAIpQLScTmSAZzj0bjwX_8IHVx9dVTTVrncJJpZo_D20dF7mrnU_zdQ/viewform';
-const _fork = 'https://github.com/Tobias-Bucci/digitales_register';
+    'https://github.com/ZevroGD/Register-DeGoogled/issues/new';
+const _fork = 'https://github.com/ZevroGD/Register-DeGoogled';
 const _original = 'https://github.com/miDeb/digitales_register';
 const _contact = 'buccitobias774@gmail.com';
 
@@ -359,7 +357,7 @@ void main() {
         await tester.pumpAndSettle();
         await tapText(tester, 'Contact developer');
 
-        expect(browser.urls, [_errorForm]);
+        expect(browser.urls.single, startsWith(_feedbackForm));
         expect(find.text(_failed), opens ? findsNothing : findsOneWidget,
             reason: 'opens: $opens');
         await tester.pumpWidget(const SizedBox());

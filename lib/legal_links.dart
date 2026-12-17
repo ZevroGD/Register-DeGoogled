@@ -15,11 +15,10 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
-/// The app's privacy policy (GitHub Pages). The store listings link the same
-/// addresses, so they must keep working.
+/// The app's privacy policy, in the repository of the project.
 const privacyPolicyUrl =
-    'https://tobias-bucci.github.io/privacy-policy-digitales_register/';
+    'https://github.com/ZevroGD/Register-DeGoogled/blob/main/PRIVACY.md';
 
-/// How to delete the account and the data, for the stores' deletion links.
+/// How to delete the account and the data: a section of the privacy policy.
 const deleteAccountUrl =
-    'https://tobias-bucci.github.io/privacy-policy-digitales_register/delete-account.html';
+    'https://github.com/ZevroGD/Register-DeGoogled/blob/main/PRIVACY.md#deleting-your-data';
