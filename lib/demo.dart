@@ -467,9 +467,17 @@ class _DemoStore {
   Future<void> triggerNewNotifications() async {
     _changeDashboard();
     final current = now;
-    final sent = DateTime(current.year, current.month, current.day,
-            current.hour, current.minute, current.second)
-        .toIso8601String();
+    var sentTime = DateTime(current.year, current.month, current.day,
+        current.hour, current.minute, current.second);
+    // The entries of the demo carry fixed times of the day (08:00). Stamp the
+    // new ones after all of them, so that they are new at any time of the day.
+    for (final entry in [..._generalNotifications, ..._messages]) {
+      final time = DateTime.tryParse('${entry['timeSent']}');
+      if (time != null && !sentTime.isAfter(time)) {
+        sentTime = time.add(const Duration(seconds: 1));
+      }
+    }
+    final sent = sentTime.toIso8601String();
     for (final notification in _generalNotifications) {
       notification['read'] = false;
       notification['timeSent'] = sent;
