@@ -48,6 +48,7 @@ import 'package:dr/ui/compact_day_list.dart';
 import 'package:dr/ui/controlled_text_builder.dart';
 import 'package:dr/ui/dashboard_app_header.dart';
 import 'package:dr/ui/dashboard_columns.dart';
+import 'package:dr/ui/dashboard_notifications.dart';
 import 'package:dr/ui/dialog.dart';
 import 'package:dr/ui/favorite_subject_filter.dart';
 import 'package:dr/ui/glass_page.dart'
@@ -578,7 +579,12 @@ class _DaysWidgetState extends State<DaysWidget> {
         activeFavoriteSubject,
         modern: modern,
       );
-      return modern ? _modernTop(header) : header;
+      return modern
+          ? _modernTop(header)
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [const DashboardNotificationsSection(), header],
+            );
     }
     if (isLast) {
       // The list view already ends above the navigation bar. In the new

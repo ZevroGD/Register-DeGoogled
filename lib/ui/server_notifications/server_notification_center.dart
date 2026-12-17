@@ -443,7 +443,7 @@ class _NotificationList extends StatelessWidget {
                                 context, repository, item.id)),
                       ),
                     SchoolFeedEntry(notification: final item) =>
-                      _SchoolNotificationTile(
+                      SchoolNotificationTile(
                         key: ValueKey(_keyOfSchool(item.id)),
                         item: item,
                         icon: SchoolNotificationIcon.of(item,
@@ -825,8 +825,8 @@ class _NotificationTile extends StatelessWidget {
   }
 }
 
-class _SchoolNotificationTile extends StatelessWidget {
-  const _SchoolNotificationTile({
+class SchoolNotificationTile extends StatelessWidget {
+  const SchoolNotificationTile({
     super.key,
     required this.item,
     required this.icon,
