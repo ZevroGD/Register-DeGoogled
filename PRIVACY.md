@@ -14,8 +14,7 @@ school and of the Digitales Register.
   not use Google Play Services or Firebase. It works on phones without Google
   Play. The maintainer of this fork runs no server and receives no data.
 - App announcements and polls come from `api.digitalesregister.com`, a server
-  run by the author of the upstream app, not by the maintainer of this fork. It
-  sits behind Cloudflare. While the app is open it asks for announcements and
+  not run by the maintainer of this fork. It sits behind Cloudflare. While the app is open it asks for announcements and
   sends your platform, app version and language; like any web request this also
   shows your IP address to that server and to Cloudflare. Only if you vote in a
   poll, the app also sends the option you chose and a random installation ID.
