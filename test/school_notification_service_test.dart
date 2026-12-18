@@ -1504,6 +1504,7 @@ void main() {
           {
             'id': 7,
             'type': 'gradeGroup',
+            'homework': 0,
             'title': 'Schularbeit',
             'label': 'Physik'
           },

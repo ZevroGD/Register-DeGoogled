@@ -299,7 +299,10 @@ Map<String, SchoolDashboardEntry>? parseSchoolDashboard(Object? response) {
       final kind = switch (item['type']) {
         'grade' => 'grade',
         'lessonHomework' => 'homework',
-        'gradeGroup' => 'test',
+        // A grade group is a test only where the register marks it as one
+        // (`homework` is 0, the `warning` of the dashboard). Otherwise it is
+        // graded homework, which the notification must not call a test.
+        'gradeGroup' => item['homework'] == 0 ? 'test' : 'homework',
         _ => null,
       };
       if (kind == null) continue;

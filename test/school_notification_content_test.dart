@@ -339,7 +339,13 @@ void main() {
               'title': 'S. 4',
               'label': 'Deutsch'
             },
-            {'id': 3, 'type': 'gradeGroup', 'title': 'Test', 'label': 'Physik'},
+            {
+              'id': 3,
+              'type': 'gradeGroup',
+              'homework': 0,
+              'title': 'Test',
+              'label': 'Physik'
+            },
             {'id': 4, 'type': 'homework', 'title': 'My own reminder'},
             {'id': 5, 'type': 'observation', 'title': 'Note'},
             {'type': 'grade', 'grade': '7'},
@@ -354,6 +360,39 @@ void main() {
       final restored = SchoolDashboardEntry.fromJson(entries['g:1']!.toJson());
       expect(restored?.key, 'g:1');
       expect(restored?.grade, 850);
+    });
+
+    test('a grade group is a test only where the register marks it as one', () {
+      final entries = parseSchoolDashboard([
+        {
+          'date': '2026-11-16 00:00:00',
+          'items': [
+            {
+              'id': 1,
+              'type': 'gradeGroup',
+              'homework': 0,
+              'title': 'Schularbeit',
+              'label': 'Physik'
+            },
+            {
+              'id': 2,
+              'type': 'gradeGroup',
+              'homework': 1,
+              'title': 'Hausübung',
+              'label': 'Mathematik'
+            },
+            {
+              'id': 3,
+              'type': 'gradeGroup',
+              'title': 'Ohne Angabe',
+              'label': 'Deutsch'
+            },
+          ]
+        }
+      ])!;
+      expect(entries['h:1']!.kind, 'test');
+      expect(entries['h:2']!.kind, 'homework');
+      expect(entries['h:3']!.kind, 'homework');
     });
 
     test('a malformed response is no snapshot, never an empty baseline', () {
@@ -387,7 +426,13 @@ void main() {
             'title': 'S. 4',
             'label': 'Deutsch'
           },
-          {'id': 8, 'type': 'gradeGroup', 'title': 'Test', 'label': 'Physik'},
+          {
+            'id': 8,
+            'type': 'gradeGroup',
+            'homework': 0,
+            'title': 'Test',
+            'label': 'Physik'
+          },
         ]),
       ])!;
       final changes = diffSchoolDashboard(before, after);
