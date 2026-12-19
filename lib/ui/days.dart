@@ -1001,13 +1001,13 @@ class _DaysWidgetState extends State<DaysWidget> {
               children: <Widget>[
                 ValueListenableBuilder(
                   valueListenable: _showScrollUp,
-                  builder: (context, bool value, child) {
-                    if (value) {
-                      return child!;
-                    } else {
-                      return const SizedBox();
-                    }
-                  },
+                  builder: (context, bool value, child) => AnimatedSize(
+                    duration: const Duration(milliseconds: 200),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 200),
+                      child: value ? child : const SizedBox(),
+                    ),
+                  ),
                   child: FloatingActionButton(
                     backgroundColor: Theme.of(context).colorScheme.surface,
                     foregroundColor: Theme.of(context).colorScheme.onSurface,
