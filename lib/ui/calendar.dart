@@ -312,6 +312,10 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
         builder: (context, pagerConstraints) {
           _keepTargetPageOnResize(pagerConstraints.maxWidth);
           return PageView.builder(
+            // Builds the weeks next to the shown one while the finger is off
+            // the screen: a week is a lot of widgets, and building it in the
+            // middle of a swipe drops frames.
+            allowImplicitScrolling: true,
             itemBuilder: (BuildContext context, int index) {
               return CalendarWeekContainer(
                 monday: mondayOf(index),
