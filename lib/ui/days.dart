@@ -1001,12 +1001,12 @@ class _DaysWidgetState extends State<DaysWidget> {
               children: <Widget>[
                 ValueListenableBuilder(
                   valueListenable: _showScrollUp,
-                  builder: (context, bool value, child) => AnimatedSize(
+                  // Only a fade: the column ends at the bottom, so the button
+                  // appearing above the others moves nothing. A size
+                  // animation here made it fly in and cut off its fade-out.
+                  builder: (context, bool value, child) => AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 200),
-                      child: value ? child : const SizedBox(),
-                    ),
+                    child: value ? child : const SizedBox(),
                   ),
                   child: FloatingActionButton(
                     backgroundColor: Theme.of(context).colorScheme.surface,
