@@ -1499,6 +1499,8 @@ void main() {
       expect(button, findsNothing);
       final legacyButton =
           find.widgetWithIcon(FloatingActionButton, Icons.arrow_upward_rounded);
+      // The button fades in.
+      await settleFor(tester, duration: const Duration(milliseconds: 300));
       await tester.tap(legacyButton);
       await settleFor(tester, duration: const Duration(milliseconds: 700));
 
