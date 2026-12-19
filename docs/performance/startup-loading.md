@@ -331,3 +331,19 @@ then `adb logcat -d | grep "\[startup\]"`. Cases worth running:
 
 Not run: release builds (`assembleRelease` uploads to Crashlytics), iOS (no
 macOS), Linux desktop, a real phone.
+
+## Register-DeGoogled: short launch fade by default
+
+The measurements above show that the launch animation, not the loading, decides
+when the app is usable: the full animation (1.3 s intro, 0.5 s reveal) keeps the
+app covered for at least 1.8 s after the first frame, even when the saved data
+is mounted after about 0.1 s. In this fork the default mode is the short
+cross-fade (`LaunchAnimationMode.reduced`, 0.3 s), which waits for the gate and
+nothing else. `--dart-define=DR_LAUNCH_ANIMATION=full|off` still forces the full
+animation or no overlay.
+
+Expected effect, from the numbers above and not measured on a device: the app is
+usable about 0.3 s after the gate opens instead of about 1.8 s after the first
+frame. Process start, engine start and the first frame are unchanged, and cold
+starts on a slow phone stay above one second. The Firebase and consent steps of
+the upstream start-up no longer exist in this fork.

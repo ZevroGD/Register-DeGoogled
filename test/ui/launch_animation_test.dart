@@ -292,4 +292,9 @@ void main() {
     expect(read('windows/runner/win32_window.cpp'),
         allOf(contains(rgb(light)), contains(rgb(dark))));
   });
+
+  testWidgets('the app starts with the short fade unless told otherwise',
+      (tester) async {
+    expect(LaunchAnimationMode.resolve(), LaunchAnimationMode.reduced);
+  });
 }

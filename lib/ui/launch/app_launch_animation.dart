@@ -30,27 +30,24 @@ enum LaunchAnimationMode {
   /// The full choreography.
   full,
 
-  /// A short fade, used when the platform asks for reduced motion.
+  /// A short fade; the default.
   reduced,
 
   /// No overlay at all.
   off;
 
-  /// `--dart-define=DR_LAUNCH_ANIMATION=full|reduced|off` forces a mode;
-  /// without it the platform's reduced-motion setting decides.
+  /// `--dart-define=DR_LAUNCH_ANIMATION=full|reduced|off` forces a mode.
+  /// Without it the app starts with the short cross-fade: the full animation
+  /// keeps the app covered for at least 1.8 s after the first frame, however
+  /// fast it is ready.
   static LaunchAnimationMode resolve() {
     switch (const String.fromEnvironment('DR_LAUNCH_ANIMATION')) {
       case 'full':
         return full;
-      case 'reduced':
-        return reduced;
       case 'off':
         return off;
     }
-    return WidgetsBinding
-            .instance.platformDispatcher.accessibilityFeatures.disableAnimations
-        ? reduced
-        : full;
+    return reduced;
   }
 }
 
