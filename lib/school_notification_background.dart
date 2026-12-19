@@ -91,13 +91,15 @@ class SchoolNotificationScheduler {
   Future<void> cancel() =>
       _workmanager.cancelByUniqueName(schoolNotificationTask);
 
-  Future<void> schedule() => _workmanager.registerPeriodicTask(
+  /// Android runs periodic work no more often than every 15 minutes.
+  Future<void> schedule({Duration interval = schoolNotificationInterval}) =>
+      _workmanager.registerPeriodicTask(
         schoolNotificationTask,
         schoolNotificationTask,
-        frequency: schoolNotificationInterval,
+        frequency: interval,
         // The reference permits the first Android run immediately. A UI run
         // still skips authentication; baselines suppress the old unread inbox.
-        initialDelay: _android ? Duration.zero : schoolNotificationInterval,
+        initialDelay: _android ? Duration.zero : interval,
         constraints: Constraints(networkType: NetworkType.connected),
         existingWorkPolicy: _android
             ? ExistingPeriodicWorkPolicy.update

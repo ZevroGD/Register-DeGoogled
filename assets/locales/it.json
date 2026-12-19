@@ -1233,5 +1233,6 @@
   "schoolNotifications.debug.failures": "Errori consecutivi",
   "schoolNotifications.debug.platform": "Piattaforma e impostazioni",
   "schoolNotifications.debug.log": "Controlli recenti",
-  "schoolNotifications.debug.empty": "Nessun controllo in background registrato."
+  "schoolNotifications.debug.empty": "Nessun controllo in background registrato.",
+  "schoolNotifications.settings.interval": "Controlla ogni"
 }

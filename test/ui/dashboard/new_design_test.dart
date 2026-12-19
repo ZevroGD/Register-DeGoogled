@@ -1210,7 +1210,7 @@ void main() {
       expect(find.byType(DayWidget), findsNothing);
     });
 
-    testWidgets('both designs keep the bell of the app notifications',
+    testWidgets('new has the bell of the app notifications in the header',
         (tester) async {
       const bell = Key('server-notification-bell');
 
@@ -1222,14 +1222,9 @@ void main() {
         ),
         findsOneWidget,
       );
-
-      await _pumpDashboard(tester, _dashboardState(), newDesign: false);
-      expect(find.byType(DashboardAppHeader), findsNothing);
-      expect(find.byKey(bell), findsOneWidget);
     });
 
-    testWidgets('both designs have one bell, counting both sources',
-        (tester) async {
+    testWidgets('new has one bell, counting both sources', (tester) async {
       const bell = Key('server-notification-bell');
       final state = _dashboardState(
         notifications: [buildNotification(type: 'grade')],
@@ -1241,13 +1236,19 @@ void main() {
         find.descendant(of: find.byKey(bell), matching: find.text('1')),
         findsOneWidget,
       );
+    });
 
-      await _pumpDashboard(tester, state, newDesign: false);
-      expect(find.byKey(bell), findsOneWidget);
-      expect(
-        find.descendant(of: find.byKey(bell), matching: find.text('1')),
-        findsOneWidget,
+    testWidgets('legacy lists the notifications and has no school bell',
+        (tester) async {
+      await _pumpDashboard(
+        tester,
+        _dashboardState(notifications: [buildNotification(type: 'grade')]),
+        newDesign: false,
       );
+
+      expect(find.byKey(const Key('dashboard-notifications')), findsOneWidget);
+      expect(find.byType(NotificationIconContainer), findsNothing);
+      expect(find.byKey(const Key('server-notification-bell')), findsNothing);
     });
 
     testWidgets('the list of the app notifications clears the bar',
@@ -1267,7 +1268,7 @@ void main() {
       await _finish(tester);
     });
 
-    testWidgets('legacy keeps the app bar, bell and sidebar', (tester) async {
+    testWidgets('legacy keeps the app bar and sidebar', (tester) async {
       await _pumpDashboard(
         tester,
         _dashboardState(notifications: [buildNotification(type: 'grade')]),
@@ -1276,7 +1277,7 @@ void main() {
 
       expect(find.byType(DashboardAppHeader), findsNothing);
       expect(find.byType(FloatingNavigationBar), findsNothing);
-      expect(find.byType(NotificationIconContainer), findsOneWidget);
+      expect(find.byType(NotificationIconContainer), findsNothing);
       expect(find.byIcon(Icons.menu), findsOneWidget);
       expect(find.byType(DayWidget), findsOneWidget);
       expect(find.byType(EventBanner), findsNothing);

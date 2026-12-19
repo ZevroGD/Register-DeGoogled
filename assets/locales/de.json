@@ -1233,5 +1233,6 @@
   "schoolNotifications.debug.failures": "Fehler in Folge",
   "schoolNotifications.debug.platform": "Plattform und Einstellungen",
   "schoolNotifications.debug.log": "Letzte Prüfungen",
-  "schoolNotifications.debug.empty": "Noch keine Hintergrundprüfung aufgezeichnet."
+  "schoolNotifications.debug.empty": "Noch keine Hintergrundprüfung aufgezeichnet.",
+  "schoolNotifications.settings.interval": "Prüfintervall"
 }

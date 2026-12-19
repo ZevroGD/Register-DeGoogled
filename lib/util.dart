@@ -42,6 +42,14 @@ String get appVersion {
   return packageInfo.version;
 }
 
+/// The build a release workflow stamped into the app, or empty.
+const _buildLabel = String.fromEnvironment('DR_BUILD');
+
+/// The version for what the user reads. Builds of the same version differ only
+/// by their number, so it is named. Not for what is sent anywhere.
+String get appVersionWithBuild =>
+    _buildLabel.isEmpty ? appVersion : '$appVersion (build $_buildLabel)';
+
 void setPackageInfo(PackageInfo info) {
   packageInfo = info;
 }

@@ -1233,5 +1233,6 @@
   "schoolNotifications.debug.failures": "Failures in a row",
   "schoolNotifications.debug.platform": "Platform and settings",
   "schoolNotifications.debug.log": "Recent checks",
-  "schoolNotifications.debug.empty": "No background check recorded yet."
+  "schoolNotifications.debug.empty": "No background check recorded yet.",
+  "schoolNotifications.settings.interval": "Check every"
 }

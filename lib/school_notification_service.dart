@@ -45,6 +45,10 @@ const schoolNotificationChannels = [
 const _activeAccountKey = 'school-notification-active';
 const _sessionKey = 'school-notification-session';
 const _backgroundAllowedKey = 'school-notification-background';
+const _intervalKey = 'school-notification-interval-minutes';
+
+/// The minutes between two background checks the user can choose from.
+const schoolNotificationIntervalChoices = [15, 30, 60, 120, 360];
 const _permissionKey = 'school-notification-permission';
 const _foregroundUntilKey = 'school-notification-foreground-until';
 const _desktopConsentKey = 'school-notification-desktop-consent';
@@ -177,6 +181,7 @@ class SchoolNotificationService extends ChangeNotifier
   bool permissionRequested = false;
   String? activeAccount;
   bool backgroundAvailable = true;
+  int intervalMinutes = schoolNotificationInterval.inMinutes;
   SchoolNotificationPreferences preferences = SchoolNotificationPreferences();
   Map<String, dynamic> diagnostics = {};
   Map<String, dynamic> platformStatus = {};
@@ -678,6 +683,7 @@ class SchoolNotificationService extends ChangeNotifier
 
   Future<void> reload() async {
     if (!supported || !_initialized) return;
+    intervalMinutes = await _readInterval();
     await _locked(() async {
       await _loadPreferences();
       granted = await _hasPermission();
@@ -1118,6 +1124,22 @@ class SchoolNotificationService extends ChangeNotifier
     }
   }
 
+  Future<int> _readInterval() async {
+    final saved = int.tryParse(await _storage.read(key: _intervalKey) ?? '');
+    return schoolNotificationIntervalChoices.contains(saved)
+        ? saved!
+        : schoolNotificationInterval.inMinutes;
+  }
+
+  /// Chooses how often the background check runs, and applies it at once.
+  Future<void> setInterval(int minutes) async {
+    if (!schoolNotificationIntervalChoices.contains(minutes)) return;
+    await _storage.write(key: _intervalKey, value: '$minutes');
+    intervalMinutes = minutes;
+    notifyListeners();
+    await schedule();
+  }
+
   Future<void> schedule() => _scheduleMutex.protect(_schedule);
 
   Future<void> _schedule() async {
@@ -1143,7 +1165,8 @@ class SchoolNotificationService extends ChangeNotifier
           notifyListeners();
           return;
         }
-        await _scheduler.schedule();
+        intervalMinutes = await _readInterval();
+        await _scheduler.schedule(interval: Duration(minutes: intervalMinutes));
       }
       backgroundAvailable = true;
       if (HostPlatform.isAndroid || HostPlatform.isIOS) {

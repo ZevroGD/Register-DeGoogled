@@ -47,7 +47,10 @@ jobs:
             echo "keyPassword=$KEY_PASSWORD"
           } > android/key.properties
       - name: Build
-        run: flutter build apk --release
+        run: |
+          flutter build apk --release \
+            --build-number=$((100 + GITHUB_RUN_NUMBER)) \
+            --dart-define=DR_BUILD=$GITHUB_RUN_NUMBER
       - name: Check the APK
         # Informational: shows the package name and the signing certificate.
         continue-on-error: true
@@ -60,21 +63,23 @@ jobs:
       - name: Name the APK
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
-          cp build/app/outputs/flutter-apk/app-release.apk "register-degoogled-$VERSION.apk"
+          APK="register-degoogled-$VERSION-build$GITHUB_RUN_NUMBER.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$APK"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "APK=$APK" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: register-degoogled-${{ env.VERSION }}
-          path: register-degoogled-${{ env.VERSION }}.apk
+          name: register-degoogled-${{ env.VERSION }}-build${{ github.run_number }}
+          path: ${{ env.APK }}
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
-            gh release create "$GITHUB_REF_NAME" "register-degoogled-$VERSION.apk" \
+            gh release create "$GITHUB_REF_NAME" "$APK" \
               --title "$GITHUB_REF_NAME" --generate-notes
           else
-            gh release create "build-$GITHUB_RUN_NUMBER" "register-degoogled-$VERSION.apk" \
+            gh release create "build-$GITHUB_RUN_NUMBER" "$APK" \
               --target "$GITHUB_SHA" --prerelease \
               --title "Build $GITHUB_RUN_NUMBER ($VERSION)" \
               --notes "Test build of ${GITHUB_SHA::7}."

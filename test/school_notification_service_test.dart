@@ -896,7 +896,8 @@ void main() {
   test('account switching keeps periodic work, explicit logout cancels it',
       () async {
     final scheduler = _Scheduler();
-    when(() => scheduler.schedule()).thenAnswer((_) async {});
+    when(() => scheduler.schedule(interval: const Duration(minutes: 15)))
+        .thenAnswer((_) async {});
     when(() => scheduler.cancel()).thenAnswer((_) async {});
     await mobile(scheduler: scheduler);
     clearInteractions(scheduler);
@@ -904,7 +905,8 @@ void main() {
     verifyNever(() => scheduler.cancel());
     await service.activate('https://other-school.example', user,
         backgroundAllowed: true);
-    verify(() => scheduler.schedule()).called(1);
+    verify(() => scheduler.schedule(interval: const Duration(minutes: 15)))
+        .called(1);
     verifyNever(() => scheduler.cancel());
     await service.deactivate();
     verify(() => scheduler.cancel()).called(1);

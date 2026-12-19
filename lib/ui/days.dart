@@ -30,7 +30,6 @@ import 'package:dr/container/dashboard_events_container.dart';
 import 'package:dr/container/dashboard_overview.dart';
 import 'package:dr/container/days_container.dart';
 import 'package:dr/container/homework_filter_container.dart';
-import 'package:dr/container/notification_icon_container.dart';
 import 'package:dr/container/sidebar_container.dart';
 import 'package:dr/dashboard_items.dart';
 import 'package:dr/data.dart';
@@ -60,6 +59,7 @@ import 'package:dr/ui/linkified_text.dart';
 import 'package:dr/ui/new_entries_indicator.dart';
 import 'package:dr/ui/no_internet.dart';
 import 'package:dr/ui/readable_content.dart';
+import 'package:dr/ui/server_notifications/server_notification_bell.dart';
 import 'package:dr/ui/settings_page_new.dart'
     show SettingsSheetActions, SettingsSheetKeyboardInset;
 import 'package:dr/utc_date_time.dart';
@@ -1086,7 +1086,10 @@ class _DaysWidgetState extends State<DaysWidget> {
                       ),
                     ),
                   ),
-                const NotificationIconContainer(),
+                // The school's notifications are listed on the dashboard. The
+                // bell is only for the announcements of the app, and only
+                // while there are any.
+                const ServerNotificationBell(hideWhenEmpty: true),
               ],
             ),
       drawerBuilder: (widgetSelected, goHome, currentSelected, tabletMode) {

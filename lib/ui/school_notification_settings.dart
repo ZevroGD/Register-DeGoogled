@@ -144,6 +144,30 @@ class _SchoolNotificationSettingsState extends State<SchoolNotificationSettings>
               ),
             ]),
           ),
+        ListTile(
+          leading: const Icon(Icons.schedule_outlined),
+          title: Text(l10n.text('schoolNotifications.settings.interval')),
+          trailing: DropdownButton<int>(
+            key: const Key('school-notification-interval'),
+            value: schoolNotificationIntervalChoices
+                    .contains(service.intervalMinutes)
+                ? service.intervalMinutes
+                : schoolNotificationIntervalChoices.first,
+            items: [
+              for (final minutes in schoolNotificationIntervalChoices)
+                DropdownMenuItem(
+                  value: minutes,
+                  child: Text(
+                      minutes < 60 ? '$minutes min' : '${minutes ~/ 60} h'),
+                ),
+            ],
+            onChanged: _busy || !service.preferences.enabled
+                ? null
+                : (value) {
+                    if (value != null) _run(() => service.setInterval(value));
+                  },
+          ),
+        ),
         SwitchListTile.adaptive(
           secondary: const Icon(Icons.school_outlined),
           title: Text(l10n.text('schoolNotifications.grade.title')),

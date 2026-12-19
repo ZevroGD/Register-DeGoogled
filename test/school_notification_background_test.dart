@@ -150,6 +150,33 @@ void main() {
     });
   }
 
+  test('the interval the user chose is the frequency of the periodic work',
+      () async {
+    final work = _Workmanager();
+    registerFallbackValue(Constraints(networkType: NetworkType.connected));
+    when(() => work.registerPeriodicTask(
+            schoolNotificationTask, schoolNotificationTask,
+            frequency: any(named: 'frequency'),
+            initialDelay: any(named: 'initialDelay'),
+            constraints: any(named: 'constraints'),
+            existingWorkPolicy: any(named: 'existingWorkPolicy'),
+            backoffPolicy: any(named: 'backoffPolicy'),
+            backoffPolicyDelay: any(named: 'backoffPolicyDelay')))
+        .thenAnswer((_) async {});
+
+    await SchoolNotificationScheduler(workmanager: work, android: true)
+        .schedule(interval: const Duration(hours: 2));
+
+    verify(() => work.registerPeriodicTask(
+        schoolNotificationTask, schoolNotificationTask,
+        frequency: const Duration(hours: 2),
+        initialDelay: Duration.zero,
+        constraints: any(named: 'constraints'),
+        existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
+        backoffPolicy: BackoffPolicy.exponential,
+        backoffPolicyDelay: const Duration(minutes: 1))).called(1);
+  });
+
   test('foreground mark from a killed process or reboot never blocks a worker',
       () {
     final now = DateTime.utc(2026, 10, 25, 10);
