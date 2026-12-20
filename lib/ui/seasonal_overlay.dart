@@ -158,18 +158,18 @@ class _SnowPainter extends CustomPainter {
 
   static List<_Flake> _makeFlakes() {
     final random = math.Random(24);
-    return List.generate(24, (_) {
-      final radius = 0.9 + random.nextDouble() * 2.6;
+    return List.generate(30, (_) {
+      final radius = 1 + random.nextDouble() * 3.2;
       return _Flake(
         x: random.nextDouble(),
         phase: random.nextDouble(),
-        fallCycles: 3 + random.nextInt(3),
+        fallCycles: 4 + random.nextInt(3),
         swayCycles: 9 + random.nextInt(6),
         spinCycles: 1 + random.nextInt(3),
-        sway: 4 + random.nextDouble() * 10,
+        sway: 5 + random.nextDouble() * 13,
         radius: radius,
-        opacity: 0.06 + random.nextDouble() * 0.16,
-        blurred: radius < 2.2 && random.nextInt(3) == 0,
+        opacity: 0.1 + random.nextDouble() * 0.26,
+        blurred: radius < 2.6 && random.nextInt(3) == 0,
       );
     });
   }
@@ -191,7 +191,7 @@ class _SnowPainter extends CustomPainter {
           math.sin((flake.phase + t * flake.swayCycles) * 2 * math.pi) *
               flake.sway;
       final faded = color.withValues(alpha: flake.opacity);
-      if (flake.radius < 2) {
+      if (flake.radius < 2.2) {
         final paint = flake.blurred ? soft : dot;
         paint.color = faded;
         canvas.drawCircle(Offset(x, y), flake.radius, paint);
