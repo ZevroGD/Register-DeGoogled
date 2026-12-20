@@ -8,7 +8,7 @@ const defaultServerNotificationBaseUrl = 'https://api.digitalesregister.com';
 /// adds the announcements of the upstream server to a
 /// build: nothing is fetched and the bell is not shown.
 const serverNotificationsEnabledByBuild =
-    bool.fromEnvironment('DR_NOTIFICATIONS_ENABLED', defaultValue: false);
+    bool.fromEnvironment('DR_NOTIFICATIONS_ENABLED');
 
 const _configuredBaseUrl = String.fromEnvironment(
   'DR_NOTIFICATIONS_BASE_URL',

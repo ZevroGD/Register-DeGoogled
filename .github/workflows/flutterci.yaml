@@ -13,6 +13,8 @@ permissions:
 jobs:
   checks:
     name: Format, analyze and test
+    # A normal run takes 7 to 12 minutes; a hung test must not run for an hour.
+    timeout-minutes: 25
     # The tests pin HostPlatform to Windows (test/flutter_test_config.dart)
     # and load Roboto whatever its file case (#172), so they give the same
     # results on a Linux runner as on a Windows machine.

@@ -15,6 +15,8 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'dart:async';
+
 import 'package:built_collection/built_collection.dart';
 import 'package:dr/actions/app_actions.dart';
 import 'package:dr/app_state.dart';
@@ -23,6 +25,7 @@ import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/notification_feed.dart';
 import 'package:dr/ui/server_notifications/server_notification_center.dart';
 import 'package:dr/ui/server_notifications/server_notification_visuals.dart';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart' hide Notification;
 import 'package:flutter_built_redux/flutter_built_redux.dart';
 
@@ -81,7 +84,7 @@ class _DashboardNotificationsSectionState
                         : () async {
                             _readAll.value++;
                             await Future<void>.delayed(_readDuration);
-                            actions.notificationsActions.deleteAll();
+                            unawaited(actions.notificationsActions.deleteAll());
                           },
                     icon: const Icon(Icons.done_all),
                     label: Text(l10n.text('notifications.markAllRead')),
@@ -104,7 +107,7 @@ class _DashboardNotificationsSectionState
                     },
                     onMarkRead: () async {
                       await leave();
-                      actions.notificationsActions.delete(item);
+                      unawaited(actions.notificationsActions.delete(item));
                     },
                   ),
                 ),
