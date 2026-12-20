@@ -28,7 +28,6 @@ Noten (mit Diagramm, Prognose und Fächervergleich), Stundenplan und Kalender, H
 - **Schnellerer Start:** eine kurze Überblendung statt der langen Startanimation.
 - **Benachrichtigungen oben im Dashboard** (Legacy-Design), mit sanfter Animation beim Gelesen-Markieren.
 - **Prüfintervall wählbar:** 15 Minuten bis 6 Stunden, in den Einstellungen der Benachrichtigungen.
-- **Korrekte Meldungen:** benotete Hausaufgaben werden nicht mehr als Test gemeldet.
 - **Kleinere Downloads:** eine APK pro Prozessorart statt einer großen für alle.
 - **Eigene App-ID** (`zevrogd.degoogled.register`): läuft neben anderen Versionen.
 - **Ruhigere Oberfläche:** Zurück-nach-oben-Taste blendet ein und aus, Nachrichten klappen weich auf.
