@@ -17,6 +17,7 @@
 
 import 'dart:math' as math;
 
+import 'package:dr/theme_controller.dart';
 import 'package:flutter/material.dart';
 
 /// How long the snow takes for one loop. Every flake falls and sways a whole
@@ -49,32 +50,46 @@ class SeasonalOverlay extends StatefulWidget {
 class _SeasonalOverlayState extends State<SeasonalOverlay>
     with SingleTickerProviderStateMixin {
   AnimationController? _controller;
+  bool _animationsOff = false;
 
   @override
   void initState() {
     super.initState();
     if (SeasonalOverlay.enabled &&
-        SeasonalOverlay.isWinter(
-          SeasonalOverlay.clock(),
-        )) {
+        SeasonalOverlay.isWinter(SeasonalOverlay.clock())) {
       _controller = AnimationController(vsync: this, duration: _loop);
+      themeController.addListener(_followSwitch);
     }
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _animationsOff = MediaQuery.disableAnimationsOf(context);
+    _sync();
+  }
+
+  bool get _showing => themeController.seasonalDecorations && !_animationsOff;
+
+  /// Runs the animation only while the snow is on screen.
+  void _sync() {
     final controller = _controller;
     if (controller == null) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (_showing) {
+      if (!controller.isAnimating) controller.repeat();
+    } else {
       controller.stop();
-    } else if (!controller.isAnimating) {
-      controller.repeat();
     }
+  }
+
+  void _followSwitch() {
+    _sync();
+    setState(() {});
   }
 
   @override
   void dispose() {
+    themeController.removeListener(_followSwitch);
     _controller?.dispose();
     super.dispose();
   }
@@ -88,12 +103,13 @@ class _SeasonalOverlayState extends State<SeasonalOverlay>
       fit: StackFit.passthrough,
       children: [
         widget.child,
-        if (!MediaQuery.disableAnimationsOf(context))
+        if (_showing)
           Positioned.fill(
             child: IgnorePointer(
               child: ExcludeSemantics(
                 child: RepaintBoundary(
                   child: CustomPaint(
+                    key: const Key('seasonal-snow'),
                     painter: _SnowPainter(
                       controller,
                       dark ? Colors.white : const Color(0xFF8FA3B5),
@@ -142,18 +158,18 @@ class _SnowPainter extends CustomPainter {
 
   static List<_Flake> _makeFlakes() {
     final random = math.Random(24);
-    return List.generate(38, (_) {
-      final radius = 1.2 + random.nextDouble() * 3.8;
+    return List.generate(24, (_) {
+      final radius = 0.9 + random.nextDouble() * 2.6;
       return _Flake(
         x: random.nextDouble(),
         phase: random.nextDouble(),
-        fallCycles: 5 + random.nextInt(4),
+        fallCycles: 3 + random.nextInt(3),
         swayCycles: 9 + random.nextInt(6),
         spinCycles: 1 + random.nextInt(3),
-        sway: 6 + random.nextDouble() * 16,
+        sway: 4 + random.nextDouble() * 10,
         radius: radius,
-        opacity: 0.14 + random.nextDouble() * 0.36,
-        blurred: radius < 3.2 && random.nextInt(3) == 0,
+        opacity: 0.06 + random.nextDouble() * 0.16,
+        blurred: radius < 2.2 && random.nextInt(3) == 0,
       );
     });
   }
@@ -175,7 +191,7 @@ class _SnowPainter extends CustomPainter {
           math.sin((flake.phase + t * flake.swayCycles) * 2 * math.pi) *
               flake.sway;
       final faded = color.withValues(alpha: flake.opacity);
-      if (flake.radius < 2.4) {
+      if (flake.radius < 2) {
         final paint = flake.blurred ? soft : dot;
         paint.color = faded;
         canvas.drawCircle(Offset(x, y), flake.radius, paint);

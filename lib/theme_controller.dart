@@ -27,6 +27,7 @@ const legacyContrastColorPreferenceKey = "contrastColor";
 const _themeBrightnessPreferenceKey = "isDark";
 const _followDeviceThemePreferenceKey = "followDeviceTheme";
 const platformOverridePreferenceKey = "platformOverride";
+const seasonalDecorationsPreferenceKey = "seasonalDecorations";
 
 enum AppThemePreference {
   light,
@@ -40,10 +41,14 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
   AppThemePreference _themePreference = AppThemePreference.system;
   AppAccent _accent = AppAccent.blue;
   bool _platformOverride = false;
+  bool _seasonalDecorations = true;
 
   AppThemePreference get themePreference => _themePreference;
   AppAccent get accent => _accent;
   bool get platformOverride => _platformOverride;
+
+  /// Whether the decorations of the season (snow in winter) are shown.
+  bool get seasonalDecorations => _seasonalDecorations;
 
   ThemeMode get themeMode {
     switch (_themePreference) {
@@ -72,6 +77,8 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
     }
 
     _platformOverride = prefs.getBool(platformOverridePreferenceKey) ?? false;
+    _seasonalDecorations =
+        prefs.getBool(seasonalDecorationsPreferenceKey) ?? true;
 
     final followDevice = prefs.getBool(_followDeviceThemePreferenceKey) ?? true;
     if (followDevice) {
@@ -198,6 +205,14 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(accentPreferenceKey, accent.name);
+  }
+
+  Future<void> setSeasonalDecorations(bool value) async {
+    _seasonalDecorations = value;
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(seasonalDecorationsPreferenceKey, value);
   }
 
   Future<void> setPlatformOverride(bool value) async {

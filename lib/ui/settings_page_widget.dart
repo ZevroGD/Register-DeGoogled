@@ -16,6 +16,8 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'dart:async';
+
 import 'package:built_collection/built_collection.dart';
 import 'package:dr/app_clock.dart';
 import 'package:dr/app_state.dart';
@@ -189,6 +191,16 @@ class SettingsPageWidget extends StatefulWidget {
 }
 
 class _SettingsPageWidgetState extends State<SettingsPageWidget> {
+  final _searchController = TextEditingController();
+  String _query = '';
+  bool _seasonal = themeController.seasonalDecorations;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   late bool _translateSubjectsEnabled;
   late Future<List<CalendarSyncCalendar>> _calendarSyncCalendarsFuture;
   bool _handledSubjectNicksIntent = false;
@@ -1052,6 +1064,16 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             onSelected: widget.onSetAccent,
           ),
         ),
+        SwitchListTile.adaptive(
+          key: const Key('settings-seasonal-tile'),
+          title: Text(l10n.text('settings.seasonal.title')),
+          subtitle: Text(l10n.text('settings.seasonal.subtitle')),
+          value: _seasonal,
+          onChanged: (value) {
+            setState(() => _seasonal = value);
+            unawaited(themeController.setSeasonalDecorations(value));
+          },
+        ),
         ListTile(
           key: const Key('settings-subject-colors-tile'),
           title: Text(l10n.text('settings.subjectColors.title')),
@@ -1330,6 +1352,89 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
         ],
       );
 
+  Widget _searchField(AppLocalizations l10n) => TextField(
+        key: const Key('settings-search'),
+        controller: _searchController,
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.search),
+          hintText: l10n.text('settings.search'),
+          border: const OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(28)),
+          ),
+          suffixIcon: _query.isEmpty
+              ? null
+              : IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _query = '');
+                  },
+                ),
+        ),
+        onChanged: (value) => setState(() => _query = value),
+      );
+
+  /// Lower case, without accents, so that "grose" finds "Größe".
+  static String _fold(String text) => text
+      .toLowerCase()
+      .replaceAll('ß', 'ss')
+      .replaceAll(RegExp('[àáâä]'), 'a')
+      .replaceAll(RegExp('[èéêë]'), 'e')
+      .replaceAll(RegExp('[ìíîï]'), 'i')
+      .replaceAll(RegExp('[òóôö]'), 'o')
+      .replaceAll(RegExp('[ùúûü]'), 'u');
+
+  /// The texts a tile shows, for the search.
+  static List<String> _textsOf(Widget widget) => switch (widget) {
+        Text(:final data) => [if (data != null) data],
+        ListTile(:final title, :final subtitle) => [
+            ..._textsOf(title ?? const SizedBox()),
+            ..._textsOf(subtitle ?? const SizedBox()),
+          ],
+        SwitchListTile(:final title, :final subtitle) => [
+            ..._textsOf(title ?? const SizedBox()),
+            ..._textsOf(subtitle ?? const SizedBox()),
+          ],
+        Padding(:final child) => _textsOf(child ?? const SizedBox()),
+        Column(:final children) => [for (final c in children) ..._textsOf(c)],
+        _ => const [],
+      };
+
+  /// The sections, cut down to what matches [query]: whole sections whose
+  /// title matches, or the single tiles that do. A control without text of its
+  /// own, like the color picker, stays with the tile above it.
+  List<Widget> _filterSections(List<Widget> sections, String query) {
+    final needle = _fold(query.trim());
+    if (needle.isEmpty) return sections;
+    final result = <Widget>[];
+    for (final section in sections) {
+      if (section is _SearchableSection) {
+        if (section.terms.any((term) => _fold(term).contains(needle))) {
+          result.add(section.child);
+        }
+      } else if (section is _SettingsSectionCard) {
+        if (_fold(section.title).contains(needle)) {
+          result.add(section);
+          continue;
+        }
+        final kept = <Widget>[];
+        var previousMatched = false;
+        for (final child in section.children) {
+          final texts = _textsOf(child);
+          final matched = texts.any((text) => _fold(text).contains(needle));
+          if (matched || (previousMatched && texts.isEmpty)) kept.add(child);
+          previousMatched = matched || (previousMatched && texts.isEmpty);
+        }
+        if (kept.isNotEmpty) {
+          result
+              .add(_SettingsSectionCard(title: section.title, children: kept));
+        }
+      }
+    }
+    return result;
+  }
+
   @override
   Widget build(BuildContext context) {
     switch (widget.shortcut) {
@@ -1350,6 +1455,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
       AppThemePreference.system => _Theme.followDevice,
     };
     final sections = _sections(l10n, currentTheme);
+    final shown = _filterSections(sections, _query);
     if (ResponsiveNavigationScope.isActive(context)) {
       return SettingsPageNew(
         sections: sections,
@@ -1369,7 +1475,17 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           24 + ResponsiveNavigationScope.bottomInsetOf(context),
         ),
         children: <Widget>[
-          for (final (index, section) in sections.indexed) ...[
+          _searchField(l10n),
+          const SizedBox(height: 16),
+          if (shown.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                l10n.text('settings.search.empty'),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          for (final (index, section) in shown.indexed) ...[
             if (index > 0) const SizedBox(height: 16),
             section,
           ],
@@ -1396,7 +1512,14 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
         _buildTutorialSection(l10n),
         // The web app has no Firebase, no notifications and no reminders.
         _buildPrivacySection(l10n),
-        if (!kIsWeb) SchoolNotificationSettings(demoMode: widget.vm.demoMode),
+        if (!kIsWeb)
+          _SearchableSection(
+            terms: [
+              l10n.text('notifications.title'),
+              l10n.text('schoolNotifications.settings.interval'),
+            ],
+            child: SchoolNotificationSettings(demoMode: widget.vm.demoMode),
+          ),
         if (!kIsWeb)
           ReminderSettings(
             mensaEnabled: widget.vm.mensaReminderEnabled,
@@ -1626,4 +1749,15 @@ bool _isSyncCalendarMissing(
       snapshot.connectionState == ConnectionState.done &&
       !(snapshot.data ?? const <CalendarSyncCalendar>[])
           .any((calendar) => calendar.id == selectedId);
+}
+
+/// A section that is no [_SettingsSectionCard], with the words to find it by.
+class _SearchableSection extends StatelessWidget {
+  const _SearchableSection({required this.terms, required this.child});
+
+  final List<String> terms;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
 }

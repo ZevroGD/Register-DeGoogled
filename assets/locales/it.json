@@ -1234,5 +1234,9 @@
   "schoolNotifications.debug.platform": "Piattaforma e impostazioni",
   "schoolNotifications.debug.log": "Controlli recenti",
   "schoolNotifications.debug.empty": "Nessun controllo in background registrato.",
-  "schoolNotifications.settings.interval": "Controlla ogni"
+  "schoolNotifications.settings.interval": "Controlla ogni",
+  "settings.search": "Cerca nelle impostazioni",
+  "settings.search.empty": "Nessuna impostazione trovata",
+  "settings.seasonal.title": "Decorazioni stagionali",
+  "settings.seasonal.subtitle": "Neve leggera in inverno"
 }

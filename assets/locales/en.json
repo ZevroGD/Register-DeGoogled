@@ -1234,5 +1234,9 @@
   "schoolNotifications.debug.platform": "Platform and settings",
   "schoolNotifications.debug.log": "Recent checks",
   "schoolNotifications.debug.empty": "No background check recorded yet.",
-  "schoolNotifications.settings.interval": "Check every"
+  "schoolNotifications.settings.interval": "Check every",
+  "settings.search": "Search settings",
+  "settings.search.empty": "No settings found",
+  "settings.seasonal.title": "Seasonal decorations",
+  "settings.seasonal.subtitle": "Faint falling snow in winter"
 }

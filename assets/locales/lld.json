@@ -1234,5 +1234,9 @@
   "schoolNotifications.debug.platform": "Plataforma y impostazions",
   "schoolNotifications.debug.log": "Ultimi cuntrolsc",
   "schoolNotifications.debug.empty": "Ciamò degun cuntrol te fon registrà.",
-  "schoolNotifications.settings.interval": "Check every"
+  "schoolNotifications.settings.interval": "Check every",
+  "settings.search": "Search settings",
+  "settings.search.empty": "No settings found",
+  "settings.seasonal.title": "Seasonal decorations",
+  "settings.seasonal.subtitle": "Faint falling snow in winter"
 }

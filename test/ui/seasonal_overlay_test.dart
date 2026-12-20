@@ -1,9 +1,12 @@
+import 'package:dr/theme_controller.dart';
 import 'package:dr/ui/seasonal_overlay.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  tearDown(() {
+  tearDown(() async {
+    await themeController.setSeasonalDecorations(true);
     SeasonalOverlay.enabled = false;
     SeasonalOverlay.clock = DateTime.now;
   });
@@ -48,5 +51,27 @@ void main() {
     ));
 
     expect(find.text('hello'), findsOneWidget);
+  });
+
+  testWidgets('the switch in the settings turns the snow off and on',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    SeasonalOverlay.enabled = true;
+    SeasonalOverlay.clock = () => DateTime(2026, 12, 20);
+
+    await tester.pumpWidget(const MaterialApp(
+      home: SeasonalOverlay(child: Text('hello')),
+    ));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('seasonal-snow')), findsOneWidget);
+
+    await themeController.setSeasonalDecorations(false);
+    await tester.pump();
+    expect(find.byKey(const Key('seasonal-snow')), findsNothing);
+
+    await themeController.setSeasonalDecorations(true);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('seasonal-snow')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 }
