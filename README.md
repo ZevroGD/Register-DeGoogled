@@ -30,6 +30,7 @@ Noten (mit Diagramm, Prognose und Fächervergleich), Stundenplan und Kalender, H
 - **Prüfintervall wählbar:** 15 Minuten bis 6 Stunden, in den Einstellungen der Benachrichtigungen.
 - **Kleinere Downloads:** eine APK pro Prozessorart statt einer großen für alle.
 - **Eigene App-ID** (`zevrogd.degoogled.register`): läuft neben anderen Versionen.
+- **Dezenter Schnee** im Winter (1. Dezember bis 6. Januar) auf dem Dashboard. Er verschwindet, wenn die Systemanimationen aus sind.
 - **Ruhigere Oberfläche:** Zurück-nach-oben-Taste blendet ein und aus, Nachrichten klappen weich auf.
 
 ## Projekt

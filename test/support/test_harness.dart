@@ -30,6 +30,7 @@ import 'package:dr/middleware/middleware.dart';
 import 'package:dr/platform_adapter.dart';
 import 'package:dr/reducer/reducer.dart';
 import 'package:dr/theme_controller.dart';
+import 'package:dr/ui/seasonal_overlay.dart';
 import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart';
 import 'package:dr/wrapper.dart';
@@ -175,6 +176,8 @@ Future<void> bootstrapTestEnvironment({
   },
 }) async {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // The snow never stops moving, so tests do without it.
+  SeasonalOverlay.enabled = false;
   SharedPreferences.setMockInitialValues(sharedPreferences);
   // Optional notification startup publishes a secure foreground barrier before
   // initializing native plugins. Widget tests must never access real OS storage.
