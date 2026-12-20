@@ -1001,12 +1001,18 @@ class _DaysWidgetState extends State<DaysWidget> {
               children: <Widget>[
                 ValueListenableBuilder(
                   valueListenable: _showScrollUp,
-                  // Only a fade: the column ends at the bottom, so the button
-                  // appearing above the others moves nothing. A size
-                  // animation here made it fly in and cut off its fade-out.
-                  builder: (context, bool value, child) => AnimatedSwitcher(
+                  // The button stays where it is and only its opacity changes,
+                  // so it fades out as well as in. While hidden it takes no
+                  // touches and is left out of the screen reader.
+                  builder: (context, bool value, child) => AnimatedOpacity(
+                    key: const Key('scroll-to-top-fade'),
+                    opacity: value ? 1 : 0,
                     duration: const Duration(milliseconds: 200),
-                    child: value ? child : const SizedBox(),
+                    curve: Curves.easeInOut,
+                    child: IgnorePointer(
+                      ignoring: !value,
+                      child: ExcludeSemantics(excluding: !value, child: child),
+                    ),
                   ),
                   child: FloatingActionButton(
                     backgroundColor: Theme.of(context).colorScheme.surface,

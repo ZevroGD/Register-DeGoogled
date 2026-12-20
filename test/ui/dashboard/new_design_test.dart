@@ -1506,7 +1506,14 @@ void main() {
       await settleFor(tester, duration: const Duration(milliseconds: 700));
 
       expect(list(tester).offset, 0);
-      expect(legacyButton, findsNothing);
+      // The button is faded out, not removed.
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+                find.byKey(const Key('scroll-to-top-fade')))
+            .opacity,
+        0,
+      );
     });
   });
 
