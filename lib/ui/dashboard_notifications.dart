@@ -26,11 +26,30 @@ import 'package:dr/ui/server_notifications/server_notification_visuals.dart';
 import 'package:flutter/material.dart' hide Notification;
 import 'package:flutter_built_redux/flutter_built_redux.dart';
 
+/// How long a notification takes to fade and shrink away once it is read.
+const _readDuration = Duration(milliseconds: 250);
+
 /// The school's notifications at the top of the Legacy dashboard, as the first
 /// thing to see. They stay until they are marked as read. The new design has
 /// its own dashboard events instead.
-class DashboardNotificationsSection extends StatelessWidget {
+class DashboardNotificationsSection extends StatefulWidget {
   const DashboardNotificationsSection({super.key});
+
+  @override
+  State<DashboardNotificationsSection> createState() =>
+      _DashboardNotificationsSectionState();
+}
+
+class _DashboardNotificationsSectionState
+    extends State<DashboardNotificationsSection> {
+  /// Counts the presses of "mark all as read", so every tile can leave.
+  final _readAll = ValueNotifier<int>(0);
+
+  @override
+  void dispose() {
+    _readAll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,25 +78,35 @@ class DashboardNotificationsSection extends StatelessWidget {
                   TextButton.icon(
                     onPressed: vm.noInternet
                         ? null
-                        : () => actions.notificationsActions.deleteAll(),
+                        : () async {
+                            _readAll.value++;
+                            await Future<void>.delayed(_readDuration);
+                            actions.notificationsActions.deleteAll();
+                          },
                     icon: const Icon(Icons.done_all),
                     label: Text(l10n.text('notifications.markAllRead')),
                   ),
                 ],
               ),
               for (final item in vm.notifications)
-                SchoolNotificationTile(
+                _LeavingTile(
                   key: ValueKey('dashboard-notification-${item.id}'),
-                  item: item,
-                  icon: SchoolNotificationIcon.of(item,
-                      colorGrades: vm.colorGrades),
-                  noInternet: vm.noInternet,
-                  selected: false,
-                  onTap: () {
-                    notificationCenterFocus.value = item.id;
-                    actions.routingActions.showNotifications();
-                  },
-                  onMarkRead: () => actions.notificationsActions.delete(item),
+                  readAll: _readAll,
+                  builder: (leave) => SchoolNotificationTile(
+                    item: item,
+                    icon: SchoolNotificationIcon.of(item,
+                        colorGrades: vm.colorGrades),
+                    noInternet: vm.noInternet,
+                    selected: false,
+                    onTap: () {
+                      notificationCenterFocus.value = item.id;
+                      actions.routingActions.showNotifications();
+                    },
+                    onMarkRead: () async {
+                      await leave();
+                      actions.notificationsActions.delete(item);
+                    },
+                  ),
                 ),
             ],
           ),
@@ -88,6 +117,54 @@ class DashboardNotificationsSection extends StatelessWidget {
             state.notificationState.notifications ?? BuiltList<Notification>(),
         noInternet: state.noInternet,
         colorGrades: state.settingsState.colorGrades,
+      ),
+    );
+  }
+}
+
+/// Fades and shrinks its child away when asked to leave, or when all are read.
+class _LeavingTile extends StatefulWidget {
+  const _LeavingTile({super.key, required this.readAll, required this.builder});
+
+  final ValueListenable<int> readAll;
+  final Widget Function(Future<void> Function() leave) builder;
+
+  @override
+  State<_LeavingTile> createState() => _LeavingTileState();
+}
+
+class _LeavingTileState extends State<_LeavingTile>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: _readDuration,
+    value: 1,
+  );
+  late final Animation<double> _curve =
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.readAll.addListener(_leave);
+  }
+
+  Future<void> _leave() => _controller.reverse().orCancel.catchError((_) {});
+
+  @override
+  void dispose() {
+    widget.readAll.removeListener(_leave);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizeTransition(
+      sizeFactor: _curve,
+      child: FadeTransition(
+        opacity: _curve,
+        child: widget.builder(_leave),
       ),
     );
   }

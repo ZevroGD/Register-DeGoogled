@@ -1,14 +1,11 @@
 name: Android release
 
-# Builds the signed release APK. Run it by hand from the Actions tab, or push a
-# tag like v2.0.1. Either way the APK is attached to a GitHub release: a
-# manual run makes a pre-release named build-<run number>, a tag makes the
-# release of that tag.
+# Builds the signed release APKs, one per processor type, and publishes them as
+# the release v<version> of pubspec.yaml. Raise the version there first: a
+# version that already has a release is refused.
 
 on:
   workflow_dispatch:
-  push:
-    tags: ["v*"]
 
 permissions:
   contents: write
@@ -48,39 +45,37 @@ jobs:
           } > android/key.properties
       - name: Build
         run: |
-          flutter build apk --release \
-            --build-number=$((100 + GITHUB_RUN_NUMBER)) \
-            --dart-define=DR_BUILD=$GITHUB_RUN_NUMBER
+          flutter build apk --release --split-per-abi \
+            --build-number=$((100 + GITHUB_RUN_NUMBER))
       - name: Check the APK
         # Informational: shows the package name and the signing certificate.
         continue-on-error: true
         run: |
-          APK=build/app/outputs/flutter-apk/app-release.apk
+          APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
           BT=$(ls -d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -n 1)
           OUT=$( { "$BT/aapt" dump badging "$APK" | grep -E "^package:" || true; "$BT/apksigner" verify --print-certs "$APK" | grep -E "certificate (DN|SHA-256)" || true; } 2>&1 )
           echo "$OUT"
           echo "::notice title=APK check::$(echo "$OUT" | awk '{printf "%s%%0A", $0}')"
-      - name: Name the APK
+      - name: Name the APKs
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
-          APK="register-degoogled-$VERSION-build$GITHUB_RUN_NUMBER.apk"
-          cp build/app/outputs/flutter-apk/app-release.apk "$APK"
+          OUT=build/app/outputs/flutter-apk
+          cp "$OUT/app-arm64-v8a-release.apk" "register-degoogled-$VERSION-arm64-v8a.apk"
+          cp "$OUT/app-armeabi-v7a-release.apk" "register-degoogled-$VERSION-armeabi-v7a.apk"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "APK=$APK" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: register-degoogled-${{ env.VERSION }}-build${{ github.run_number }}
-          path: ${{ env.APK }}
+          name: register-degoogled-${{ env.VERSION }}
+          path: register-degoogled-*.apk
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
-            gh release create "$GITHUB_REF_NAME" "$APK" \
-              --title "$GITHUB_REF_NAME" --generate-notes
-          else
-            gh release create "build-$GITHUB_RUN_NUMBER" "$APK" \
-              --target "$GITHUB_SHA" --prerelease \
-              --title "Build $GITHUB_RUN_NUMBER ($VERSION)" \
-              --notes "Test build of ${GITHUB_SHA::7}."
+          TAG="v$VERSION"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::error::The release $TAG exists. Raise the version in pubspec.yaml."
+            exit 1
           fi
+          gh release create "$TAG" register-degoogled-*.apk \
+            --target "$GITHUB_SHA" --title "Register-DeGoogled $VERSION" \
+            --generate-notes

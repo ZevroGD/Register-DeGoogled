@@ -4,10 +4,11 @@ import 'package:flutter/foundation.dart';
 /// it at build time.
 const defaultServerNotificationBaseUrl = 'https://api.digitalesregister.com';
 
-/// `--dart-define=DR_NOTIFICATIONS_ENABLED=false` removes the feature from a
+/// The feature is off by default; `--dart-define=DR_NOTIFICATIONS_ENABLED=true`
+/// adds the announcements of the upstream server to a
 /// build: nothing is fetched and the bell is not shown.
 const serverNotificationsEnabledByBuild =
-    bool.fromEnvironment('DR_NOTIFICATIONS_ENABLED', defaultValue: true);
+    bool.fromEnvironment('DR_NOTIFICATIONS_ENABLED', defaultValue: false);
 
 const _configuredBaseUrl = String.fromEnvironment(
   'DR_NOTIFICATIONS_BASE_URL',

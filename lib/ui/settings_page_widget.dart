@@ -1309,7 +1309,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             showLicensePage(
               context: context,
               applicationName: l10n.text('settings.about.title'),
-              applicationVersion: appVersionWithBuild,
+              applicationVersion: appVersion,
             );
           },
         ),
@@ -1456,7 +1456,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
 
   Future<void> _showAboutAppDialog(BuildContext context) => showDialog<void>(
         context: context,
-        builder: (_) => AboutAppDialog(version: appVersionWithBuild),
+        builder: (_) => AboutAppDialog(version: appVersion),
       );
   Future<_CalendarSyncDisableAction?> _showCalendarSyncDisableDialog(
     BuildContext context,

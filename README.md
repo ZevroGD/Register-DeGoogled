@@ -1,49 +1,40 @@
 <p align="center">
-  <img src="assets/Icon-App-512x512.png" width="88" alt="Digitales Register App-Logo">
+  <img src="assets/Icon-App-512x512.png" width="88" alt="Register-DeGoogled">
 </p>
 
-<h1 align="center">Digitales Register</h1>
+<h1 align="center">Register-DeGoogled</h1>
 
 <p align="center">
-  Dein Schulalltag auf einen Blick.<br>
-  Inoffizielle Android-App für das Digitale Register in Südtirol – entwickelt mit Flutter.
+  Inoffizielle Android-App für das Digitale Register in Südtirol.<br>
+  Ohne Google-Dienste, ohne Analytics, ohne Konto beim Entwickler.
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZevroGD/Register-DeGoogled/releases"><img src="https://img.shields.io/badge/Android_APK-GitHub_Releases-18181B?style=for-the-badge&logo=android&logoColor=white" alt="Android APK bei GitHub Releases herunterladen"></a>
-  <br>
-  <sub>Android only · APK releases · No App Store or Google Play distribution</sub>
+  <a href="https://github.com/ZevroGD/Register-DeGoogled/releases/latest"><img src="https://img.shields.io/badge/Android_APK-GitHub_Releases-18181B?style=for-the-badge&logo=android&logoColor=white" alt="APK bei GitHub Releases herunterladen"></a>
 </p>
 
-## Die App
+## Installieren
 
-Noten, Termine und Mitteilungen an einem Ort – auf deinem Android-Smartphone oder -Tablet. Melde dich mit deinem bestehenden Schulkonto an.
+Lade bei den [Releases](https://github.com/ZevroGD/Register-DeGoogled/releases/latest) die Datei **arm64-v8a** herunter (fast alle Smartphones seit 2017). Nur bei sehr alten Geräten: **armeabi-v7a**. Die App braucht weder Google Play noch die Google-Play-Dienste. Ohne Schulkonto kannst du sie mit Beispieldaten testen: Schule leer lassen, Benutzername und Passwort **`demo`**.
 
-- **Überblick behalten:** Noten und ihre Entwicklung einsehen.
-- **Schulalltag planen:** Stundenplan, Kalender und Hausaufgaben im Blick behalten.
-- **Informiert bleiben:** Mitteilungen des Registers lesen.
-- **Persönlich einrichten:** Helles oder dunkles Design wählen.
-- **Mehrsprachig nutzen:** Deutsch, Italienisch, Englisch und Ladinisch.
-- **Unterlagen mitnehmen:** Unter Einstellungen → Daten exportieren geladene Zeugnisse, Noten, Nachrichten, Stundenplan, Prüfungen, Aufgaben, Abwesenheiten und Unterrichtsinhalte als PDF oder CSV speichern. Mehrere Kategorien ergeben ein gemeinsames PDF oder ein ZIP mit CSV-Dateien.
+## Was die App kann
 
-## Ausprobieren
+Noten (mit Diagramm, Prognose und Fächervergleich), Stundenplan und Kalender, Hausaufgaben und Tests, Mitteilungen, Abwesenheiten, Zeugnis, Unterrichtsinhalte, Benachrichtigungen der Schule und Export als PDF oder CSV. Deutsch, Italienisch, Englisch, Ladinisch. Hell und dunkel.
 
-Ohne Schulkonto kannst du die App mit lokalen Beispieldaten kennenlernen: Schule leer lassen und als Benutzername und Passwort jeweils **`demo`** eingeben.
+## Was anders ist als im Original und bei Tobias Bucci
 
-## Über das Projekt
+- **Keine Google-Dienste:** kein Firebase, keine Statistik, keine Absturzberichte. Die App läuft auch ohne Google Play.
+- **Nur dein Schulserver:** die App spricht ausschließlich mit dem Server deiner Schule. Ankündigungen und Umfragen vom Server des Originalprojekts sind abgeschaltet.
+- **Schnellerer Start:** eine kurze Überblendung statt der langen Startanimation.
+- **Benachrichtigungen oben im Dashboard** (Legacy-Design), mit sanfter Animation beim Gelesen-Markieren.
+- **Prüfintervall wählbar:** 15 Minuten bis 6 Stunden, in den Einstellungen der Benachrichtigungen.
+- **Korrekte Meldungen:** benotete Hausaufgaben werden nicht mehr als Test gemeldet.
+- **Kleinere Downloads:** eine APK pro Prozessorart statt einer großen für alle.
+- **Eigene App-ID** (`zevrogd.degoogled.register`): läuft neben anderen Versionen.
+- **Ruhigere Oberfläche:** Zurück-nach-oben-Taste blendet ein und aus, Nachrichten klappen weich auf.
 
-Diese App ist ein unabhängiger, inoffizieller Android-Fork für [digitalesregister.it](https://digitalesregister.it). Sie basiert auf dem [Originalprojekt von miDeb](https://github.com/miDeb/digitales_register) und dem [Projekt von Tobias Bucci](https://github.com/Tobias-Bucci/digitales_register).
+## Projekt
 
-Dieser Fork konzentriert sich ausschließlich auf Android. Ziel ist es, Google-Play-Services-Abhängigkeiten und Analytics zu entfernen. Die App wird ausschließlich als Android-APK über [GitHub Releases](https://github.com/ZevroGD/Register-DeGoogled/releases) verteilt. Es gibt keine App-Store- oder Google-Play-Veröffentlichung.
+Unabhängiger Fork von [Tobias Bucci](https://github.com/Tobias-Bucci/digitales_register), der auf dem [Original von miDeb](https://github.com/miDeb/digitales_register) beruht. Nur Android, nur APK über [GitHub Releases](https://github.com/ZevroGD/Register-DeGoogled/releases). Fehler oder Ideen: [Issues](https://github.com/ZevroGD/Register-DeGoogled/issues). Datenschutz: [PRIVACY.md](PRIVACY.md). Technik: [Android-Build](docs/ANDROID_BUILD.md).
 
-Fehler gefunden oder eine Idee? Erstelle ein [Issue](https://github.com/ZevroGD/Register-DeGoogled/issues).
-
-## Entwicklung & Datenschutz
-
-Technische Details zum Android-Build stehen in der [Android-Dokumentation](docs/ANDROID_BUILD.md).
-
-Informationen zum Umgang mit Daten findest du in der [Datenübersicht](docs/PRIVACY_DATA_INVENTORY.md).
-
-## Lizenz
-
-Veröffentlicht unter der [GNU General Public License v3.0](LICENSE.txt).
+Lizenz: [GNU General Public License v3.0](LICENSE.txt).

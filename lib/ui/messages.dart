@@ -502,6 +502,11 @@ class _MessageWidgetState extends State<MessageWidget> {
   Widget build(BuildContext context) {
     return ExpansionTile(
       controller: _controller,
+      expansionAnimationStyle: AnimationStyle(
+        curve: Curves.easeInOut,
+        reverseCurve: Curves.easeInOut,
+        duration: const Duration(milliseconds: 300),
+      ),
       initiallyExpanded: widget.expand,
       maintainState: true,
       onExpansionChanged: (expanded) {

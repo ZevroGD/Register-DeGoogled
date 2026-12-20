@@ -517,7 +517,7 @@ class _NewFeedTile extends StatelessWidget {
               selected: selected,
               label: [
                 if (status != null) status,
-                label,
+                if (label.isNotEmpty) label,
                 title,
                 time,
               ].join(', '),
@@ -698,7 +698,7 @@ class _NewSchoolTile extends StatelessWidget {
     final color = Theme.of(context).colorScheme.onSurfaceVariant;
     return _NewFeedTile(
       leading: icon,
-      label: l10n.text('notifications.sourceSchool'),
+      label: '',
       title: item.title,
       body: subTitle == null || subTitle.isEmpty ? null : subTitle,
       time: formatSchoolNotificationTime(context, item.timeSent),
