@@ -294,7 +294,6 @@
   "grades.excludedAverageInfo": "* Hai escluso questa materia dalla media voti",
   "gradeCalculator.skippedNonNumeric.one": "1 voce senza un voto numerico non è stata importata",
   "gradeCalculator.skippedNonNumeric.other": "{count} voci senza un voto numerico non sono state importate",
-  "whatIf.changed": "Modificato",
   "whatIf.add": "Aggiungi voto",
   "whatIf.reset": "Ripristina",
   "whatIf.weight": "Peso",

@@ -58,6 +58,18 @@ class _WhatIfViewState extends State<_WhatIfView> {
   final Map<String, double> _targets = {};
   final Map<String, int> _weights = {};
 
+  /// The subject edited last, pinned on top, and its average before that edit.
+  String? _last;
+  double? _before;
+
+  void _change(String name, List<WhatIfMark> old, List<WhatIfMark> next) {
+    setState(() {
+      _before = weightedAverage(old);
+      _last = name;
+      _changed[name] = next;
+    });
+  }
+
   List<WhatIfMark> _real(Subject subject) => [
         for (final entry
             in subject.basicGrades(Semester.all) ?? const <GradeAll>[])
@@ -128,7 +140,7 @@ class _WhatIfViewState extends State<_WhatIfView> {
     } else {
       next[index] = mark;
     }
-    setState(() => _changed[name] = next);
+    _change(name, marks, next);
   }
 
   @override
@@ -141,9 +153,12 @@ class _WhatIfViewState extends State<_WhatIfView> {
       for (final list in marks.values)
         if (weightedAverage(list) case final average?) average,
     ];
-    final overall = averages.isEmpty
-        ? null
-        : averages.reduce((a, b) => a + b) / averages.length;
+    final overall = _mean(averages);
+    final realOverall = _mean([
+      for (final subject in widget.subjects)
+        if (weightedAverage(_real(subject)) case final average?) average,
+    ]);
+    final real = {for (final s in widget.subjects) s.name: _real(s)};
     return Scaffold(
       appBar: AppBar(
         title: Text(context.t('gradeCalculator.title')),
@@ -152,21 +167,78 @@ class _WhatIfViewState extends State<_WhatIfView> {
             IconButton(
               tooltip: context.t('whatIf.reset'),
               icon: const Icon(Icons.restart_alt),
-              onPressed: () => setState(_changed.clear),
+              onPressed: () => setState(() {
+                _changed.clear();
+                _last = null;
+              }),
             ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+      body: Column(
         children: [
-          Card(
-            child: ListTile(
-              title: Text(context.t('gradeCalculator.average')),
-              trailing: _number(context, overall),
+          _header(context, overall, realOverall, marks, real),
+          const Divider(height: 1),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+              children: [
+                for (final subject in widget.subjects)
+                  _subject(context, subject.name, marks[subject.name]!,
+                      real[subject.name]!),
+              ],
             ),
           ),
-          for (final subject in widget.subjects)
-            _subject(context, subject.name, marks[subject.name]!),
+        ],
+      ),
+    );
+  }
+
+  double? _mean(List<double> values) =>
+      values.isEmpty ? null : values.reduce((a, b) => a + b) / values.length;
+
+  /// The overall average, which stays in sight while scrolling, and below it
+  /// the subject that was edited last.
+  Widget _header(
+    BuildContext context,
+    double? overall,
+    double? realOverall,
+    Map<String, List<WhatIfMark>> marks,
+    Map<String, List<WhatIfMark>> real,
+  ) {
+    final theme = Theme.of(context).textTheme;
+    final last = _last;
+    final list = marks[last];
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
+      child: Column(
+        children: [
+          Text(context.t('gradeCalculator.average'), style: theme.labelLarge),
+          AnimatedNumber(
+            overall,
+            style: theme.displayMedium?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          _Difference(overall, realOverall),
+          if (last != null && list != null)
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    context.l10n.translateSubjectName(last),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                AnimatedNumber(
+                  weightedAverage(list),
+                  key: ValueKey(last),
+                  from: _before,
+                  style: theme.titleLarge,
+                ),
+                const SizedBox(width: 8),
+                _Difference(
+                    weightedAverage(list), weightedAverage(real[last]!)),
+              ],
+            ),
         ],
       ),
     );
@@ -177,7 +249,12 @@ class _WhatIfViewState extends State<_WhatIfView> {
         style: Theme.of(context).textTheme.titleLarge,
       );
 
-  Widget _subject(BuildContext context, String name, List<WhatIfMark> marks) {
+  Widget _subject(
+    BuildContext context,
+    String name,
+    List<WhatIfMark> marks,
+    List<WhatIfMark> real,
+  ) {
     final target = _targets[name] ?? 6;
     final weight = _weights[name] ?? 100;
     final needed = neededMark(marks, target, weight);
@@ -187,7 +264,7 @@ class _WhatIfViewState extends State<_WhatIfView> {
         shape: const Border(),
         title: Text(context.l10n.translateSubjectName(name)),
         subtitle: _changed.containsKey(name)
-            ? Text(context.t('whatIf.changed'))
+            ? _Difference(weightedAverage(marks), weightedAverage(real))
             : null,
         trailing: _number(context, weightedAverage(marks)),
         children: [
@@ -198,9 +275,8 @@ class _WhatIfViewState extends State<_WhatIfView> {
               onTap: () => _edit(name, marks, index),
               trailing: IconButton(
                 icon: const Icon(Icons.close),
-                onPressed: () => setState(
-                  () => _changed[name] = [...marks]..removeAt(index),
-                ),
+                onPressed: () =>
+                    _change(name, marks, [...marks]..removeAt(index)),
               ),
             ),
           TextButton.icon(
@@ -241,6 +317,36 @@ class _WhatIfViewState extends State<_WhatIfView> {
                   ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// How far [now] is from the [real] average, as the two are shown.
+String? averageDifference(double? now, double? real) {
+  if (now == null || real == null) return null;
+  final cents = (now * 100).round() - (real * 100).round();
+  if (cents == 0) return null;
+  return '${cents > 0 ? '+' : ''}${(cents / 100).toStringAsFixed(2)}';
+}
+
+class _Difference extends StatelessWidget {
+  const _Difference(this.now, this.real);
+
+  final double? now;
+  final double? real;
+
+  @override
+  Widget build(BuildContext context) {
+    final difference = averageDifference(now, real);
+    if (difference == null) return const SizedBox.shrink();
+    return Text(
+      difference,
+      style: TextStyle(
+        fontWeight: FontWeight.w600,
+        color: difference.startsWith('-')
+            ? const Color(0xFFEF5350)
+            : const Color(0xFF43A047),
       ),
     );
   }

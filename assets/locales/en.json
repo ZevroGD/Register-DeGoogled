@@ -294,7 +294,6 @@
   "grades.excludedAverageInfo": "* You excluded this subject from the grade average",
   "gradeCalculator.skippedNonNumeric.one": "1 entry without a numeric grade was not imported",
   "gradeCalculator.skippedNonNumeric.other": "{count} entries without a numeric grade were not imported",
-  "whatIf.changed": "Changed",
   "whatIf.add": "Add mark",
   "whatIf.reset": "Reset",
   "whatIf.weight": "Weight",
