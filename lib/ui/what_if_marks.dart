@@ -172,7 +172,12 @@ class _WhatIfViewState extends State<_WhatIfView> {
           Expanded(
             child: CustomScrollView(
               slivers: [
-                for (final subject in widget.subjects)
+                // Subjects without marks go last. The real marks decide, so
+                // nothing jumps around while playing.
+                for (final subject in [
+                  ...widget.subjects.where((s) => real[s.name]!.isNotEmpty),
+                  ...widget.subjects.where((s) => real[s.name]!.isEmpty),
+                ])
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     sliver: _subject(context, subject.name,
