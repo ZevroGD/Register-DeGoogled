@@ -426,7 +426,7 @@ Future<void> _showGradeCalculator(
     MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
     ActionHandler next,
     Action<void> action) async {
-  _pushGradesTool(api, _gradeCalculatorRoute, (_) => const GradeCalculator());
+  _pushGradesTool(api, _gradeCalculatorRoute, (_) => const WhatIfMarks());
   await api.actions.gradesActions.load(Semester.all);
   await next(action);
 }

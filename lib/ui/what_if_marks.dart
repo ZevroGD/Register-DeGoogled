@@ -52,10 +52,10 @@ class _WhatIfView extends StatefulWidget {
 }
 
 class _WhatIfViewState extends State<_WhatIfView> {
-  String? _name;
-  List<WhatIfMark>? _marks;
-  double _target = 6;
-  int _weight = 100;
+  /// The subjects that were played with; the others show the real marks.
+  final Map<String, List<WhatIfMark>> _changed = {};
+  final Map<String, double> _targets = {};
+  final Map<String, int> _weights = {};
 
   List<WhatIfMark> _real(Subject subject) => [
         for (final entry
@@ -69,7 +69,7 @@ class _WhatIfViewState extends State<_WhatIfView> {
               ),
       ];
 
-  Future<void> _edit(List<WhatIfMark> marks, [int? index]) async {
+  Future<void> _edit(String name, List<WhatIfMark> marks, [int? index]) async {
     final old = index == null ? null : marks[index];
     var value = (old?.value ?? 700) / 100;
     var weight = old?.weight ?? 100;
@@ -127,116 +127,115 @@ class _WhatIfViewState extends State<_WhatIfView> {
     } else {
       next[index] = mark;
     }
-    setState(() => _marks = next);
+    setState(() => _changed[name] = next);
   }
 
   @override
   Widget build(BuildContext context) {
-    Subject? subject;
-    for (final candidate in widget.subjects) {
-      if (candidate.name == _name) subject = candidate;
-    }
-    final marks = _marks ?? (subject == null ? <WhatIfMark>[] : _real(subject));
-    final average = weightedAverage(marks);
-    final needed = neededMark(marks, _target, _weight);
+    final marks = {
+      for (final subject in widget.subjects)
+        subject.name: _changed[subject.name] ?? _real(subject),
+    };
+    final averages = [
+      for (final list in marks.values)
+        if (weightedAverage(list) case final average?) average,
+    ];
+    final overall = averages.isEmpty
+        ? null
+        : averages.reduce((a, b) => a + b) / averages.length;
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.t('whatIf.title')),
+        title: Text(context.t('gradeCalculator.title')),
         actions: [
-          if (_marks != null)
+          if (_changed.isNotEmpty)
             IconButton(
               tooltip: context.t('whatIf.reset'),
               icon: const Icon(Icons.restart_alt),
-              onPressed: () => setState(() => _marks = null),
+              onPressed: () => setState(_changed.clear),
             ),
         ],
       ),
-      floatingActionButton: subject == null
-          ? null
-          : FloatingActionButton(
-              tooltip: context.t('whatIf.add'),
-              onPressed: () => _edit(marks),
-              child: const Icon(Icons.add),
-            ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
         children: [
-          DropdownButton<String>(
-            isExpanded: true,
-            value: subject?.name,
-            hint: Text(context.t('gradeCalculator.selectSubject')),
-            items: [
-              for (final s in widget.subjects)
-                DropdownMenuItem(
-                  value: s.name,
-                  child: Text(context.l10n.translateSubjectName(s.name)),
-                ),
-            ],
-            onChanged: (name) => setState(() {
-              _name = name;
-              _marks = null;
-            }),
+          Card(
+            child: ListTile(
+              title: Text(context.t('gradeCalculator.average')),
+              trailing: _number(context, overall),
+            ),
           ),
-          if (subject != null) ...[
-            Card(
-              child: ListTile(
-                title: Text(context.t('gradeCalculator.average')),
-                trailing: Text(
-                  average?.toStringAsFixed(2) ?? '/',
-                  style: Theme.of(context).textTheme.headlineSmall,
+          for (final subject in widget.subjects)
+            _subject(context, subject.name, marks[subject.name]!),
+        ],
+      ),
+    );
+  }
+
+  Widget _number(BuildContext context, double? value) => Text(
+        value?.toStringAsFixed(2) ?? '/',
+        style: Theme.of(context).textTheme.titleLarge,
+      );
+
+  Widget _subject(BuildContext context, String name, List<WhatIfMark> marks) {
+    final target = _targets[name] ?? 6;
+    final weight = _weights[name] ?? 100;
+    final needed = neededMark(marks, target, weight);
+    return Card(
+      child: ExpansionTile(
+        key: PageStorageKey(name),
+        shape: const Border(),
+        title: Text(context.l10n.translateSubjectName(name)),
+        subtitle: _changed.containsKey(name)
+            ? Text(context.t('whatIf.changed'))
+            : null,
+        trailing: _number(context, weightedAverage(marks)),
+        children: [
+          for (final (index, mark) in marks.indexed)
+            ListTile(
+              title: Text((mark.value / 100).toStringAsFixed(2)),
+              subtitle: Text('${mark.label} · ${mark.weight}%'),
+              onTap: () => _edit(name, marks, index),
+              trailing: IconButton(
+                icon: const Icon(Icons.close),
+                onPressed: () => setState(
+                  () => _changed[name] = [...marks]..removeAt(index),
                 ),
               ),
             ),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    Text(
-                      '${context.t('whatIf.target')}: '
-                      '${_target.toStringAsFixed(2)}',
-                    ),
-                    Slider(
-                      value: _target,
-                      min: 4,
-                      max: 10,
-                      divisions: 24,
-                      onChanged: (next) => setState(() => _target = next),
-                    ),
-                    Text('${context.t('whatIf.weight')}: $_weight%'),
-                    Slider(
-                      value: _weight.toDouble(),
-                      min: 5,
-                      max: 200,
-                      divisions: 39,
-                      onChanged: (next) =>
-                          setState(() => _weight = next.round()),
-                    ),
-                    Text(
-                      needed > 10
-                          ? context.t('whatIf.impossible')
-                          : needed <= 4
-                              ? context.t('whatIf.safe')
-                              : '${context.t('whatIf.needed')}: '
-                                  '${needed.toStringAsFixed(2)}',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ],
-                ),
-              ),
+          TextButton.icon(
+            onPressed: () => _edit(name, marks),
+            icon: const Icon(Icons.add),
+            label: Text(context.t('whatIf.add')),
+          ),
+          const Divider(),
+          Text('${context.t('whatIf.target')}: ${target.toStringAsFixed(2)}'),
+          Slider(
+            value: target,
+            min: 4,
+            max: 10,
+            divisions: 24,
+            onChanged: (next) => setState(() => _targets[name] = next),
+          ),
+          Text('${context.t('whatIf.weight')}: $weight%'),
+          Slider(
+            value: weight.toDouble(),
+            min: 5,
+            max: 200,
+            divisions: 39,
+            onChanged: (next) => setState(() => _weights[name] = next.round()),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Text(
+              needed > 10
+                  ? context.t('whatIf.impossible')
+                  : needed <= 4
+                      ? context.t('whatIf.safe')
+                      : '${context.t('whatIf.needed')}: '
+                          '${needed.toStringAsFixed(2)}',
+              style: Theme.of(context).textTheme.titleMedium,
             ),
-            for (final (index, mark) in marks.indexed)
-              ListTile(
-                title: Text((mark.value / 100).toStringAsFixed(2)),
-                subtitle: Text('${mark.label} · ${mark.weight}%'),
-                onTap: () => _edit(marks, index),
-                trailing: IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () =>
-                      setState(() => _marks = [...marks]..removeAt(index)),
-                ),
-              ),
-          ],
+          ),
         ],
       ),
     );

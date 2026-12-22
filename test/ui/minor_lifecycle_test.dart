@@ -122,23 +122,6 @@ void main() {
     });
   }
 
-  testWidgets('calculator focused dialog inputs dispose on route teardown',
-      (tester) async {
-    await pumpApp(tester, store: createStore(), home: const GradeCalculator());
-    await tester.tap(find.text('Note hinzufügen'));
-    await tester.pumpAndSettle();
-    final fields =
-        tester.widgetList<TextField>(find.byType(TextField)).toList();
-    await tester.enterText(find.byType(TextField).first, '6,94');
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump();
-    for (final field in fields) {
-      expect(() => field.controller!.addListener(() {}), throwsFlutterError);
-      expect(() => field.focusNode!.addListener(() {}), throwsFlutterError);
-    }
-    expect(tester.takeException(), isNull);
-  });
-
   for (final dismissal in ['save', 'cancel', 'back', 'barrier', 'navigation']) {
     testWidgets('reminder dialog releases controller after $dismissal',
         (tester) async {

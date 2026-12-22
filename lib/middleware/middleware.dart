@@ -89,7 +89,7 @@ import 'package:dr/ui/debug_page.dart';
 import 'package:dr/ui/dialog.dart';
 import 'package:dr/ui/glass_page.dart' show GlassPanel, glassSheetRoute;
 import 'package:dr/ui/glass_surface.dart' show NewDesignTheme;
-import 'package:dr/ui/grade_calculator.dart' show GradeCalculator;
+import 'package:dr/ui/what_if_marks.dart' show WhatIfMarks;
 import 'package:dr/ui/grades_chart_page.dart' show GradesChartPage;
 import 'package:dr/ui/launch/app_launch_animation.dart';
 import 'package:dr/ui/school_notification_opt_in.dart';

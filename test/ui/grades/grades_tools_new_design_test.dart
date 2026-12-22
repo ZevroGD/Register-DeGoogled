@@ -139,40 +139,6 @@ void _expectBlurOnlyInHeader(WidgetTester tester, Key header) {
   }
 }
 
-Future<void> _addGrade(WidgetTester tester, String grade, String weight) async {
-  final add = find.byKey(const Key('grade-calculator-add'));
-  await tester.tap(
-    add.evaluate().isEmpty ? find.text('Note hinzufügen').first : add,
-  );
-  await settleFor(tester, duration: const Duration(milliseconds: 500));
-  final panel = find.byKey(const Key('grade-calculator-add-panel'));
-  expect(panel, findsOneWidget);
-  await tester.enterText(
-    find.descendant(
-      of: find.byKey(const Key('grade-calculator-add-grade')),
-      matching: find.byType(TextField),
-    ),
-    grade,
-  );
-  await tester.enterText(
-    find.descendant(
-      of: find.byKey(const Key('grade-calculator-add-weight')),
-      matching: find.byType(TextField),
-    ),
-    weight,
-  );
-  await tester.pump();
-  await tester.tap(find.byKey(const Key('grade-calculator-add-confirm')));
-  await settleFor(tester, duration: const Duration(milliseconds: 500));
-}
-
-Future<void> _selectMath(WidgetTester tester) async {
-  await tester.tap(find.byKey(const Key('target-calculator-subject')));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Mathematik').last);
-  await tester.pumpAndSettle();
-}
-
 void main() {
   setUp(bootstrapTestEnvironment);
   tearDown(resetTestState);
@@ -188,29 +154,11 @@ void main() {
     });
 
     testWidgets('Legacy keeps the old pages', (tester) async {
-      await _pumpTool(tester, const GradeCalculator(), newDesign: false);
-      expect(find.byType(Greeting), findsOneWidget);
-      expect(find.byKey(const Key('grade-calculator-header')), findsNothing);
       await tester.pumpWidget(const SizedBox());
 
       await _pumpTool(tester, const GradesChartPage(), newDesign: false);
       expect(find.byType(GradesChartPageNew), findsNothing);
       expect(find.text('Legende'), findsOneWidget);
-    });
-
-    testWidgets('the calculators switch with the design at once',
-        (tester) async {
-      final store = await _pumpTool(tester, const GradeCalculator());
-      expect(find.byKey(const Key('grade-calculator-welcome')), findsOneWidget);
-
-      await store.actions.settingsActions.legacyDesign(true);
-      await settleFor(tester);
-      expect(find.byType(Greeting), findsOneWidget);
-      expect(tester.takeException(), isNull);
-
-      await store.actions.settingsActions.legacyDesign(false);
-      await settleFor(tester);
-      expect(find.byKey(const Key('grade-calculator-welcome')), findsOneWidget);
     });
   });
 
@@ -288,211 +236,9 @@ void main() {
     });
   });
 
-  group('grade calculator', () {
-    testWidgets('welcome card with the three ways to start', (tester) async {
-      await _pumpTool(tester, const GradeCalculator());
-      expect(find.byKey(const Key('grade-calculator-welcome')), findsOneWidget);
-      expect(find.byKey(const Key('grade-calculator-import')), findsOneWidget);
-      expect(
-        find.byKey(const Key('grade-calculator-open-target')),
-        findsOneWidget,
-      );
-      // Only once, not in the header as well (#115).
-      expect(find.byKey(const Key('grade-calculator-target')), findsNothing);
-      expect(find.byIcon(Icons.track_changes), findsOneWidget);
-    });
-
-    testWidgets('a grade is added in a sheet and checked as in Legacy',
-        (tester) async {
-      await _pumpTool(tester, const GradeCalculator());
-      await tester.tap(find.text('Note hinzufügen'));
-      await settleFor(tester, duration: const Duration(milliseconds: 500));
-      expect(find.byType(GlassSheet), findsOneWidget);
-      await tester.enterText(
-        find.descendant(
-          of: find.byKey(const Key('grade-calculator-add-grade')),
-          matching: find.byType(TextField),
-        ),
-        'abc',
-      );
-      await tester.pump();
-      expect(
-        tester
-            .widget<ButtonStyleButton>(
-                find.byKey(const Key('grade-calculator-add-confirm')))
-            .onPressed,
-        isNull,
-      );
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await settleFor(tester, duration: const Duration(milliseconds: 500));
-
-      await _addGrade(tester, '6', '1');
-      await _addGrade(tester, '7', '15');
-      // The same rounding as Legacy: 6.9375 is 6,94.
-      expect(find.text('6,94'), findsOneWidget);
-      expect(find.text('2 Noten'), findsOneWidget);
-      expect(find.byKey(const Key('grade-calculator-grades')), findsOneWidget);
-
-      await tester.tap(find.byKey(const Key('grade-calculator-remove')).first);
-      await settleFor(tester);
-      expect(find.text('7,00'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('grade-calculator-remove')));
-      await settleFor(tester);
-      expect(find.byKey(const Key('grade-calculator-welcome')), findsOneWidget);
-    });
-
-    testWidgets('editing a row changes the average', (tester) async {
-      await _pumpTool(tester, const GradeCalculator());
-      await _addGrade(tester, '6', '100');
-      await tester.enterText(
-        find
-            .descendant(
-              of: find.byKey(const Key('grade-calculator-grades')),
-              matching: find.byType(TextField),
-            )
-            .last,
-        '8,5',
-      );
-      await tester.pump();
-      expect(find.text('8,50'), findsWidgets);
-    });
-
-    testWidgets('grades are imported in a sheet', (tester) async {
-      await _pumpTool(tester, const GradeCalculator(), state: _mathState());
-      await tester.tap(find.byKey(const Key('grade-calculator-import')));
-      await settleFor(tester, duration: const Duration(milliseconds: 500));
-      expect(
-        find.byKey(const Key('grade-calculator-import-panel')),
-        findsOneWidget,
-      );
-      expect(
-        tester
-            .widget<ButtonStyleButton>(
-                find.byKey(const Key('grade-calculator-import-confirm')))
-            .onPressed,
-        isNull,
-      );
-      await tester
-          .tap(find.byKey(const Key('grade-calculator-import-subject')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Mathematik').last);
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(ValueKey('glass-segment-${Semester.first}')));
-      await tester.pumpAndSettle();
-      await tester
-          .tap(find.byKey(const Key('grade-calculator-import-confirm')));
-      await settleFor(tester, duration: const Duration(milliseconds: 500));
-
-      expect(find.text('2 Noten'), findsOneWidget);
-      expect(find.text('7,50'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('the target calculator opens in the same frame',
-        (tester) async {
-      await _pumpTool(tester, const GradeCalculator());
-      await tester.tap(find.byKey(const Key('grade-calculator-open-target')));
-      await settleFor(tester, duration: const Duration(milliseconds: 600));
-      expect(find.byKey(const Key('target-calculator-header')), findsOneWidget);
-      expect(
-        _inShell(tester, find.byType(TargetGradeCalculator)),
-        isTrue,
-      );
-      await tester.tap(find.byType(BackButton));
-      await settleFor(tester, duration: const Duration(milliseconds: 600));
-      expect(find.byKey(const Key('grade-calculator-welcome')), findsOneWidget);
-    });
-  });
-
-  group('target grade calculator', () {
-    testWidgets('calculates with the inputs in cards', (tester) async {
-      await _pumpTool(
-        tester,
-        const TargetGradeCalculator(),
-        state: _mathState(),
-        size: const Size(800, 2000),
-      );
-      await _selectMath(tester);
-      expect(
-          find.byKey(const Key('target-calculator-current')), findsOneWidget);
-      expect(find.textContaining('7 · 100%'), findsOneWidget);
-
-      await tester.tap(find.byKey(const Key('target-calculator-calculate')));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('target-calculator-error')), findsOneWidget);
-
-      await tester.tap(find.byKey(const Key('target-calculator-add-future')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-          find.byKey(const Key('target-calculator-target')), '8');
-      await tester.tap(find.byKey(const Key('target-calculator-calculate')));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('target-calculator-error')), findsNothing);
-      expect(find.byKey(const Key('target-calculator-result')), findsOneWidget);
-      expect(find.textContaining('Dein Ziel'), findsWidgets);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('a grade not in the register yet is added in a sheet',
-        (tester) async {
-      await _pumpTool(
-        tester,
-        const TargetGradeCalculator(),
-        state: _mathState(),
-        size: const Size(800, 2000),
-      );
-      await _selectMath(tester);
-      await tester.tap(find.byKey(const Key('target-calculator-add-existing')));
-      await settleFor(tester, duration: const Duration(milliseconds: 500));
-      await tester.enterText(
-          find.byKey(const Key('target-calculator-existing-grade')), '12');
-      await tester
-          .tap(find.byKey(const Key('target-calculator-existing-confirm')));
-      await tester.pump();
-      expect(find.textContaining('außerhalb des gültigen Bereichs'),
-          findsOneWidget);
-      await tester.enterText(
-          find.byKey(const Key('target-calculator-existing-grade')), '9');
-      await tester
-          .tap(find.byKey(const Key('target-calculator-existing-confirm')));
-      await settleFor(tester, duration: const Duration(milliseconds: 500));
-      expect(find.byType(InputChip), findsOneWidget);
-      expect(find.textContaining('9 · 100%'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('the calendar assessment limit is unchanged', (tester) async {
-      await _pumpTool(
-        tester,
-        const TargetGradeCalculator(),
-        state: _mathState(assessments: 60),
-        size: const Size(800, 9000),
-      );
-      await _selectMath(tester);
-      expect(find.byKey(const Key('target-calculator-calendar-limited')),
-          findsOneWidget);
-      expect(
-          find.textContaining('nur die nächsten 20 von 60 kommenden Prüfungen'),
-          findsOneWidget);
-      final shown = find.byWidgetPredicate((w) =>
-          w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>)
-              .value
-              .startsWith('target-calculator-calendar-assessment-'));
-      expect(shown, findsNWidgets(20));
-      for (var i = 0; i < 3; i++) {
-        await tester.tap(find.byKey(const Key('target-calculator-add-future')));
-        await tester.pumpAndSettle();
-      }
-      expect(shown, findsNWidgets(17));
-    });
-  });
-
   group('layouts, themes and access', () {
     for (final (name, page, header) in [
       ('chart', const GradesChartPage(), 'grades-chart-header'),
-      ('calculator', const GradeCalculator(), 'grade-calculator-header'),
-      ('target', const TargetGradeCalculator(), 'target-calculator-header'),
     ]) {
       for (final size in [_phone, _wide]) {
         for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {

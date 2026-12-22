@@ -12,7 +12,7 @@ import 'package:dr/ui/app_navigation.dart';
 import 'package:dr/ui/favorite_subject_filter.dart';
 import 'package:dr/ui/glass_segmented_control.dart';
 import 'package:dr/ui/glass_surface.dart';
-import 'package:dr/ui/grade_calculator.dart';
+import 'package:dr/ui/what_if_marks.dart';
 import 'package:dr/ui/grade_colors.dart';
 import 'package:dr/ui/grades_chart_page.dart';
 import 'package:dr/ui/grades_format.dart';
@@ -110,7 +110,7 @@ Future<Store<AppState, AppStateBuilder, AppActions>> _pumpGrades(
         ),
       '/gradeCalculator' => MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => const GradeCalculator(),
+          builder: (_) => const WhatIfMarks(),
         ),
       _ => null,
     },
@@ -283,7 +283,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('grades-calculator')));
       await tester.pumpAndSettle();
-      expect(find.byType(GradeCalculator), findsOneWidget);
+      expect(find.byType(WhatIfMarks), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 6));
     });
