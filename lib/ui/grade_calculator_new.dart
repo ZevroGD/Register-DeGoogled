@@ -116,6 +116,14 @@ class _NewGradeCalculatorView extends StatelessWidget {
           // The welcome card already offers the target calculator, so the
           // header only does once there are grades (#115).
           actions: [
+            HeaderDiscButton(
+              key: const Key('grade-calculator-what-if'),
+              tooltip: l10n.text('whatIf.title'),
+              icon: Icons.science_outlined,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const WhatIfMarks()),
+              ),
+            ),
             if (grades.isNotEmpty)
               HeaderDiscButton(
                 key: const Key('grade-calculator-target'),

@@ -33,6 +33,7 @@ import 'package:dr/ui/grade_colors.dart';
 import 'package:dr/ui/grades_format.dart';
 import 'package:dr/ui/profile_new.dart' show glassFieldDecoration;
 import 'package:dr/ui/target_grade_calculator.dart';
+import 'package:dr/ui/what_if_marks.dart';
 import 'package:dr/util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_built_redux/flutter_built_redux.dart';
@@ -210,6 +211,13 @@ class _GradeCalculatorState extends State<GradeCalculator> {
         // The greeting already offers the target calculator, so the app bar
         // only does once there are grades (#115).
         actions: [
+          IconButton(
+            tooltip: context.t('whatIf.title'),
+            icon: const Icon(Icons.science_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const WhatIfMarks()),
+            ),
+          ),
           if (!showGreeting)
             IconButton(
               onPressed: showTargetCalculator,
