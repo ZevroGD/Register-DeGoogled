@@ -21,6 +21,7 @@ import 'dart:async';
 import 'package:dr/container/days_container.dart';
 import 'package:dr/container/home_page.dart';
 import 'package:dr/main.dart';
+import 'package:dr/ui/festive_burst.dart';
 import 'package:dr/ui/school_notification_opt_in.dart';
 import 'package:dr/ui/seasonal_overlay.dart';
 import 'package:dr/ui/splash.dart';
@@ -58,7 +59,9 @@ class HomePageContent extends StatelessWidget {
           account: account,
           child: SplashScreen(
             splash: vm.splash,
-            child: SeasonalOverlay(child: DaysContainer()),
+            child: SeasonalOverlay(
+              child: FestiveBurst(child: DaysContainer()),
+            ),
           )),
     );
   }
