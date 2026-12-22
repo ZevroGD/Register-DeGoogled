@@ -10,14 +10,9 @@ import 'package:dr/data.dart';
 import 'package:dr/main.dart' show nestedNavKey, scaffoldKey;
 import 'package:dr/middleware/middleware.dart';
 import 'package:dr/theme_controller.dart';
-import 'package:dr/ui/glass_surface.dart';
-import 'package:dr/ui/grade_calculator.dart';
 import 'package:dr/ui/grades_chart_page.dart';
 import 'package:dr/ui/grades_chart_page_new.dart';
-import 'package:dr/ui/target_grade_calculator.dart';
-import 'package:dr/utc_date_time.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:responsive_scaffold/responsive_scaffold.dart';
 
@@ -39,39 +34,6 @@ AppState _state({
       b.settingsState.languageCode = languageCode;
       updates?.call(b);
     });
-
-/// A subject for the import and the target grade calculator.
-Subject _math(List<GradeAll> grades) => buildSubject(
-      id: 77,
-      name: 'Mathematik',
-      gradesAll: {Semester.first: BuiltList(grades)},
-    );
-
-AppState _mathState({int assessments = 0}) => _state(
-      updates: (b) => b
-        ..gradesState.subjects.replace([
-          _math([
-            buildGradeAll(date: UtcDateTime(2026, 4, 3), grade: 700),
-            buildGradeAll(date: UtcDateTime(2026, 4, 2), grade: 800),
-          ]),
-        ])
-        ..dashboardState.allDays = ListBuilder<Day>([
-          for (var i = 0; i < assessments; i++)
-            buildDay(
-              date: UtcDateTime(2099, 1, 2).add(Duration(days: i)),
-              homework: [
-                buildHomework(
-                  id: 100 + i,
-                  title: 'Schularbeit',
-                  subtitle: 'Thema $i',
-                  label: 'Mathematik',
-                  type: HomeworkType.gradeGroup,
-                  warning: true,
-                ),
-              ],
-            ),
-        ]),
-    );
 
 /// Opens [page] on top of the grades page inside the shell, as the routing of
 /// the new design does it.

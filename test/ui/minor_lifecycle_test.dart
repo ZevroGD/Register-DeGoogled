@@ -5,7 +5,6 @@ import 'package:dr/main.dart';
 import 'package:dr/ui/change_email.dart';
 import 'package:dr/ui/controlled_text_builder.dart';
 import 'package:dr/ui/days.dart';
-import 'package:dr/ui/grade_calculator.dart';
 import 'package:dr/ui/login_page_content.dart';
 import 'package:dr/ui/pass_reset.dart';
 import 'package:dr/ui/request_pass_reset.dart';
