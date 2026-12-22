@@ -3,13 +3,9 @@ import 'package:flutter/material.dart';
 /// A number that counts to its new value instead of jumping, and pulses green
 /// when it goes up or red when it goes down.
 class AnimatedNumber extends StatefulWidget {
-  const AnimatedNumber(this.value,
-      {super.key, this.from, this.style, this.format});
+  const AnimatedNumber(this.value, {super.key, this.style, this.format});
 
   final double? value;
-
-  /// Where the first count starts, for a number that was not on screen yet.
-  final double? from;
   final TextStyle? style;
   final String Function(String number)? format;
 
@@ -27,17 +23,6 @@ class _AnimatedNumberState extends State<AnimatedNumber>
   late double _from = widget.value ?? 0;
   late double _to = _from;
   Color _pulse = Colors.transparent;
-
-  bool _started = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    final from = widget.from;
-    if (from != null && widget.value != null) _count(from, widget.value!);
-  }
 
   void _count(double from, double to) {
     _from = from;

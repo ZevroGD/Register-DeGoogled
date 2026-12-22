@@ -4,6 +4,7 @@ import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/animated_number.dart';
+import 'package:dr/ui/pinned_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_built_redux/flutter_built_redux.dart';
 
@@ -58,17 +59,10 @@ class _WhatIfViewState extends State<_WhatIfView> {
   final Map<String, double> _targets = {};
   final Map<String, int> _weights = {};
 
-  /// The subject edited last, pinned on top, and its average before that edit.
-  String? _last;
-  double? _before;
+  final Set<String> _open = {};
 
-  void _change(String name, List<WhatIfMark> old, List<WhatIfMark> next) {
-    setState(() {
-      _before = weightedAverage(old);
-      _last = name;
-      _changed[name] = next;
-    });
-  }
+  void _change(String name, List<WhatIfMark> next) =>
+      setState(() => _changed[name] = next);
 
   List<WhatIfMark> _real(Subject subject) => [
         for (final entry
@@ -140,7 +134,7 @@ class _WhatIfViewState extends State<_WhatIfView> {
     } else {
       next[index] = mark;
     }
-    _change(name, marks, next);
+    _change(name, next);
   }
 
   @override
@@ -167,24 +161,24 @@ class _WhatIfViewState extends State<_WhatIfView> {
             IconButton(
               tooltip: context.t('whatIf.reset'),
               icon: const Icon(Icons.restart_alt),
-              onPressed: () => setState(() {
-                _changed.clear();
-                _last = null;
-              }),
+              onPressed: () => setState(_changed.clear),
             ),
         ],
       ),
       body: Column(
         children: [
-          _header(context, overall, realOverall, marks, real),
+          _header(context, overall, realOverall),
           const Divider(height: 1),
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-              children: [
+            child: CustomScrollView(
+              slivers: [
                 for (final subject in widget.subjects)
-                  _subject(context, subject.name, marks[subject.name]!,
-                      real[subject.name]!),
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    sliver: _subject(context, subject.name,
+                        marks[subject.name]!, real[subject.name]!),
+                  ),
+                const SliverToBoxAdapter(child: SizedBox(height: 96)),
               ],
             ),
           ),
@@ -196,58 +190,26 @@ class _WhatIfViewState extends State<_WhatIfView> {
   double? _mean(List<double> values) =>
       values.isEmpty ? null : values.reduce((a, b) => a + b) / values.length;
 
-  /// The overall average, which stays in sight while scrolling, and below it
-  /// the subject that was edited last.
-  Widget _header(
-    BuildContext context,
-    double? overall,
-    double? realOverall,
-    Map<String, List<WhatIfMark>> marks,
-    Map<String, List<WhatIfMark>> real,
-  ) {
+  /// The overall average, which stays in sight while scrolling.
+  Widget _header(BuildContext context, double? overall, double? realOverall) {
     final theme = Theme.of(context).textTheme;
-    final last = _last;
-    final list = marks[last];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
-      child: Column(
-        children: [
-          Text(context.t('gradeCalculator.average'), style: theme.labelLarge),
-          AnimatedNumber(
-            overall,
-            style: theme.displayMedium?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          _Difference(overall, realOverall),
-          if (last != null && list != null)
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    context.l10n.translateSubjectName(last),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                AnimatedNumber(
-                  weightedAverage(list),
-                  key: ValueKey(last),
-                  from: _before,
-                  style: theme.titleLarge,
-                ),
-                const SizedBox(width: 8),
-                _Difference(
-                    weightedAverage(list), weightedAverage(real[last]!)),
-              ],
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          children: [
+            Text(context.t('gradeCalculator.average'), style: theme.labelLarge),
+            AnimatedNumber(
+              overall,
+              style: theme.displayMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
-        ],
+            _Difference(overall, realOverall),
+          ],
+        ),
       ),
     );
   }
-
-  Widget _number(BuildContext context, double? value) => AnimatedNumber(
-        value,
-        style: Theme.of(context).textTheme.titleLarge,
-      );
 
   Widget _subject(
     BuildContext context,
@@ -258,15 +220,26 @@ class _WhatIfViewState extends State<_WhatIfView> {
     final target = _targets[name] ?? 6;
     final weight = _weights[name] ?? 100;
     final needed = neededMark(marks, target, weight);
-    return Card(
-      child: ExpansionTile(
-        key: PageStorageKey(name),
-        shape: const Border(),
+    final open = _open.contains(name);
+    return PinnedSection(
+      key: ValueKey(name),
+      open: open,
+      onToggle: () =>
+          setState(() => open ? _open.remove(name) : _open.add(name)),
+      header: ListTile(
         title: Text(context.l10n.translateSubjectName(name)),
         subtitle: _changed.containsKey(name)
             ? _Difference(weightedAverage(marks), weightedAverage(real))
             : null,
-        trailing: _number(context, weightedAverage(marks)),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _number(context, weightedAverage(marks)),
+            Icon(open ? Icons.expand_less : Icons.expand_more),
+          ],
+        ),
+      ),
+      body: Column(
         children: [
           for (final (index, mark) in marks.indexed)
             ListTile(
@@ -275,8 +248,7 @@ class _WhatIfViewState extends State<_WhatIfView> {
               onTap: () => _edit(name, marks, index),
               trailing: IconButton(
                 icon: const Icon(Icons.close),
-                onPressed: () =>
-                    _change(name, marks, [...marks]..removeAt(index)),
+                onPressed: () => _change(name, [...marks]..removeAt(index)),
               ),
             ),
           TextButton.icon(
