@@ -51,7 +51,7 @@ void main() {
     expect(store.state.loginState.loggedIn, isTrue);
 
     // The calculator of the grades opens in the shell as well.
-    await store.actions.routingActions.showWhatIfMarks();
+    await store.actions.routingActions.showGradeCalculator();
     await settle();
     expect(find.byType(WhatIfMarks), findsOneWidget);
     await store.actions.routingActions.showProfile();

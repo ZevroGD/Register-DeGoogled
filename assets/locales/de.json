@@ -292,6 +292,8 @@
   "grades.calculator": "Notenrechner",
   "grades.calculator.subtitle": "Berechne den Durchschnitt von beliebigen Noten",
   "grades.excludedAverageInfo": "* Du hast dieses Fach aus dem Notendurchschnitt ausgeschlossen",
+  "gradeCalculator.skippedNonNumeric.one": "1 Eintrag ohne Zahlenwert wurde nicht importiert",
+  "gradeCalculator.skippedNonNumeric.other": "{count} Einträge ohne Zahlenwert wurden nicht importiert",
   "whatIf.changed": "Geändert",
   "whatIf.add": "Note hinzufügen",
   "whatIf.reset": "Zurücksetzen",

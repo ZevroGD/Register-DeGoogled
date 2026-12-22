@@ -292,6 +292,8 @@
   "grades.calculator": "Calculadëur di proi",
   "grades.calculator.subtitle": "Calculëia la media de proi de dogni sort",
   "grades.excludedAverageInfo": "* T'as esclü chësta dicipina dala media di proi",
+  "gradeCalculator.skippedNonNumeric.one": "1 entrada zënza valur numerica n'é nia gnüda importada",
+  "gradeCalculator.skippedNonNumeric.other": "{count} entries zënza valur numerica n'é nia gnüdes importades",
   "whatIf.changed": "Changed",
   "whatIf.add": "Add mark",
   "whatIf.reset": "Reset",

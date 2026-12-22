@@ -372,7 +372,7 @@ void main() {
         (tester) async {
       final store = await _pump(tester);
       await _openGrades(tester);
-      await store.actions.routingActions.showWhatIfMarks();
+      await store.actions.routingActions.showGradeCalculator();
       await _settle(tester);
 
       // The page below is the destination itself.
@@ -397,7 +397,7 @@ void main() {
         (tester) async {
       final store = await _pump(tester);
       await _openGrades(tester);
-      await store.actions.routingActions.showWhatIfMarks();
+      await store.actions.routingActions.showGradeCalculator();
       await _settle(tester);
 
       await store.actions.settingsActions.legacyDesign(true);
@@ -430,7 +430,7 @@ void main() {
       navigatorKey!.currentState!.pop();
       await _settle(tester);
 
-      await store.actions.routingActions.showWhatIfMarks();
+      await store.actions.routingActions.showGradeCalculator();
       await _settle(tester);
       expect(find.byType(WhatIfMarks), findsOneWidget);
       expect(_rootCanPop(), isTrue);
@@ -504,7 +504,7 @@ void main() {
       onGenerateRoute: _rootRoutes,
     );
     await settleFor(tester);
-    await store.actions.routingActions.showWhatIfMarks();
+    await store.actions.routingActions.showGradeCalculator();
     await _settle(tester);
 
     // Outside the shell it is the page of Legacy, as before.
