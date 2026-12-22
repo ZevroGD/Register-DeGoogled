@@ -3,6 +3,7 @@ import 'package:dr/actions/app_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
 import 'package:dr/i18n/app_localizations.dart';
+import 'package:dr/ui/animated_number.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_built_redux/flutter_built_redux.dart';
 
@@ -171,8 +172,8 @@ class _WhatIfViewState extends State<_WhatIfView> {
     );
   }
 
-  Widget _number(BuildContext context, double? value) => Text(
-        value?.toStringAsFixed(2) ?? '/',
+  Widget _number(BuildContext context, double? value) => AnimatedNumber(
+        value,
         style: Theme.of(context).textTheme.titleLarge,
       );
 
@@ -226,15 +227,18 @@ class _WhatIfViewState extends State<_WhatIfView> {
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 16),
-            child: Text(
-              needed > 10
-                  ? context.t('whatIf.impossible')
-                  : needed <= 4
-                      ? context.t('whatIf.safe')
-                      : '${context.t('whatIf.needed')}: '
-                          '${needed.toStringAsFixed(2)}',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            child: needed > 10 || needed <= 4
+                ? Text(
+                    context
+                        .t(needed > 10 ? 'whatIf.impossible' : 'whatIf.safe'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  )
+                : AnimatedNumber(
+                    needed,
+                    format: (number) =>
+                        '${context.t('whatIf.needed')}: $number',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
           ),
         ],
       ),
