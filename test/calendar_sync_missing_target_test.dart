@@ -179,7 +179,9 @@ void main() {
       await tester.pumpAndSettle();
       final details =
           find.byKey(const Key('settings-calendar-sync-details-tile'));
-      await tester.scrollUntilVisible(details, 400);
+      // The search field is a Scrollable too: name the list, which is first.
+      await tester.scrollUntilVisible(details, 400,
+          scrollable: find.byType(Scrollable).first);
       expect(find.descendant(of: details, matching: find.text(_missingLabel)),
           findsOneWidget);
       await tester.tap(details);

@@ -588,6 +588,7 @@ void main() {
         'reminderStoragePreferenceKey'
       },
       'lib/theme_controller.dart': {
+        'seasonalDecorationsPreferenceKey',
         'accentPreferenceKey',
         'platformOverridePreferenceKey',
         '_followDeviceThemePreferenceKey',

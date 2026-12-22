@@ -248,7 +248,8 @@ void main() {
       await tester.pumpAndSettle();
 
       final tile = find.byKey(const Key('settings-calendar-sync-missing-tile'));
-      await tester.scrollUntilVisible(tile, 400);
+      await tester.scrollUntilVisible(tile, 400,
+          scrollable: find.byType(Scrollable).first);
       expect(
           find.descendant(
               of: tile,
@@ -289,7 +290,8 @@ void main() {
       await pumpApp(tester, store: store, home: SettingsPageContainer());
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-          find.byKey(const Key('settings-calendar-sync-details-tile')), 400);
+          find.byKey(const Key('settings-calendar-sync-details-tile')), 400,
+          scrollable: find.byType(Scrollable).first);
       expect(find.byKey(const Key('settings-calendar-sync-missing-tile')),
           findsNothing);
     });

@@ -109,6 +109,10 @@ void main() {
     });
 
     testWidgets('legacy keeps its page', (tester) async {
+      // Tall enough for the lazy list to build the design switch.
+      tester.view.physicalSize = const Size(800, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final store = createStore(initialState: _state());
       await pumpApp(tester, store: store, home: const SettingsPageContainer());
       await settleFor(tester);
