@@ -234,7 +234,10 @@ class _WhatIfViewState extends State<_WhatIfView> {
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _number(context, weightedAverage(marks)),
+            AnimatedNumber(
+              weightedAverage(marks),
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             Icon(open ? Icons.expand_less : Icons.expand_more),
           ],
         ),
