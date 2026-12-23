@@ -1,0 +1,150 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+
+/// A rounded pane that bends what is behind it. Where the renderer cannot run
+/// the shader it is frosted glass.
+class LiquidGlass extends StatefulWidget {
+  const LiquidGlass({super.key, required this.child, this.radius = 28});
+
+  final Widget child;
+  final double radius;
+
+  static const shader = 'shaders/liquid_glass.frag';
+
+  @override
+  State<LiquidGlass> createState() => _LiquidGlassState();
+}
+
+class _LiquidGlassState extends State<LiquidGlass> {
+  static Future<ui.FragmentProgram>? _program;
+
+  ui.FragmentShader? _shader;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!ui.ImageFilter.isShaderFilterSupported) return;
+    (_program ??= ui.FragmentProgram.fromAsset(LiquidGlass.shader))
+        .then((program) {
+      if (mounted) setState(() => _shader = program.fragmentShader());
+    });
+  }
+
+  @override
+  void dispose() {
+    _shader?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final shader = _shader;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(widget.radius),
+      child: shader == null
+          ? BackdropFilter(
+              filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+              child: ColoredBox(
+                color: colors.surfaceContainerHigh.withValues(alpha: 0.82),
+                child: widget.child,
+              ),
+            )
+          : _Refraction(
+              shader: shader,
+              radius: widget.radius,
+              tint: colors.surfaceContainerHigh.withValues(alpha: 0.55),
+              pixelRatio: MediaQuery.devicePixelRatioOf(context),
+              // The glass moves while the dialog opens.
+              moving: ModalRoute.of(context)?.animation,
+              child: widget.child,
+            ),
+    );
+  }
+}
+
+class _Refraction extends SingleChildRenderObjectWidget {
+  const _Refraction({
+    required this.shader,
+    required this.radius,
+    required this.tint,
+    required this.pixelRatio,
+    required this.moving,
+    required super.child,
+  });
+
+  final ui.FragmentShader shader;
+  final double radius;
+  final Color tint;
+  final double pixelRatio;
+  final Listenable? moving;
+
+  @override
+  _RenderRefraction createRenderObject(BuildContext context) =>
+      _RenderRefraction(this);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderRefraction object) =>
+      object.glass = this;
+}
+
+class _RenderRefraction extends RenderProxyBox {
+  _RenderRefraction(this._glass);
+
+  _Refraction _glass;
+
+  set glass(_Refraction value) {
+    if (attached) {
+      _glass.moving?.removeListener(markNeedsPaint);
+      value.moving?.addListener(markNeedsPaint);
+    }
+    _glass = value;
+    markNeedsPaint();
+  }
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _glass.moving?.addListener(markNeedsPaint);
+  }
+
+  @override
+  void detach() {
+    _glass.moving?.removeListener(markNeedsPaint);
+    super.detach();
+  }
+
+  @override
+  bool get alwaysNeedsCompositing => true;
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final rect =
+        MatrixUtils.transformRect(getTransformTo(null), Offset.zero & size);
+    final ratio = _glass.pixelRatio;
+    final tint = _glass.tint;
+    // Floats 0 and 1 are the size of the backdrop, which the engine fills in.
+    final values = [
+      rect.left * ratio,
+      rect.top * ratio,
+      rect.width * ratio,
+      rect.height * ratio,
+      _glass.radius * ratio,
+      ratio,
+      tint.r,
+      tint.g,
+      tint.b,
+      tint.a,
+    ];
+    for (var i = 0; i < values.length; i++) {
+      _glass.shader.setFloat(i + 2, values[i]);
+    }
+    final filter = ui.ImageFilter.shader(_glass.shader);
+    final pane = (layer as BackdropFilterLayer?) ?? BackdropFilterLayer();
+    pane.filter = filter;
+    context.pushLayer(pane, super.paint, offset);
+    layer = pane;
+  }
+}

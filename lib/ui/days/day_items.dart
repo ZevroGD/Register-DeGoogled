@@ -247,8 +247,11 @@ class ItemWidget extends StatelessWidget {
     final historyItem = isDeletedView ? item.previousVersion : item;
     showDialog<void>(
       context: context,
+      // Less dimming than usual, or the glass has nothing to show.
+      barrierColor: Colors.black26,
       builder: (context) {
         return InfoDialog(
+          glass: true,
           title: Text(historyItem!.title),
           content: SingleChildScrollView(
             child: Column(
