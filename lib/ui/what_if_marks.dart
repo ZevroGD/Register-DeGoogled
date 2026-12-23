@@ -1,5 +1,6 @@
 import 'package:built_collection/built_collection.dart';
 import 'package:dr/actions/app_actions.dart';
+import 'package:dr/actions/grades_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
 import 'package:dr/i18n/app_localizations.dart';
@@ -7,6 +8,7 @@ import 'package:dr/ui/animated_number.dart';
 import 'package:dr/ui/pinned_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_built_redux/flutter_built_redux.dart';
+import 'package:intl/intl.dart';
 
 /// A mark in hundredths (750 = 7.5) with the weight the school lists for it.
 typedef WhatIfMark = ({int value, int weight, String label});
@@ -40,14 +42,25 @@ class WhatIfMarks extends StatelessWidget {
   Widget build(BuildContext context) =>
       StoreConnection<AppState, AppActions, BuiltList<Subject>>(
         connect: (state) => state.gradesState.subjects,
-        builder: (context, subjects, actions) => _WhatIfView(subjects.toList()),
+        builder: (context, subjects, actions) => _WhatIfView(
+          subjects.toList(),
+          // The names of the marks only come with a subject's details.
+          (subject) => actions.gradesActions.loadDetails(
+            LoadSubjectDetailsPayload(
+              (b) => b
+                ..subject = subject.toBuilder()
+                ..semester = Semester.all.toBuilder(),
+            ),
+          ),
+        ),
       );
 }
 
 class _WhatIfView extends StatefulWidget {
-  const _WhatIfView(this.subjects);
+  const _WhatIfView(this.subjects, this.loadDetails);
 
   final List<Subject> subjects;
+  final void Function(Subject subject) loadDetails;
 
   @override
   State<_WhatIfView> createState() => _WhatIfViewState();
@@ -64,17 +77,39 @@ class _WhatIfViewState extends State<_WhatIfView> {
   void _change(String name, List<WhatIfMark> next) =>
       setState(() => _changed[name] = next);
 
-  List<WhatIfMark> _real(Subject subject) => [
-        for (final entry
-            in subject.basicGrades(Semester.all) ?? const <GradeAll>[])
-          if (!entry.cancelled && entry.weightPercentage > 0)
-            if (entry.grade case final grade?)
-              (
-                value: grade,
-                weight: entry.weightPercentage,
-                label: context.l10n.translateSchoolTerm(entry.type),
-              ),
-      ];
+  List<WhatIfMark> _real(Subject subject) {
+    final details = [
+      ...?subject.detailEntries(Semester.all)?.whereType<GradeDetail>(),
+    ];
+    final entries = [...?subject.basicGrades(Semester.all)]
+      ..sort((a, b) => b.date.compareTo(a.date));
+    final marks = <WhatIfMark>[];
+    for (final entry in entries) {
+      final grade = entry.grade;
+      if (entry.cancelled || entry.weightPercentage <= 0 || grade == null) {
+        continue;
+      }
+      // The list of all marks has no names, so find the same one in the
+      // details. Each detail is used once, for two equal marks on a day.
+      final index = details.indexWhere(
+        (d) =>
+            d.date == entry.date &&
+            d.grade == grade &&
+            d.weightPercentage == entry.weightPercentage,
+      );
+      final name = index < 0 ? '' : details.removeAt(index).name.trim();
+      final about = '${context.l10n.translateSchoolTerm(entry.type)} · '
+          '${DateFormat('dd.MM.yyyy').format(entry.date)}';
+      marks.add(
+        (
+          value: grade,
+          weight: entry.weightPercentage,
+          label: name.isEmpty ? about : '$name\n$about',
+        ),
+      );
+    }
+    return marks;
+  }
 
   Future<void> _edit(String name, List<WhatIfMark> marks, [int? index]) async {
     final old = index == null ? null : marks[index];
@@ -229,8 +264,14 @@ class _WhatIfViewState extends State<_WhatIfView> {
     return PinnedSection(
       key: ValueKey(name),
       open: open,
-      onToggle: () =>
-          setState(() => open ? _open.remove(name) : _open.add(name)),
+      onToggle: () {
+        if (!open) {
+          widget.loadDetails(
+            widget.subjects.firstWhere((s) => s.name == name),
+          );
+        }
+        setState(() => open ? _open.remove(name) : _open.add(name));
+      },
       header: ListTile(
         title: Text(context.l10n.translateSubjectName(name)),
         subtitle: _changed.containsKey(name)
