@@ -85,9 +85,12 @@ jobs:
           TZ: Europe/Rome
         # The live notification-server contract tests skip themselves
         # without DR_NOTIFICATIONS_E2E_URL.
+        # Whole files per shard: some tests build on others in the same file,
+        # so flutter's own sharding, which splits files, breaks them.
         run: |
           set +e
-          flutter test --total-shards=3 --shard-index=$((${{ matrix.shard }} - 1)) --dart-define=DR_NOTIFICATIONS_ENABLED=true --reporter failures-only > test.txt 2>&1
+          FILES=$(find test -name '*_test.dart' | sort | awk 'NR % 3 == ${{ matrix.shard }} - 1')
+          flutter test $FILES --dart-define=DR_NOTIFICATIONS_ENABLED=true --reporter failures-only > test.txt 2>&1
           code=$?
           tail -n 400 test.txt
           if [ $code -ne 0 ]; then
