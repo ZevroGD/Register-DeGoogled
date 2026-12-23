@@ -23,7 +23,7 @@ import 'package:flutter/material.dart';
 
 /// A short effect for a festive day, played once per app launch.
 enum Festivity {
-  newYear(Duration(seconds: 8)),
+  newYear(Duration(seconds: 15)),
   carnival(Duration(seconds: 6)),
   halloween(Duration(seconds: 7));
 
@@ -162,14 +162,17 @@ class _BurstPainter extends CustomPainter {
   void _fireworks(Canvas canvas, Size size, double t) {
     final random = math.Random(31);
     final paint = Paint()..strokeCap = StrokeCap.round;
-    for (var burst = 0; burst < 6; burst++) {
+    const bursts = 24;
+    // How long one rocket lasts, as a part of the whole show.
+    const life = 0.13;
+    for (var burst = 0; burst < bursts; burst++) {
       final centre = Offset(
         size.width * (0.15 + random.nextDouble() * 0.7),
         size.height * (0.1 + random.nextDouble() * 0.35),
       );
       final reach = 60 + random.nextDouble() * 60;
       // Each rocket has its own window; the last one ends with the show.
-      final age = (t - burst * 0.14) / 0.3;
+      final age = (t - burst * (1 - life) / (bursts - 1)) / life;
       if (age <= 0 || age >= 1) continue;
       final spread = Curves.easeOutCubic.transform(age);
       final fall = Offset(0, 50 * age * age);
