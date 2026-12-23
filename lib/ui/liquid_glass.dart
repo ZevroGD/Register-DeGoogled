@@ -42,6 +42,9 @@ class _LiquidGlassState extends State<LiquidGlass> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final shader = _shader;
+    // Tiles inside draw their ink on this, above the colour of the pane.
+    final child =
+        Material(type: MaterialType.transparency, child: widget.child);
     return ClipRRect(
       borderRadius: BorderRadius.circular(widget.radius),
       child: shader == null
@@ -49,7 +52,7 @@ class _LiquidGlassState extends State<LiquidGlass> {
               filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
               child: ColoredBox(
                 color: colors.surfaceContainerHigh.withValues(alpha: 0.82),
-                child: widget.child,
+                child: child,
               ),
             )
           : _Refraction(
@@ -59,7 +62,7 @@ class _LiquidGlassState extends State<LiquidGlass> {
               pixelRatio: MediaQuery.devicePixelRatioOf(context),
               // The glass moves while the dialog opens.
               moving: ModalRoute.of(context)?.animation,
-              child: widget.child,
+              child: child,
             ),
     );
   }
@@ -87,7 +90,7 @@ class _Refraction extends SingleChildRenderObjectWidget {
 
   @override
   void updateRenderObject(BuildContext context, _RenderRefraction object) =>
-      object.glass = this;
+      object.update(this);
 }
 
 class _RenderRefraction extends RenderProxyBox {
@@ -95,7 +98,7 @@ class _RenderRefraction extends RenderProxyBox {
 
   _Refraction _glass;
 
-  set glass(_Refraction value) {
+  void update(_Refraction value) {
     if (attached) {
       _glass.moving?.removeListener(markNeedsPaint);
       value.moving?.addListener(markNeedsPaint);
