@@ -21,7 +21,8 @@ import 'package:dr/theme_controller.dart';
 import 'package:dr/ui/seasonal_overlay.dart';
 import 'package:flutter/material.dart';
 
-/// A short effect for a festive day, played once per app launch.
+/// An effect for a festive day. New Year's fireworks go on for as long as the
+/// day lasts, the others play once per app launch.
 enum Festivity {
   newYear(Duration(seconds: 15)),
   carnival(Duration(seconds: 6)),
@@ -78,6 +79,23 @@ class _FestiveBurstState extends State<FestiveBurst>
   Festivity? _festivity;
 
   @override
+  void initState() {
+    super.initState();
+    themeController.addListener(_followSwitch);
+  }
+
+  /// An endless show has to stop when the switch is turned off.
+  void _followSwitch() {
+    if (_festivity != Festivity.newYear) return;
+    if (themeController.seasonalDecorations) {
+      _controller?.repeat();
+    } else {
+      _controller?.stop();
+    }
+    setState(() {});
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_controller != null ||
@@ -87,16 +105,24 @@ class _FestiveBurstState extends State<FestiveBurst>
       return;
     }
     final festivity = festivityOn(SeasonalOverlay.clock());
-    if (festivity == null || !FestiveBurst.played.add(festivity)) return;
+    if (festivity == null) return;
+    final endless = festivity == Festivity.newYear;
+    if (!endless && !FestiveBurst.played.add(festivity)) return;
     _festivity = festivity;
-    _controller = AnimationController(vsync: this, duration: festivity.duration)
-      ..forward().whenComplete(() {
+    final controller = _controller =
+        AnimationController(vsync: this, duration: festivity.duration);
+    if (endless) {
+      controller.repeat();
+    } else {
+      controller.forward().whenComplete(() {
         if (mounted) setState(() => _festivity = null);
       });
+    }
   }
 
   @override
   void dispose() {
+    themeController.removeListener(_followSwitch);
     _controller?.dispose();
     super.dispose();
   }
@@ -108,7 +134,7 @@ class _FestiveBurstState extends State<FestiveBurst>
       fit: StackFit.passthrough,
       children: [
         widget.child,
-        if (festivity != null)
+        if (festivity != null && themeController.seasonalDecorations)
           Positioned.fill(
             child: IgnorePointer(
               child: ExcludeSemantics(
@@ -163,7 +189,7 @@ class _BurstPainter extends CustomPainter {
     final random = math.Random(31);
     final paint = Paint()..strokeCap = StrokeCap.round;
     const bursts = 24;
-    // How long one rocket lasts, as a part of the whole show.
+    // How long one rocket lasts, as a part of one round of the loop.
     const life = 0.13;
     for (var burst = 0; burst < bursts; burst++) {
       final centre = Offset(
@@ -172,7 +198,8 @@ class _BurstPainter extends CustomPainter {
       );
       final reach = 60 + random.nextDouble() * 60;
       // Each rocket has its own window; the last one ends with the show.
-      final age = (t - burst * (1 - life) / (bursts - 1)) / life;
+      // Wraps around, so the loop has no gap.
+      final age = ((t - burst / bursts) % 1.0) / life;
       if (age <= 0 || age >= 1) continue;
       final spread = Curves.easeOutCubic.transform(age);
       final fall = Offset(0, 50 * age * age);

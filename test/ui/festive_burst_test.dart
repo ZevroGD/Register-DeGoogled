@@ -21,7 +21,7 @@ void main() {
 
   testWidgets('the effect plays once and then is gone', (tester) async {
     SeasonalOverlay.enabled = true;
-    SeasonalOverlay.clock = () => DateTime(2026, 12, 31);
+    SeasonalOverlay.clock = () => DateTime(2027, 10, 31);
     const app = MaterialApp(home: FestiveBurst(child: Text('hello')));
     const effect = Key('festive-burst');
 
@@ -33,5 +33,16 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(app);
     expect(find.byKey(effect), findsNothing);
+  });
+
+  testWidgets('the New Year fireworks do not stop', (tester) async {
+    SeasonalOverlay.enabled = true;
+    SeasonalOverlay.clock = () => DateTime(2026, 12, 31);
+    await tester.pumpWidget(
+      const MaterialApp(home: FestiveBurst(child: Text('hello'))),
+    );
+    await tester.pump(const Duration(minutes: 2));
+    expect(find.byKey(const Key('festive-burst')), findsOneWidget);
+    expect(tester.hasRunningAnimations, isTrue);
   });
 }
