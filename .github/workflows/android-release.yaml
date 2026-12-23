@@ -11,12 +11,34 @@ permissions:
   contents: write
 
 jobs:
-  # No release with red tests.
-  ci:
-    uses: ./.github/workflows/flutterci.yaml
+  # No release with red tests. The push already ran them, so wait for that run
+  # instead of doing it all again.
+  gate:
+    name: CI is green
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for CI on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 100); do
+            RESULT=$(gh run list -R "$GITHUB_REPOSITORY" --workflow flutterci.yaml \
+              --commit "$GITHUB_SHA" --limit 1 --json status,conclusion \
+              --jq '.[0] | "\(.status) \(.conclusion)"')
+            case "$RESULT" in
+              "completed success") exit 0 ;;
+              completed*) echo "::error::CI: $RESULT"; exit 1 ;;
+            esac
+            sleep 15
+          done
+          echo "::error::No finished CI run for this commit. Run CI first."
+          exit 1
 
   apk:
-    needs: ci
+    needs: gate
     name: Signed release APK
     timeout-minutes: 25
     runs-on: ubuntu-22.04
@@ -31,6 +53,14 @@ jobs:
           git clone --depth 1 --branch 3.47.7 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/flutter/bin/flutter" --version
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: release-${{ runner.os }}-${{ hashFiles('pubspec.yaml', 'android/**/*.gradle*', 'android/gradle/wrapper/*.properties') }}
+          restore-keys: release-${{ runner.os }}-
       - name: Get packages and generate code
         run: |
           flutter pub get
