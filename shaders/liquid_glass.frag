@@ -17,15 +17,15 @@ vec3 behind(vec2 pos) {
   return texture(uTexture, uv).rgb;
 }
 
-// A little frost, so that text on the glass stays readable.
-vec3 frost(vec2 pos) {
-  float r = 3.0 * uDpr;
-  float d = r * 0.7;
-  return behind(pos) * 0.2 +
-      (behind(pos + vec2(r, 0.0)) + behind(pos - vec2(r, 0.0)) +
-       behind(pos + vec2(0.0, r)) + behind(pos - vec2(0.0, r))) * 0.12 +
-      (behind(pos + vec2(d, d)) + behind(pos - vec2(d, d)) +
-       behind(pos + vec2(d, -d)) + behind(pos - vec2(d, -d))) * 0.08;
+// A light frost: samples on a spiral, so that no copy of a letter stands out.
+vec3 frost(vec2 pos, float radius) {
+  vec3 sum = vec3(0.0);
+  for (int i = 0; i < 24; i++) {
+    float turn = float(i) * 2.39996323; // the golden angle
+    float reach = sqrt((float(i) + 0.5) / 24.0) * radius;
+    sum += behind(pos + vec2(cos(turn), sin(turn)) * reach);
+  }
+  return sum / 24.0;
 }
 
 // Distance to the edge of the rounded rectangle, negative inside.
@@ -47,17 +47,23 @@ void main() {
       edge(p + vec2(1.0, 0.0), extent) - edge(p - vec2(1.0, 0.0), extent),
       edge(p + vec2(0.0, 1.0), extent) - edge(p - vec2(0.0, 1.0), extent)) +
       vec2(0.00001));
-  float band = 30.0 * uDpr;
+  float band = 24.0 * uDpr;
   float rim = clamp(1.0 + distance / band, 0.0, 1.0);
-  // The lens: flat in the middle, bending hard towards the edge.
-  vec2 bend = -normal * rim * rim * rim * band * 1.4;
-  vec3 color = frost(pos + bend);
-  // Colours part slightly where the glass bends most.
-  color.r = mix(color.r, behind(pos + bend * 1.18).r, rim);
-  color.b = mix(color.b, behind(pos + bend * 0.82).b, rim);
-  color = mix(color, uTint.rgb, uTint.a);
-  // Light catches the rim, most at the top left and bottom right.
-  float shine = pow(rim, 10.0) *
-      (0.12 + 0.45 * abs(dot(normal, vec2(0.6, 0.8))));
-  fragColor = vec4(color + shine, 1.0);
+  // The lens. It never moves faster than the eye moves across it (the
+  // slope stays below one), or the picture folds back and mirrors itself.
+  vec2 bend = -normal * rim * rim * band * 0.35;
+  // Clear towards the edge, frosted where the text is.
+  vec3 color = frost(pos + bend, mix(4.5, 0.8, rim) * uDpr);
+  color = mix(color, uTint.rgb, uTint.a * (1.0 - 0.5 * rim));
+  // A thin bright line, strongest at the top left and bottom right.
+  float facing = abs(dot(normal, vec2(0.6, 0.8)));
+  float line = smoothstep(-1.6 * uDpr, -0.4 * uDpr, distance);
+  color += line * (0.10 + 0.45 * facing * facing);
+  // And a soft sheen just inside it.
+  color += pow(rim, 4.0) * 0.07 * facing;
+  // A hint of colour on the lower edge, as light splits there.
+  float split = smoothstep(-3.0 * uDpr, -1.0 * uDpr, distance) *
+      max(normal.y, 0.0);
+  color += split * 0.10 * sin(pos.x / (40.0 * uDpr) + vec3(0.0, 2.1, 4.2));
+  fragColor = vec4(color, 1.0);
 }

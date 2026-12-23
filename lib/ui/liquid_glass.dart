@@ -58,7 +58,7 @@ class _LiquidGlassState extends State<LiquidGlass> {
           : _Refraction(
               shader: shader,
               radius: widget.radius,
-              tint: colors.surfaceContainerHigh.withValues(alpha: 0.55),
+              tint: colors.surfaceContainerHigh.withValues(alpha: 0.5),
               pixelRatio: MediaQuery.devicePixelRatioOf(context),
               // The glass moves while the dialog opens.
               moving: ModalRoute.of(context)?.animation,
