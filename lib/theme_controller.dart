@@ -29,7 +29,6 @@ const _followDeviceThemePreferenceKey = "followDeviceTheme";
 const platformOverridePreferenceKey = "platformOverride";
 const seasonalDecorationsPreferenceKey = "seasonalDecorations";
 const liquidGlassPreferenceKey = "liquidGlass";
-const liquidGlassPreferenceKey = "liquidGlass";
 
 enum AppThemePreference {
   light,
@@ -45,7 +44,6 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
   bool _platformOverride = false;
   bool _seasonalDecorations = true;
   bool _liquidGlass = true;
-  bool _liquidGlass = true;
 
   AppThemePreference get themePreference => _themePreference;
   AppAccent get accent => _accent;
@@ -53,9 +51,6 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Whether the decorations of the season (snow in winter) are shown.
   bool get seasonalDecorations => _seasonalDecorations;
-
-  /// Whether popups are drawn as liquid glass.
-  bool get liquidGlass => _liquidGlass;
 
   /// Whether popups are drawn as liquid glass.
   bool get liquidGlass => _liquidGlass;
@@ -89,8 +84,6 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
     _platformOverride = prefs.getBool(platformOverridePreferenceKey) ?? false;
     _seasonalDecorations =
         prefs.getBool(seasonalDecorationsPreferenceKey) ?? true;
-
-    _liquidGlass = prefs.getBool(liquidGlassPreferenceKey) ?? true;
 
     _liquidGlass = prefs.getBool(liquidGlassPreferenceKey) ?? true;
 
@@ -227,14 +220,6 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(seasonalDecorationsPreferenceKey, value);
-  }
-
-  Future<void> setLiquidGlass(bool value) async {
-    _liquidGlass = value;
-    notifyListeners();
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(liquidGlassPreferenceKey, value);
   }
 
   Future<void> setLiquidGlass(bool value) async {
