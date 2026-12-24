@@ -5,6 +5,7 @@ uniform vec4 uRect; // the glass in physical pixels
 uniform float uRadius;
 uniform float uDpr;
 uniform vec4 uTint;
+uniform float uLens; // 1 for a small lens such as a switch knob
 uniform sampler2D uTexture;
 
 out vec4 fragColor;
@@ -47,6 +48,26 @@ void main() {
       edge(p + vec2(1.0, 0.0), extent) - edge(p - vec2(1.0, 0.0), extent),
       edge(p + vec2(0.0, 1.0), extent) - edge(p - vec2(0.0, 1.0), extent)) +
       vec2(0.00001));
+  if (uLens > 0.5) {
+    // Magnifies the middle and pulls the surroundings in at the rim, so that
+    // even the plain edge of a track curves visibly.
+    float depth = clamp(1.0 + distance / extent.y, 0.0, 1.0);
+    float steep = depth * depth * depth;
+    vec2 shift = -p * 0.14 + normal * steep * extent.y * 0.45;
+    vec2 fringe = normal * steep * 1.6 * uDpr;
+    vec3 glass = vec3(
+        behind(pos + shift - fringe).r,
+        behind(pos + shift).g,
+        behind(pos + shift + fringe).b);
+    glass = mix(glass, uTint.rgb, uTint.a);
+    float slant = abs(dot(normal, vec2(0.6, 0.8)));
+    float outline = clamp(distance / uDpr + 1.8, 0.0, 1.0);
+    glass *= 1.0 - 0.10 * steep;
+    glass += outline * (0.25 + 0.55 * slant * slant);
+    glass += exp(distance / (3.0 * uDpr)) * 0.25 * abs(normal.y);
+    fragColor = vec4(glass, 1.0);
+    return;
+  }
   float band = min(30.0 * uDpr, min(extent.x, extent.y) * 0.9);
   float rim = clamp(1.0 + distance / band, 0.0, 1.0);
   // One smooth lens all around, with a slope below one so that nothing folds

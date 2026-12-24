@@ -1,8 +1,9 @@
-import 'dart:math' as math;
+import 'dart:async';
 
 import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/liquid_glass.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 
 /// A [SwitchListTile] whose switch is liquid glass while the glass setting is
 /// on. Otherwise it is the usual one.
@@ -51,8 +52,8 @@ class GlassSwitchTile extends StatelessWidget {
   }
 }
 
-/// A solid knob on a glass track. While it is touched or on its way, the knob
-/// swells into a lens that bends the track under it.
+/// A white pill on a track. While it is held or on its way it lifts into a
+/// glass lens that bends the track under it. It follows a dragging finger.
 class GlassSwitch extends StatefulWidget {
   const GlassSwitch({super.key, required this.value, required this.onChanged});
 
@@ -65,15 +66,20 @@ class GlassSwitch extends StatefulWidget {
 
 class _GlassSwitchState extends State<GlassSwitch>
     with TickerProviderStateMixin {
-  late final _position = AnimationController(
+  /// How far the knob has to go from off to on.
+  static const _travel = 21.0;
+
+  late final _position = AnimationController.unbounded(
     vsync: this,
-    duration: const Duration(milliseconds: 320),
     value: widget.value ? 1 : 0,
   );
-  late final _press = AnimationController(
+  late final _lift = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 140),
+    duration: const Duration(milliseconds: 160),
+    reverseDuration: const Duration(milliseconds: 240),
   );
+  bool _held = false;
+  Timer? _refused;
 
   @override
   void initState() {
@@ -84,110 +90,150 @@ class _GlassSwitchState extends State<GlassSwitch>
   @override
   void didUpdateWidget(GlassSwitch old) {
     super.didUpdateWidget(old);
-    if (old.value != widget.value) {
-      _position.animateTo(widget.value ? 1 : 0);
-    }
+    if (old.value != widget.value) _slide(widget.value);
   }
 
   @override
   void dispose() {
+    _refused?.cancel();
     _position.dispose();
-    _press.dispose();
+    _lift.dispose();
     super.dispose();
+  }
+
+  void _hold() {
+    _held = true;
+    _lift.forward();
+  }
+
+  void _release() {
+    _held = false;
+    if (!_position.isAnimating) _lift.reverse();
+  }
+
+  void _slide(bool on) {
+    _lift.forward();
+    _position
+        .animateWith(
+      SpringSimulation(
+        const SpringDescription(mass: 1, stiffness: 260, damping: 24),
+        _position.value,
+        on ? 1 : 0,
+        0,
+        snapToEnd: true,
+      ),
+    )
+        .then((_) {
+      if (mounted && !_held) _lift.reverse();
+    });
+  }
+
+  void _drop(DragEndDetails details) {
+    _held = false;
+    final speed = details.primaryVelocity ?? 0;
+    final next = speed.abs() > 200 ? speed > 0 : _position.value > 0.5;
+    _slide(next);
+    if (next == widget.value) return;
+    widget.onChanged?.call(next);
+    // Goes back if the change was not taken.
+    _refused?.cancel();
+    _refused = Timer(const Duration(milliseconds: 600), () {
+      if (widget.value != next) _slide(widget.value);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final change = widget.onChanged;
+    final enabled = change != null;
     return Semantics(
       toggled: widget.value,
-      enabled: change != null,
+      enabled: enabled,
       child: GestureDetector(
-        onTapDown: change == null ? null : (_) => _press.forward(),
-        onTapUp: (_) => _press.reverse(),
-        onTapCancel: _press.reverse,
-        onTap: change == null ? null : () => change(!widget.value),
-        onHorizontalDragEnd: change == null
-            ? null
-            : (details) {
-                final next = (details.primaryVelocity ?? 0) > 0;
-                if (next != widget.value) change(next);
-              },
+        onTapDown: enabled ? (_) => _hold() : null,
+        onTapUp: enabled ? (_) => _release() : null,
+        onTapCancel: enabled ? _release : null,
+        onTap: enabled ? () => change(!widget.value) : null,
+        onHorizontalDragStart: enabled ? (_) => _hold() : null,
+        onHorizontalDragUpdate: enabled
+            ? (details) => _position.value =
+                (_position.value + details.delta.dx / _travel).clamp(0.0, 1.0)
+            : null,
+        onHorizontalDragEnd: enabled ? _drop : null,
+        onHorizontalDragCancel: enabled ? _release : null,
         child: Opacity(
-          opacity: change == null ? 0.45 : 1,
+          opacity: enabled ? 1 : 0.45,
           child: SizedBox(
-            width: 64,
+            width: 68,
             height: 44,
             child: AnimatedBuilder(
-              animation: Listenable.merge([_position, _press]),
+              animation: Listenable.merge([_position, _lift]),
               builder: (context, _) {
-                final at = Curves.easeInOutCubic.transform(_position.value);
-                // Full while pressed, and a swell in the middle of the way.
-                final lens = math.max(
-                  _press.value,
-                  math.sin(math.pi * _position.value),
-                );
+                final at = _position.value;
+                final lens = Curves.easeOut.transform(_lift.value);
                 final track = Color.lerp(
                   colors.onSurface.withValues(alpha: 0.22),
                   colors.primary,
-                  at,
+                  at.clamp(0.0, 1.0),
                 )!;
-                final width = 34 + 12 * lens;
-                final height = 26 + 14 * lens;
-                final centre = 20 + 24 * at;
+                final knob = Rect.fromCenter(
+                  center: Offset(23.5 + _travel * at, 22),
+                  width: 39 + 11 * lens,
+                  height: 24 + 10 * lens,
+                );
+                final radius = knob.height / 2;
                 return Stack(
                   clipBehavior: Clip.none,
                   children: [
                     Positioned(
-                      left: 3,
-                      top: 7,
-                      width: 58,
-                      height: 30,
+                      left: 2,
+                      top: 8,
+                      width: 64,
+                      height: 28,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(15),
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Color.alphaBlend(const Color(0x1F000000), track),
-                              track,
-                            ],
-                          ),
-                          // Keeps the glass visible on a light page.
+                          color: track,
+                          borderRadius: BorderRadius.circular(14),
+                          // Keeps the track visible on a light page.
                           border: Border.all(
-                            color: colors.onSurface.withValues(alpha: 0.28),
+                            color: colors.onSurface.withValues(alpha: 0.2),
                           ),
                         ),
                       ),
                     ),
-                    Positioned(
-                      left: centre - width / 2,
-                      top: 22 - height / 2,
-                      width: width,
-                      height: height,
-                      child: lens < 0.05
-                          ? DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(height / 2),
-                                boxShadow: const [
-                                  BoxShadow(
-                                    color: Color(0x40000000),
-                                    blurRadius: 5,
-                                    offset: Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : LiquidGlass(
-                              radius: height / 2,
-                              tint: Colors.white.withValues(
-                                alpha: 0.95 - 0.8 * math.min(1, lens * 1.6),
-                              ),
-                              child: const SizedBox.expand(),
-                            ),
+                    if (lens > 0.01)
+                      Positioned.fromRect(
+                        key: const ValueKey('lens'),
+                        rect: knob,
+                        child: LiquidGlass(
+                          radius: radius,
+                          lens: true,
+                          tint: Colors.white.withValues(alpha: 0.08),
+                          child: const SizedBox.expand(),
+                        ),
+                      ),
+                    // The white of the resting knob fades off the lens.
+                    Positioned.fromRect(
+                      key: const ValueKey('knob'),
+                      rect: knob,
+                      child: IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 1 - lens),
+                            borderRadius: BorderRadius.circular(radius),
+                            boxShadow: lens > 0.01
+                                ? null
+                                : const [
+                                    BoxShadow(
+                                      color: Color(0x40000000),
+                                      blurRadius: 5,
+                                      offset: Offset(0, 2),
+                                    ),
+                                  ],
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 );

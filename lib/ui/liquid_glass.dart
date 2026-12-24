@@ -11,10 +11,15 @@ class LiquidGlass extends StatefulWidget {
     required this.child,
     this.radius = 28,
     this.tint,
+    this.lens = false,
   });
 
   /// The colour in the glass. Popups use the surface colour.
   final Color? tint;
+
+  /// A small glass like the knob of a switch: it bends more, has a brighter
+  /// rim and casts a smaller shadow.
+  final bool lens;
 
   final Widget child;
   final double radius;
@@ -71,14 +76,14 @@ class _LiquidGlassState extends State<LiquidGlass> {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: rounded,
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: Color(0x47000000),
-            blurRadius: 28,
-            offset: Offset(0, 9),
+            color: const Color(0x47000000),
+            blurRadius: widget.lens ? 8 : 28,
+            offset: Offset(0, widget.lens ? 3 : 9),
             blurStyle: BlurStyle.outer,
           ),
-          BoxShadow(
+          const BoxShadow(
             color: Color(0x17BFCCFF),
             blurRadius: 14,
             blurStyle: BlurStyle.outer,
@@ -91,13 +96,15 @@ class _LiquidGlassState extends State<LiquidGlass> {
             ? BackdropFilter(
                 filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
                 child: ColoredBox(
-                  color: colors.surfaceContainerHigh.withValues(alpha: 0.82),
+                  color: widget.tint ??
+                      colors.surfaceContainerHigh.withValues(alpha: 0.82),
                   child: child,
                 ),
               )
             : _Refraction(
                 shader: shader,
                 radius: widget.radius,
+                lens: widget.lens,
                 tint: widget.tint ??
                     colors.surfaceContainerHigh.withValues(alpha: 0.6),
                 pixelRatio: MediaQuery.devicePixelRatioOf(context),
@@ -114,6 +121,7 @@ class _Refraction extends SingleChildRenderObjectWidget {
   const _Refraction({
     required this.shader,
     required this.radius,
+    required this.lens,
     required this.tint,
     required this.pixelRatio,
     required this.moving,
@@ -122,6 +130,7 @@ class _Refraction extends SingleChildRenderObjectWidget {
 
   final ui.FragmentShader shader;
   final double radius;
+  final bool lens;
   final Color tint;
   final double pixelRatio;
   final Listenable? moving;
@@ -182,6 +191,7 @@ class _RenderRefraction extends RenderProxyBox {
       tint.g,
       tint.b,
       tint.a,
+      if (_glass.lens) 1.0 else 0.0,
     ];
     for (var i = 0; i < values.length; i++) {
       _glass.shader.setFloat(i + 2, values[i]);
