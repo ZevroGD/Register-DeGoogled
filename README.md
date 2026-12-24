@@ -21,16 +21,22 @@ Lade bei den [Releases](https://github.com/ZevroGD/Register-DeGoogled/releases/l
 
 Noten (mit Diagramm, Prognose und Fächervergleich), Stundenplan und Kalender, Hausaufgaben und Tests, Mitteilungen, Abwesenheiten, Zeugnis, Unterrichtsinhalte, Benachrichtigungen der Schule und Export als PDF oder CSV. Deutsch, Italienisch, Englisch, Ladinisch. Hell und dunkel.
 
+## Notenrechner
+
+Alle Fächer sind mit deinen echten Noten schon geladen, zum Herumprobieren: Noten ändern, löschen oder dazuerfinden und sehen, wie sich die Durchschnitte bewegen. Pro Fach zeigt er auch, welche Note du für dein Ziel brauchst. Nichts wird gespeichert oder an die Schule geschickt.
+
 ## Was anders ist als im Original und bei Tobias Bucci
 
 - **Keine Google-Dienste:** kein Firebase, keine Statistik, keine Absturzberichte. Die App läuft auch ohne Google Play.
 - **Nur dein Schulserver:** die App spricht ausschließlich mit dem Server deiner Schule. Ankündigungen und Umfragen vom Server des Originalprojekts sind abgeschaltet.
+- **Liquid Glass:** Popups aus Glas, das den Hintergrund bricht, wo das Handy es unterstützt. In den Einstellungen abschaltbar.
+- **Übersichtliche Einstellungen** (Legacy-Design): Kategorien statt einer langen Liste, die Suche klappt über die Lupe auf.
 - **Schnellerer Start:** eine kurze Überblendung statt der langen Startanimation.
 - **Benachrichtigungen oben im Dashboard** (Legacy-Design), mit sanfter Animation beim Gelesen-Markieren.
 - **Prüfintervall wählbar:** 15 Minuten bis 6 Stunden, in den Einstellungen der Benachrichtigungen.
 - **Kleinere Downloads:** eine APK pro Prozessorart statt einer großen für alle.
 - **Eigene App-ID** (`zevrogd.degoogled.register`): läuft neben anderen Versionen.
-- **Dezenter Schnee** im Winter (1. Dezember bis 6. Januar) auf dem Dashboard. Er verschwindet, wenn die Systemanimationen aus sind.
+- **Jahreszeiten auf dem Dashboard:** dezenter Schnee (1. Dezember bis 6. Jänner), Feuerwerk an Silvester und Neujahr, Konfetti vom Unsinnigen Donnerstag bis Faschingsdienstag und eine Fledermaus zu Halloween. Abschaltbar, und aus, wenn die Systemanimationen aus sind.
 - **Ruhigere Oberfläche:** Zurück-nach-oben-Taste blendet ein und aus, Nachrichten klappen weich auf.
 
 ## Projekt
