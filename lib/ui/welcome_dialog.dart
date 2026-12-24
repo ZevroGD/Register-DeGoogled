@@ -19,12 +19,13 @@ import 'package:dr/external_links.dart';
 import 'package:dr/main.dart' show tr;
 import 'package:dr/project_links.dart';
 import 'package:dr/ui/dialog.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 /// Shows the dialog that greets a new user and links both projects.
 Future<void> showWelcomeDialog(BuildContext context) {
-  return showDialog<void>(
+  return showGlassDialog<void>(
     context: context,
     builder: (_) => const WelcomeDialog(),
   );

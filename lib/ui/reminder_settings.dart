@@ -24,6 +24,7 @@ import 'package:dr/reminders/reminder_schedule.dart';
 import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart' show GlassPanel;
 import 'package:dr/ui/glass_surface.dart' show showGlassSheet;
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/settings_page_new.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -185,7 +186,7 @@ class _ReminderSettingsState extends State<ReminderSettings>
               sheet: true,
             ),
           )
-        : await showDialog<int>(
+        : await showGlassDialog<int>(
             context: context,
             builder: (_) => _ReminderDayDialog(existing: widget.assessmentDays),
           );
@@ -284,7 +285,7 @@ class _ReminderSettingsState extends State<ReminderSettings>
     final nothing =
         !widget.examsEnabled && !widget.testsEnabled && !widget.homeworkEnabled;
     return [
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         key: const Key('exam-reminder-toggle'),
         contentPadding: padding,
         secondary: const Icon(Icons.school_outlined),
@@ -292,7 +293,7 @@ class _ReminderSettingsState extends State<ReminderSettings>
         value: widget.examsEnabled,
         onChanged: widget.onSetExamsEnabled,
       ),
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         key: const Key('test-reminder-toggle'),
         contentPadding: padding,
         secondary: const Icon(Icons.quiz_outlined),
@@ -300,7 +301,7 @@ class _ReminderSettingsState extends State<ReminderSettings>
         value: widget.testsEnabled,
         onChanged: widget.onSetTestsEnabled,
       ),
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         key: const Key('homework-reminder-toggle'),
         contentPadding: padding,
         secondary: const Icon(Icons.menu_book_outlined),
@@ -411,7 +412,7 @@ class _ReminderSettingsState extends State<ReminderSettings>
             ],
           ),
         ),
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         key: const Key('mensa-reminder-toggle'),
         secondary: const Icon(Icons.restaurant_outlined),
         title: Text(l10n.text('reminders.mensa.setting')),
@@ -438,7 +439,7 @@ class _ReminderSettingsState extends State<ReminderSettings>
           onSaved: widget.onSetMensaUrl,
         ),
       ],
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         key: const Key('assessment-reminder-toggle'),
         secondary: const Icon(Icons.event_note_outlined),
         title: Text(l10n.text('reminders.assessment.setting')),

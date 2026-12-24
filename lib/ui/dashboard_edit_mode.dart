@@ -18,6 +18,7 @@
 import 'package:dr/dashboard_items.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/dashboard_customize_dialog.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -217,7 +218,7 @@ class _DashboardCardEditorState extends State<DashboardCardEditor> {
     if (selected != null && mounted) _add(selected);
   }
 
-  Future<void> _showAdvancedDialog() => showDialog<void>(
+  Future<void> _showAdvancedDialog() => showGlassDialog<void>(
         context: context,
         builder: (context) => DashboardCustomizeDialog(
           items: widget.items.map((item) => item.id),

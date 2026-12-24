@@ -19,6 +19,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 import 'dart:ui' as ui show Gradient;
 
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:responsive_scaffold/responsive_scaffold.dart';
@@ -928,7 +929,7 @@ Future<T?> showGlassSheet<T>({
     );
   }
   if (MediaQuery.sizeOf(context).width >= tabletLayoutBreakpoint) {
-    return showDialog<T>(
+    return showGlassDialog<T>(
       context: context,
       useRootNavigator: useRootNavigator,
       builder: (context) => Dialog(

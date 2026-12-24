@@ -212,7 +212,7 @@ Future<String?> _showAddSubject(
       ),
     );
   }
-  return showDialog<String>(
+  return showGlassDialog<String>(
     context: context,
     builder: (context) => AddSubject(
       availableSubjects: availableSubjects,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/school_notification_engine.dart';
 import 'package:dr/school_notification_service.dart';
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/school_notification_debug_page.dart';
 import 'package:dr/ui/settings_page_new.dart';
 import 'package:flutter/material.dart';
@@ -115,7 +116,7 @@ class _SchoolNotificationSettingsState extends State<SchoolNotificationSettings>
                     : l10n.text('schoolNotifications.settings.noAccount')),
           })),
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           secondary: const Icon(Icons.notifications_outlined),
           title: Text(l10n.text('schoolNotifications.settings.enabled')),
           value: service.preferences.enabled,
@@ -168,7 +169,7 @@ class _SchoolNotificationSettingsState extends State<SchoolNotificationSettings>
                   },
           ),
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           secondary: const Icon(Icons.school_outlined),
           title: Text(l10n.text('schoolNotifications.grade.title')),
           value: service.preferences.grades,
@@ -177,7 +178,7 @@ class _SchoolNotificationSettingsState extends State<SchoolNotificationSettings>
               : (value) => _run(() =>
                   service.setCategory(SchoolNotificationCategory.grade, value)),
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           secondary: const Icon(Icons.mail_outline_rounded),
           title: Text(l10n.text('schoolNotifications.message.title')),
           value: service.preferences.messages,
@@ -186,7 +187,7 @@ class _SchoolNotificationSettingsState extends State<SchoolNotificationSettings>
               : (value) => _run(() => service.setCategory(
                   SchoolNotificationCategory.message, value)),
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           secondary: const Icon(Icons.assignment_outlined),
           title: Text(l10n.text('schoolNotifications.settings.homework')),
           value: service.preferences.homework,
@@ -195,7 +196,7 @@ class _SchoolNotificationSettingsState extends State<SchoolNotificationSettings>
               : (value) => _run(() => service.setCategory(
                   SchoolNotificationCategory.homework, value)),
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           secondary: const Icon(Icons.event_note_outlined),
           title: Text(l10n.text('schoolNotifications.settings.other')),
           value: service.preferences.other,
@@ -204,7 +205,7 @@ class _SchoolNotificationSettingsState extends State<SchoolNotificationSettings>
               : (value) => _run(() =>
                   service.setCategory(SchoolNotificationCategory.other, value)),
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           secondary: const Icon(Icons.visibility_outlined),
           title: Text(l10n.text('schoolNotifications.settings.details')),
           subtitle:
@@ -214,7 +215,7 @@ class _SchoolNotificationSettingsState extends State<SchoolNotificationSettings>
               ? null
               : (value) => _run(() => service.setShowDetails(value)),
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           secondary: const Icon(Icons.privacy_tip_outlined),
           title: Text(l10n.text('schoolNotifications.settings.count')),
           subtitle:

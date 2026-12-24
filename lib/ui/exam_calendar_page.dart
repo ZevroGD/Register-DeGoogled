@@ -498,7 +498,7 @@ class _ExamDetailPageState extends State<_ExamDetailPage> {
             context: context,
             builder: (_) => _StudyPhaseSheet(initial: current),
           )
-        : await showDialog<List<StudyPhase>>(
+        : await showGlassDialog<List<StudyPhase>>(
             context: context,
             builder: (_) => _StudyPhaseEditor(initial: current),
           );
@@ -843,7 +843,7 @@ class _StudyPhaseEditorState extends State<_StudyPhaseEditor> {
     var title = existing?.title ?? '';
     var date = existing?.date ?? DateTime.now();
     var durationDays = existing?.durationDays ?? 1;
-    final result = await showDialog<StudyPhase>(
+    final result = await showGlassDialog<StudyPhase>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => GlassAlertDialog(

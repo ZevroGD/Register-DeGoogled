@@ -69,7 +69,7 @@ class GradesPage extends StatefulWidget {
 class _GradesPageState extends State<GradesPage> {
   void _showCertificateAverageInfo(BuildContext context) {
     final l10n = context.l10n;
-    showDialog<void>(
+    showGlassDialog<void>(
       context: context,
       builder: (dialogContext) => GlassAlertDialog(
         title: Text(l10n.text('grades.certificateAverage')),

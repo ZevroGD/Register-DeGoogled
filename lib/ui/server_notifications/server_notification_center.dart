@@ -69,7 +69,7 @@ Future<bool> confirmServerNotificationDismissal(
     return true;
   }
   final l10n = context.l10n;
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showGlassDialog<bool>(
     context: context,
     builder: (context) => GlassAlertDialog(
       title: Text(l10n.text('appNotifications.dismissTitle')),

@@ -47,7 +47,7 @@ Future<String?> showEnterReminderDialog(
       ),
     );
   }
-  return showDialog(
+  return showGlassDialog(
     context: context,
     builder: (context) {
       final l10n = context.l10n;

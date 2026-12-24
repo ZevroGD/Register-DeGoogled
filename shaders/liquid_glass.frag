@@ -47,7 +47,7 @@ void main() {
       edge(p + vec2(1.0, 0.0), extent) - edge(p - vec2(1.0, 0.0), extent),
       edge(p + vec2(0.0, 1.0), extent) - edge(p - vec2(0.0, 1.0), extent)) +
       vec2(0.00001));
-  float band = 30.0 * uDpr;
+  float band = min(30.0 * uDpr, min(extent.x, extent.y) * 0.9);
   float rim = clamp(1.0 + distance / band, 0.0, 1.0);
   // One smooth lens all around, with a slope below one so that nothing folds
   // back, and a slight magnification that runs through the whole pane.
@@ -64,7 +64,7 @@ void main() {
   float light = dot(color, weights);
   float compete = dot(uTint.rgb, weights) < 0.5 ? light : 1.0 - light;
   float tint = uTint.a + 0.14 * compete - 0.18 * smoothstep(0.15, 1.0, rim);
-  color = mix(color, uTint.rgb, tint);
+  color = mix(color, uTint.rgb, clamp(tint, 0.0, 1.0));
 
   // A thin outline, strongest at the top left and bottom right.
   float facing = abs(dot(normal, vec2(0.6, 0.8)));

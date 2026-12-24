@@ -41,7 +41,7 @@ class GradesStatisticsContainer extends StatelessWidget {
       semester: state.gradesState.semester,
       ignoredSubjects: state.settingsState.ignoreForGradesAverage,
     );
-    showDialog<void>(
+    showGlassDialog<void>(
       context: context,
       builder: (_) => _StatisticsDialog(stats: stats),
     );
@@ -93,7 +93,7 @@ class _StatisticsDialog extends StatelessWidget {
   }
 
   static void _showExplanation(BuildContext context) {
-    showDialog<void>(
+    showGlassDialog<void>(
       context: context,
       builder: (dialogContext) => GlassAlertDialog(
         title: Text(context.l10n.text('grades.statistics.how')),

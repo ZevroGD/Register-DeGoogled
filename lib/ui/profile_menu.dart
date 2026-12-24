@@ -64,7 +64,7 @@ class ProfileMenu extends StatelessWidget {
   Future<void> _confirmLogout(BuildContext context) async {
     final l10n = context.l10n;
     final navigator = Navigator.of(context);
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
       builder: (dialogContext) => GlassAlertDialog(
         title: Text(l10n.text('profileMenu.logout.title')),

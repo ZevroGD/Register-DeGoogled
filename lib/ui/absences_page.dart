@@ -117,7 +117,7 @@ class AbsencesBody extends StatelessWidget {
                           ? null
                           : () async {
                               final payload =
-                                  await showDialog<Map<String, dynamic>>(
+                                  await showGlassDialog<Map<String, dynamic>>(
                                 context: context,
                                 builder: (_) =>
                                     const _FutureAbsenceDialogContainer(),

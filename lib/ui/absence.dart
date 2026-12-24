@@ -90,7 +90,7 @@ class AbsenceGroupWidget extends StatelessWidget {
               FilledButton.tonalIcon(
                 onPressed: () async {
                   final submission =
-                      await showDialog<_AbsenceJustificationSubmission>(
+                      await showGlassDialog<_AbsenceJustificationSubmission>(
                     context: context,
                     builder: (_) => const _AbsenceJustificationDialog(),
                   );

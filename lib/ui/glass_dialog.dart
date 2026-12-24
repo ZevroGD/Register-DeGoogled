@@ -151,3 +151,57 @@ class GlassAlertDialog extends StatelessWidget {
     );
   }
 }
+
+/// [showDialog], except that a glass dialog grows in instead of fading: glass
+/// inside a half transparent layer cannot see the page and turns black.
+Future<T?> showGlassDialog<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  bool barrierDismissible = true,
+  Color? barrierColor,
+  bool useRootNavigator = true,
+}) {
+  if (!liquidGlassActive(context)) {
+    return showDialog<T>(
+      context: context,
+      builder: builder,
+      barrierDismissible: barrierDismissible,
+      barrierColor: barrierColor,
+      useRootNavigator: useRootNavigator,
+    );
+  }
+  final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
+  return navigator.push<T>(
+    _GlassDialogRoute<T>(
+      context: context,
+      builder: builder,
+      barrierDismissible: barrierDismissible,
+      barrierColor: barrierColor ?? Colors.black54,
+      themes: InheritedTheme.capture(from: context, to: navigator.context),
+    ),
+  );
+}
+
+class _GlassDialogRoute<T> extends DialogRoute<T> {
+  _GlassDialogRoute({
+    required super.context,
+    required super.builder,
+    required super.barrierDismissible,
+    required super.barrierColor,
+    required super.themes,
+  });
+
+  @override
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) =>
+      ScaleTransition(
+        scale: Tween<double>(begin: 0.9, end: 1).animate(
+          CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+        ),
+        child: child,
+      );
+}

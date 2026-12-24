@@ -22,6 +22,7 @@ import 'package:dr/app_state.dart';
 import 'package:dr/config.dart';
 import 'package:dr/profile_picture.dart';
 import 'package:dr/ui/app_navigation.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_surface.dart';
 import 'package:dr/ui/profile_menu.dart';
 import 'package:flutter/foundation.dart';
@@ -41,7 +42,7 @@ Future<void> showProfileMenu(BuildContext context) {
       ),
     );
   }
-  return showDialog<void>(
+  return showGlassDialog<void>(
     context: context,
     builder: (_) => Align(
       alignment: Alignment.bottomLeft,

@@ -452,7 +452,7 @@ class _LoginPageContentState extends State<LoginPageContent>
   Future<bool> _confirmRemoval(BuildContext context, int index) async {
     final l10n = context.l10n;
     final tokens = AuthTokens.of(context);
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
       builder: (context) => GlassAlertDialog(
         title: Text(l10n.text('login.removeAccount.title')),

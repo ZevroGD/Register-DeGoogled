@@ -6,29 +6,49 @@ import 'package:flutter/rendering.dart';
 /// A rounded pane that bends what is behind it. Where the renderer cannot run
 /// the shader it is frosted glass.
 class LiquidGlass extends StatefulWidget {
-  const LiquidGlass({super.key, required this.child, this.radius = 28});
+  const LiquidGlass({
+    super.key,
+    required this.child,
+    this.radius = 28,
+    this.tint,
+  });
+
+  /// The colour in the glass. Popups use the surface colour.
+  final Color? tint;
 
   final Widget child;
   final double radius;
 
   static const shader = 'shaders/liquid_glass.frag';
 
+  static ui.FragmentProgram? _program;
+  static Future<void>? _loading;
+
+  /// Loads the shader early, so that the first glass does not have to wait.
+  static Future<void> preload() {
+    if (!ui.ImageFilter.isShaderFilterSupported) return Future.value();
+    return _loading ??= ui.FragmentProgram.fromAsset(shader).then((program) {
+      _program = program;
+    });
+  }
+
   @override
   State<LiquidGlass> createState() => _LiquidGlassState();
 }
 
 class _LiquidGlassState extends State<LiquidGlass> {
-  static Future<ui.FragmentProgram>? _program;
-
   ui.FragmentShader? _shader;
 
   @override
   void initState() {
     super.initState();
     if (!ui.ImageFilter.isShaderFilterSupported) return;
-    (_program ??= ui.FragmentProgram.fromAsset(LiquidGlass.shader))
-        .then((program) {
-      if (mounted) setState(() => _shader = program.fragmentShader());
+    _shader = LiquidGlass._program?.fragmentShader();
+    if (_shader != null) return;
+    LiquidGlass.preload().then((_) {
+      if (mounted) {
+        setState(() => _shader = LiquidGlass._program?.fragmentShader());
+      }
     });
   }
 
@@ -78,7 +98,8 @@ class _LiquidGlassState extends State<LiquidGlass> {
             : _Refraction(
                 shader: shader,
                 radius: widget.radius,
-                tint: colors.surfaceContainerHigh.withValues(alpha: 0.6),
+                tint: widget.tint ??
+                    colors.surfaceContainerHigh.withValues(alpha: 0.6),
                 pixelRatio: MediaQuery.devicePixelRatioOf(context),
                 // The glass moves while the dialog opens.
                 moving: ModalRoute.of(context)?.animation,

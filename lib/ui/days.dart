@@ -254,7 +254,7 @@ class _DaysWidgetState extends State<DaysWidget> {
       ));
     }
     final dates = candidates.map((item) => item.date).toList();
-    final save = await showDialog<bool>(
+    final save = await showGlassDialog<bool>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => GlassAlertDialog(

@@ -34,7 +34,7 @@ class GradesHistoryContainer extends StatelessWidget {
       previousSemester: Semester.first,
       ignoredSubjects: state.settingsState.ignoreForGradesAverage,
     );
-    showDialog<void>(
+    showGlassDialog<void>(
       context: context,
       builder: (dialogContext) => _HistoryDialog(comparison: comparison),
     );

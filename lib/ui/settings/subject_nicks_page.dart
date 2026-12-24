@@ -78,7 +78,7 @@ class _SubjectNicksSettingsPageState extends State<_SubjectNicksSettingsPage> {
         ),
       );
     }
-    return showDialog<MapEntry<String, String>>(
+    return showGlassDialog<MapEntry<String, String>>(
       context: context,
       builder: (context) => EditSubjectsNicks(
         subjectName: key,
@@ -139,7 +139,7 @@ class _SubjectNicksSettingsPageState extends State<_SubjectNicksSettingsPage> {
         SettingsSectionNew(
           title: null,
           children: [
-            SwitchListTile.adaptive(
+            GlassSwitchTile(
               title: Text(l10n.text('settings.calendar.subjectNicksHint')),
               subtitle: Text(
                 l10n.text('settings.calendar.subjectNicksHintBody'),
@@ -252,7 +252,7 @@ class _SubjectNicksSettingsPageState extends State<_SubjectNicksSettingsPage> {
                   onPressed: _addNick,
                 ),
               ),
-              SwitchListTile.adaptive(
+              GlassSwitchTile(
                 title: Text(l10n.text('settings.calendar.subjectNicksHint')),
                 subtitle: Text(
                   l10n.text('settings.calendar.subjectNicksHintBody'),

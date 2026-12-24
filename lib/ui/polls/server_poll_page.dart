@@ -168,7 +168,7 @@ class _ServerPollViewState extends State<ServerPollView> {
       );
       return confirmed ?? false;
     }
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
       builder: (context) => GlassAlertDialog(
         title: Text(title),

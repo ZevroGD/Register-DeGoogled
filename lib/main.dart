@@ -59,6 +59,7 @@ import 'package:dr/ui/biometric_app_lock_overlay.dart';
 import 'package:dr/ui/build_failure_placeholder.dart';
 import 'package:dr/ui/grades_chart_page.dart';
 import 'package:dr/ui/launch/app_launch_animation.dart';
+import 'package:dr/ui/liquid_glass.dart';
 import 'package:dr/ui/server_notifications/server_notification_bell.dart';
 import 'package:dr/ui/server_notifications/server_notification_popup.dart';
 import 'package:dr/ui/system_pages.dart';
@@ -99,6 +100,8 @@ Future<void> main() async {
     WebUrlSync.instance.start();
   }
   WidgetsFlutterBinding.ensureInitialized();
+  // So that the first popup is glass from its first frame.
+  unawaited(LiquidGlass.preload());
   installBuildFailurePlaceholder();
   registerBundledFontLicenses();
   startupTimeline.mark('p1_binding_ready');

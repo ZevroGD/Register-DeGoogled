@@ -116,7 +116,7 @@ class _WhatIfViewState extends State<_WhatIfView> {
     final old = index == null ? null : marks[index];
     var value = (old?.value ?? 700) / 100;
     var weight = old?.weight ?? 100;
-    final save = await showDialog<bool>(
+    final save = await showGlassDialog<bool>(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, update) => GlassAlertDialog(

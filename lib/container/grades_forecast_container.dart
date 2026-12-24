@@ -69,7 +69,7 @@ class _GradesForecastRow extends StatelessWidget {
   }
 
   static void _showExplanation(BuildContext context) {
-    showDialog<void>(
+    showGlassDialog<void>(
       context: context,
       builder: (dialogContext) => GlassAlertDialog(
         title: Text(context.l10n.text('grades.forecast')),

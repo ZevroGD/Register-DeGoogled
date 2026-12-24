@@ -50,7 +50,7 @@ class DebugPageWidget extends StatelessWidget {
               final l10n = AppLocalizations.of(context);
 
               // Simuliere das Popup
-              await showDialog<void>(
+              await showGlassDialog<void>(
                 context: context,
                 builder: (context) => GlassAlertDialog(
                   title: Text(l10n.text('update.title')),

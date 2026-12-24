@@ -121,7 +121,7 @@ class DayWidget extends StatelessWidget {
                       child: const Icon(Icons.info_outline),
                     ),
                     onPressed: () {
-                      showDialog<void>(
+                      showGlassDialog<void>(
                         context: context,
                         builder: (context) {
                           return InfoDialog(
@@ -245,7 +245,7 @@ class ItemWidget extends StatelessWidget {
     final l10n = context.l10n;
     // if we are in the deleted view, show the history for the previous item
     final historyItem = isDeletedView ? item.previousVersion : item;
-    showDialog<void>(
+    showGlassDialog<void>(
       context: context,
       // Less dimming than usual, or the glass has nothing to show.
       barrierColor: Colors.black26,
@@ -578,7 +578,7 @@ class ItemWidget extends StatelessWidget {
 Future<(bool, bool)> _showConfirmDelete(BuildContext context) async {
   final l10n = context.l10n;
   var ask = true;
-  final delete = await showDialog<bool>(
+  final delete = await showGlassDialog<bool>(
     context: context,
     builder: (context) {
       return InfoDialog(

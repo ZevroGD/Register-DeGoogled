@@ -15,6 +15,7 @@ import 'package:dr/school_timeline.dart';
 import 'package:dr/theme/app_palette.dart';
 import 'package:dr/ui/dashboard_customize_dialog.dart';
 import 'package:dr/ui/dashboard_edit_mode.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/school_countdown_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_built_redux/flutter_built_redux.dart';
@@ -37,7 +38,7 @@ class DashboardCustomizeButton extends StatelessWidget {
             : IconButton(
                 tooltip: context.t('dashboard.customize.title'),
                 icon: const Icon(Icons.tune_rounded),
-                onPressed: () => showDialog<void>(
+                onPressed: () => showGlassDialog<void>(
                   context: context,
                   builder: (context) => DashboardCustomizeDialog(
                       items: configuration.$1,
@@ -66,7 +67,7 @@ class DashboardCustomizeTile extends StatelessWidget {
           title: Text(context.t('dashboard.customize.title')),
           subtitle: Text(context.t('dashboard.edit.settingsHint')),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () => showDialog<void>(
+          onTap: () => showGlassDialog<void>(
             context: context,
             builder: (context) => DashboardCustomizeDialog(
                 items: configuration.$1,

@@ -19,6 +19,7 @@
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/controlled_text_builder.dart';
 import 'package:dr/ui/dialog.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:flutter/material.dart';
 
 /// Asks for the code of the two-factor authentication, again with a hint
@@ -27,7 +28,7 @@ Future<String?> showTwoFactorCodeDialog(
   BuildContext context, {
   required bool wasWrong,
 }) {
-  return showDialog(
+  return showGlassDialog(
     context: context,
     builder: (context) {
       return ControlledTextBuilder(

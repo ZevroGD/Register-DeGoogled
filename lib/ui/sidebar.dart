@@ -266,7 +266,7 @@ Future<bool> confirmRemoveAccount(
   String? username,
 ) async {
   final l10n = context.l10n;
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showGlassDialog<bool>(
     context: context,
     builder: (dialogContext) => GlassAlertDialog(
       title: Text(l10n.text('login.removeAccount.title')),

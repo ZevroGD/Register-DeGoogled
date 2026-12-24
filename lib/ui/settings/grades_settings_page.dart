@@ -100,7 +100,7 @@ class _GradesSettingsPageState extends State<_GradesSettingsPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final switches = [
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         title: Text(l10n.text('settings.grades.diagram')),
         value: _showGradesDiagram,
         onChanged: (value) {
@@ -110,7 +110,7 @@ class _GradesSettingsPageState extends State<_GradesSettingsPage> {
           widget.onSetShowGradesDiagram(value);
         },
       ),
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         title: Text(l10n.text('settings.grades.averageAllSubjects')),
         value: _showAllSubjectsAverage,
         onChanged: (value) {

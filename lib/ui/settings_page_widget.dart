@@ -42,9 +42,11 @@ import 'package:dr/ui/autocomplete_options.dart';
 import 'package:dr/ui/committed_deleteable.dart';
 import 'package:dr/ui/credits_page.dart';
 import 'package:dr/ui/dialog.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart' show GlassPanel;
 import 'package:dr/ui/glass_segmented_control.dart';
 import 'package:dr/ui/glass_surface.dart' show DesignTokens, showGlassSheet;
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/network_protocol_page.dart';
 import 'package:dr/ui/readable_content.dart';
 import 'package:dr/ui/reminder_settings.dart';
@@ -415,7 +417,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
         ),
       );
     }
-    return showDialog<CalendarSyncCalendar>(
+    return showGlassDialog<CalendarSyncCalendar>(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => InfoDialog(
@@ -644,7 +646,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
   /// Turning saving off also deletes what is saved, so the user is asked first.
   Future<void> _confirmStopSavingData() async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
       builder: (context) => InfoDialog(
         title: Text(l10n.text('settings.storeData.confirm.title')),
@@ -674,7 +676,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             trailing: const Icon(Icons.chevron_right),
             onTap: widget.onShowProfile,
           ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           title: Text(l10n.text('settings.keepLoggedIn.title')),
           subtitle: Text(l10n.text('settings.keepLoggedIn.subtitle')),
           onChanged: (bool value) {
@@ -682,7 +684,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           },
           value: !widget.vm.noPassSaving,
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           title: Text(l10n.text('settings.storeData.title')),
           subtitle: Text(l10n.text('settings.storeData.subtitle')),
           onChanged: (bool value) {
@@ -694,7 +696,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           },
           value: !widget.vm.noDataSaving,
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           title: Text(l10n.text('settings.deleteDataOnLogout.title')),
           subtitle: Text(l10n.text('settings.deleteDataOnLogout.subtitle')),
           onChanged: !widget.vm.noPassSaving && !widget.vm.noDataSaving
@@ -962,7 +964,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
       title: l10n.text('settings.section.appearance'),
       children: [
         if (newDesign) ..._newAppearanceControls(l10n, currentTheme),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           key: const Key('settings-glass-tile'),
           title: Text(l10n.text('settings.glass.title')),
           subtitle: Text(l10n.text('settings.glass.subtitle')),
@@ -1055,7 +1057,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ),
           ),
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           title: Text(l10n.text('settings.subjectTranslation.title')),
           subtitle: Text(l10n.text('settings.subjectTranslation.subtitle')),
           value: _translateSubjectsEnabled,
@@ -1083,7 +1085,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             onSelected: widget.onSetAccent,
           ),
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           key: const Key('settings-seasonal-tile'),
           title: Text(l10n.text('settings.seasonal.title')),
           subtitle: Text(l10n.text('settings.seasonal.subtitle')),
@@ -1110,22 +1112,22 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
     return _SettingsSectionCard(
       title: l10n.text('settings.section.dashboard'),
       children: [
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           title: Text(l10n.text('settings.dashboard.markChanged')),
           onChanged: widget.onSetDashboardMarkNewOrChangedEntries,
           value: widget.vm.dashboardMarkNewOrChangedEntries,
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           title: Text(l10n.text('settings.dashboard.deduplicate')),
           onChanged: widget.onSetDashboardDeduplicateEntries,
           value: widget.vm.dashboardDeduplicateEntries,
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           title: Text(l10n.text('settings.dashboard.askDeleteReminder')),
           onChanged: widget.onSetAskWhenDelete,
           value: widget.vm.askWhenDelete,
         ),
-        SwitchListTile.adaptive(
+        GlassSwitchTile(
           key: const Key('settings-dashboard-show-widgets'),
           title: Text(l10n.text('settings.dashboard.showWidgets')),
           subtitle: Text(l10n.text('settings.dashboard.showWidgetsSubtitle')),
@@ -1157,7 +1159,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
       title: l10n.text('settings.section.calendar'),
       children: [
         if (isAndroidPlatform)
-          SwitchListTile.adaptive(
+          GlassSwitchTile(
             key: const Key('calendar-sync-toggle'),
             title: Text(l10n.text('settings.calendarSync.title')),
             subtitle: Text(l10n.text('settings.calendarSync.subtitle')),
@@ -1411,7 +1413,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ..._textsOf(title ?? const SizedBox()),
             ..._textsOf(subtitle ?? const SizedBox()),
           ],
-        SwitchListTile(:final title, :final subtitle) => [
+        GlassSwitchTile(:final title, :final subtitle) => [
             ..._textsOf(title ?? const SizedBox()),
             ..._textsOf(subtitle ?? const SizedBox()),
           ],
@@ -1742,7 +1744,8 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
         ),
       ];
 
-  Future<void> _showAboutAppDialog(BuildContext context) => showDialog<void>(
+  Future<void> _showAboutAppDialog(BuildContext context) =>
+      showGlassDialog<void>(
         context: context,
         builder: (_) => AboutAppDialog(version: appVersion),
       );
@@ -1770,7 +1773,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
         ],
       );
     }
-    return showDialog<_CalendarSyncDisableAction>(
+    return showGlassDialog<_CalendarSyncDisableAction>(
       context: context,
       builder: (context) => InfoDialog(
         title: Text(l10n.text('settings.calendarSync.disable.title')),
@@ -1801,7 +1804,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
 
   Future<MapEntry<String, String>?> showEditSubjectNick(BuildContext context,
       String key, String? value, List<String> suggestions) {
-    return showDialog(
+    return showGlassDialog(
       context: context,
       builder: (context) => EditSubjectsNicks(
         subjectName: key,

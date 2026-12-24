@@ -141,7 +141,7 @@ class _ExportPageState extends State<ExportPage> {
       ...(_entryIds[category] ?? rows.map((r) => r.id).toSet())
     };
     final l10n = context.l10n;
-    final result = await showDialog<Set<String>>(
+    final result = await showGlassDialog<Set<String>>(
         context: context,
         builder: (context) => StatefulBuilder(
             builder: (context, update) => GlassAlertDialog(

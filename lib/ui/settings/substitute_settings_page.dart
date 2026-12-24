@@ -202,7 +202,7 @@ class _SubstituteSettingsPageState extends State<_SubstituteSettingsPage> {
         SettingsSectionNew(
           title: null,
           children: [
-            SwitchListTile.adaptive(
+            GlassSwitchTile(
               title: Text(
                 l10n.text('settings.calendar.substituteDetection.title'),
               ),
@@ -253,7 +253,7 @@ class _SubstituteSettingsPageState extends State<_SubstituteSettingsPage> {
           margin: EdgeInsets.zero,
           child: Column(
             children: [
-              SwitchListTile.adaptive(
+              GlassSwitchTile(
                 title: Text(
                   l10n.text('settings.calendar.substituteDetection.title'),
                 ),

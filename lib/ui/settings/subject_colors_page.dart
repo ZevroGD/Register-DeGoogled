@@ -87,7 +87,7 @@ class _SubjectColorsSettingsPageState
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final switches = [
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         title: Text(l10n.text('settings.subjectColors.borderHomework')),
         value: _dashboardColorBorders,
         onChanged: (value) {
@@ -97,7 +97,7 @@ class _SubjectColorsSettingsPageState
           widget.onSetDashboardColorBorders(value);
         },
       ),
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         title: Text(
           l10n.text('settings.subjectColors.calendarBackground'),
         ),
@@ -109,7 +109,7 @@ class _SubjectColorsSettingsPageState
           widget.onSetCalenderColorBackground(value);
         },
       ),
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         title: Text(l10n.text('settings.subjectColors.testsRed')),
         value: _dashboardColorTestsInRed,
         onChanged: (value) {
