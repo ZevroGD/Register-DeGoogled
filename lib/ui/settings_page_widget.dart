@@ -1557,40 +1557,77 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           ],
         ),
         body: NewDesignReadable(
-            child: ListView(
-          // Each view starts at its top.
-          key: ValueKey(open == null ? null : _category),
-          padding: EdgeInsets.fromLTRB(
-            16,
-            16,
-            16,
-            24 + ResponsiveNavigationScope.bottomInsetOf(context),
-          ),
-          children: <Widget>[
-            if (searching) ...[
-              _searchField(l10n),
-              const SizedBox(height: 16),
-            ],
-            if (content.isEmpty)
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  l10n.text('settings.search.empty'),
-                  textAlign: TextAlign.center,
+            child: Column(
+          children: [
+            AnimatedSize(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: searching
+                  ? Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                      child: _searchField(l10n),
+                    )
+                  : const SizedBox(width: double.infinity),
+            ),
+            Expanded(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                // A category comes in from the right, the list from the left,
+                // like going a page deeper and back.
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: Offset(
+                        child.key == const ValueKey<String?>(null)
+                            ? -0.25
+                            : 0.25,
+                        0,
+                      ),
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  ),
+                ),
+                child: ListView(
+                  // Each view starts at its top.
+                  key: ValueKey<String?>(open == null ? null : _category),
+                  // Two lists are on screen while one replaces the other.
+                  primary: false,
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    16,
+                    16,
+                    24 + ResponsiveNavigationScope.bottomInsetOf(context),
+                  ),
+                  children: <Widget>[
+                    if (content.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text(
+                          l10n.text('settings.search.empty'),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    for (final (index, section) in content.indexed) ...[
+                      if (index > 0) const SizedBox(height: 16),
+                      section,
+                    ],
+                    if (widget.onShowDebug != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 16),
+                        child: ElevatedButton(
+                          onPressed: widget.onShowDebug,
+                          child: Text(context.l10n.text('ui.debug')),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-            for (final (index, section) in content.indexed) ...[
-              if (index > 0) const SizedBox(height: 16),
-              section,
-            ],
-            if (widget.onShowDebug != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 16),
-                child: ElevatedButton(
-                  onPressed: widget.onShowDebug,
-                  child: Text(context.l10n.text('ui.debug')),
-                ),
-              ),
+            ),
           ],
         )),
       ),
