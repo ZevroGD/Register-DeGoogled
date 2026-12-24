@@ -45,29 +45,46 @@ class _LiquidGlassState extends State<LiquidGlass> {
     // Tiles inside draw their ink on this, above the colour of the pane.
     final child =
         Material(type: MaterialType.transparency, child: widget.child);
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(widget.radius),
-      child: shader == null
-          ? BackdropFilter(
-              filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-              child: ColoredBox(
-                color: colors.surfaceContainerHigh.withValues(alpha: 0.82),
-                child: child,
-              ),
-            )
-          // A real Gaussian blur first, then the lens on top of its result.
-          : BackdropFilter(
-              filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-              child: _Refraction(
+    final rounded = BorderRadius.circular(widget.radius);
+    // Depth: a soft shadow below and a faint glow around. Both stay outside
+    // the pane, or the glass would see them behind itself.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: rounded,
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x47000000),
+            blurRadius: 28,
+            offset: Offset(0, 9),
+            blurStyle: BlurStyle.outer,
+          ),
+          BoxShadow(
+            color: Color(0x17BFCCFF),
+            blurRadius: 14,
+            blurStyle: BlurStyle.outer,
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: rounded,
+        child: shader == null
+            ? BackdropFilter(
+                filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                child: ColoredBox(
+                  color: colors.surfaceContainerHigh.withValues(alpha: 0.82),
+                  child: child,
+                ),
+              )
+            : _Refraction(
                 shader: shader,
                 radius: widget.radius,
-                tint: colors.surfaceContainerHigh.withValues(alpha: 0.5),
+                tint: colors.surfaceContainerHigh.withValues(alpha: 0.6),
                 pixelRatio: MediaQuery.devicePixelRatioOf(context),
                 // The glass moves while the dialog opens.
                 moving: ModalRoute.of(context)?.animation,
                 child: child,
               ),
-            ),
+      ),
     );
   }
 }

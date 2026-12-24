@@ -36,22 +36,37 @@ void main() {
       edge(p + vec2(1.0, 0.0), extent) - edge(p - vec2(1.0, 0.0), extent),
       edge(p + vec2(0.0, 1.0), extent) - edge(p - vec2(0.0, 1.0), extent)) +
       vec2(0.00001));
-  float band = 34.0 * uDpr;
+  float band = 30.0 * uDpr;
   float rim = clamp(1.0 + distance / band, 0.0, 1.0);
-  // The lens: its slope stays below one, or the picture folds back and
-  // mirrors itself. The backdrop arrives already blurred.
-  vec2 bend = -normal * rim * rim * band * 0.5;
-  // Each colour bends a little differently, as in real glass.
+  // One smooth lens all around, with a slope below one so that nothing folds
+  // back, and a slight magnification that runs through the whole pane.
+  vec2 bend = -p * 0.05 - normal * pow(rim, 2.2) * band * 0.45;
+  vec2 split = normal * pow(rim, 2.2) * band * 0.0054;
   vec3 color = vec3(
-      behind(pos + bend * 1.12).r,
+      behind(pos + bend - split).r,
       behind(pos + bend).g,
-      behind(pos + bend * 0.88).b);
-  color = mix(color, uTint.rgb, uTint.a * (1.0 - 0.5 * rim));
-  // A thin bright line, strongest at the top left and bottom right.
+      behind(pos + bend + split).b);
+
+  // An even tint, a little stronger where the background would compete with
+  // the text: bright things behind dark glass, dark things behind light glass.
+  vec3 weights = vec3(0.299, 0.587, 0.114);
+  float light = dot(color, weights);
+  float compete = dot(uTint.rgb, weights) < 0.5 ? light : 1.0 - light;
+  float tint = uTint.a + 0.14 * compete - 0.18 * smoothstep(0.15, 1.0, rim);
+  color = mix(color, uTint.rgb, tint);
+
+  // A thin outline, strongest at the top left and bottom right.
   float facing = abs(dot(normal, vec2(0.6, 0.8)));
-  float line = smoothstep(-1.6 * uDpr, -0.4 * uDpr, distance);
-  color += line * (0.10 + 0.45 * facing * facing);
-  // And a soft sheen just inside it.
-  color += pow(rim, 4.0) * 0.07 * facing;
+  float line = clamp(distance / uDpr + 1.4, 0.0, 1.0);
+  color += line * (0.06 + 0.38 * facing * facing);
+  // Reflections along the top and bottom edges.
+  float side = p.x / extent.x;
+  float along = pow(max(1.0 - side * side, 0.0001), 0.7);
+  float top = max(-normal.y, 0.0);
+  float bottom = max(normal.y, 0.0);
+  color += exp(distance / (5.0 * uDpr)) * along *
+      (0.22 * top * top + 0.15 * bottom * bottom);
+  float second = (distance + 7.0 * uDpr) / (1.2 * uDpr);
+  color += exp(-second * second) * along * normal.y * normal.y * 0.07;
   fragColor = vec4(color, 1.0);
 }
