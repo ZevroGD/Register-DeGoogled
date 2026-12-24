@@ -1414,7 +1414,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ..._textsOf(subtitle ?? const SizedBox()),
           ],
         GlassSwitchTile(:final title, :final subtitle) => [
-            ..._textsOf(title ?? const SizedBox()),
+            ..._textsOf(title),
             ..._textsOf(subtitle ?? const SizedBox()),
           ],
         Padding(:final child) => _textsOf(child ?? const SizedBox()),

@@ -1,5 +1,6 @@
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/reminders/reminder_notifications.dart';
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/reminder_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -512,10 +513,10 @@ void main() {
       expect(find.text('Schularbeiten und Prüfungen'), findsOneWidget);
       expect(find.text('Tests'), findsOneWidget);
       expect(find.text('Hausaufgaben'), findsOneWidget);
-      expect(tester.widget<SwitchListTile>(find.byKey(exam)).value, isTrue);
-      expect(tester.widget<SwitchListTile>(find.byKey(test)).value, isTrue);
+      expect(tester.widget<GlassSwitchTile>(find.byKey(exam)).value, isTrue);
+      expect(tester.widget<GlassSwitchTile>(find.byKey(test)).value, isTrue);
       expect(
-          tester.widget<SwitchListTile>(find.byKey(homework)).value, isFalse);
+          tester.widget<GlassSwitchTile>(find.byKey(homework)).value, isFalse);
     });
 
     testWidgets('each switch saves on its own', (tester) async {
