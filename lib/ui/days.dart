@@ -50,6 +50,7 @@ import 'package:dr/ui/dashboard_columns.dart';
 import 'package:dr/ui/dashboard_notifications.dart';
 import 'package:dr/ui/dialog.dart';
 import 'package:dr/ui/favorite_subject_filter.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart'
     show GlassPanel, glassHeaderFloatingWidth;
 import 'package:dr/ui/glass_surface.dart';
@@ -256,7 +257,7 @@ class _DaysWidgetState extends State<DaysWidget> {
     final save = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
+        builder: (context, setDialogState) => GlassAlertDialog(
           title: Text(context.t('schoolCountdown.deadlineDialog.title')),
           content: SingleChildScrollView(
               child: Column(mainAxisSize: MainAxisSize.min, children: [

@@ -1,5 +1,6 @@
 import 'package:dr/dashboard_items.dart';
 import 'package:dr/i18n/app_localizations.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:flutter/material.dart';
 
 class DashboardCustomizeDialog extends StatefulWidget {
@@ -52,7 +53,7 @@ class _DashboardCustomizeDialogState extends State<DashboardCustomizeDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => GlassAlertDialog(
         title: Text(context.t('dashboard.customize.title')),
         content: SizedBox(
           width: 460,

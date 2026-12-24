@@ -478,7 +478,7 @@ class _FutureAbsenceDialogState extends State<_FutureAbsenceDialog> {
         children: fields,
       );
     }
-    return AlertDialog(
+    return GlassAlertDialog(
       title: Text(l10n.text('absences.dialog.title')),
       content: SingleChildScrollView(
         child: Column(

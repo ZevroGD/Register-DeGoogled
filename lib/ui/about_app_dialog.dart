@@ -2,6 +2,7 @@ import 'package:dr/external_links.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/legal_links.dart';
 import 'package:dr/project_links.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_surface.dart' show GlassRimBorder;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +33,7 @@ class AboutAppDialog extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final displayVersion = version.startsWith('v') ? version : 'v$version';
-    return Dialog(
+    return GlassDialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       // The new design gives dialogs the rim of its glass panels; Legacy keeps
       // its own corners.

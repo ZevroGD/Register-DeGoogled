@@ -3,6 +3,7 @@ import 'package:dr/app_clock.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/grades/grade_forecast.dart';
 import 'package:dr/i18n/app_localizations.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_built_redux/flutter_built_redux.dart';
@@ -70,7 +71,7 @@ class _GradesForecastRow extends StatelessWidget {
   static void _showExplanation(BuildContext context) {
     showDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => GlassAlertDialog(
         title: Text(context.l10n.text('grades.forecast')),
         content: Text(context.l10n.text('grades.forecast.body')),
         actions: [

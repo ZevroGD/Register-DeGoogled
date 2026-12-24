@@ -28,6 +28,7 @@ import 'package:dr/project_links.dart';
 import 'package:dr/school_search.dart';
 import 'package:dr/theme/auth_tokens.dart';
 import 'package:dr/ui/auth_layout.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/util.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -453,7 +454,7 @@ class _LoginPageContentState extends State<LoginPageContent>
     final tokens = AuthTokens.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => GlassAlertDialog(
         title: Text(l10n.text('login.removeAccount.title')),
         content: Text(l10n.text('login.removeAccount.body', args: {
           'account': widget.vm.otherAccounts[index],

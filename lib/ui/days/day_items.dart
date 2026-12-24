@@ -251,7 +251,6 @@ class ItemWidget extends StatelessWidget {
       barrierColor: Colors.black26,
       builder: (context) {
         return InfoDialog(
-          glass: true,
           title: Text(historyItem!.title),
           content: SingleChildScrollView(
             child: Column(

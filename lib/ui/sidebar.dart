@@ -21,6 +21,7 @@ import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/main.dart';
 import 'package:dr/middleware/middleware.dart';
 import 'package:dr/ui/app_popup_button.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/profile_avatar.dart';
 import 'package:flutter/material.dart';
 
@@ -267,7 +268,7 @@ Future<bool> confirmRemoveAccount(
   final l10n = context.l10n;
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (dialogContext) => AlertDialog(
+    builder: (dialogContext) => GlassAlertDialog(
       title: Text(l10n.text('login.removeAccount.title')),
       content: Text(
         l10n.text('login.removeAccount.body',

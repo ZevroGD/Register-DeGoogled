@@ -20,6 +20,7 @@ import 'package:dr/container/absence_group_container.dart';
 import 'package:dr/data.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/theme/app_palette.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart';
 import 'package:dr/ui/glass_surface.dart' show showGlassSheet;
 import 'package:flutter/material.dart';
@@ -363,7 +364,7 @@ class _AbsenceJustificationDialogState
         ],
       );
     }
-    return AlertDialog(
+    return GlassAlertDialog(
       title: Text(l10n.text('absences.justification.dialog.title')),
       content: SingleChildScrollView(
         child: Column(

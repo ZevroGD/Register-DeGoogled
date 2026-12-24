@@ -10,6 +10,7 @@ import 'package:dr/server_notifications/server_notification_repository.dart';
 import 'package:dr/server_notifications/server_notification_service.dart';
 import 'package:dr/ui/dashboard_app_header.dart' show HeaderDiscButton;
 import 'package:dr/ui/dashboard_columns.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart';
 import 'package:dr/ui/glass_segmented_control.dart';
 import 'package:dr/ui/glass_surface.dart';
@@ -70,7 +71,7 @@ Future<bool> confirmServerNotificationDismissal(
   final l10n = context.l10n;
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => GlassAlertDialog(
       title: Text(l10n.text('appNotifications.dismissTitle')),
       content: Text(l10n.text('appNotifications.dismissBody')),
       actions: [

@@ -24,6 +24,7 @@ import 'package:dr/container/absence_group_container.dart';
 import 'package:dr/data.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/absence.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_surface.dart' show showGlassSheet;
 import 'package:dr/ui/last_fetched_overlay.dart';
 import 'package:dr/ui/no_internet.dart';

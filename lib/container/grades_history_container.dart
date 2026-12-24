@@ -4,6 +4,7 @@ import 'package:dr/app_state.dart';
 import 'package:dr/grades/grade_history.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/theme/app_palette.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_built_redux/flutter_built_redux.dart';
@@ -47,7 +48,7 @@ class _HistoryDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final data = comparison;
-    return AlertDialog(
+    return GlassAlertDialog(
       title: Text(context.l10n.text('grades.history.title')),
       content: SizedBox(
         width: 520,

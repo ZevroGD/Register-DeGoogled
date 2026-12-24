@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dr/host_platform.dart';
 import 'package:dr/middleware/middleware.dart';
+import 'package:dr/ui/settings_page_widget.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,5 +16,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // Tests that inject a mock wrapper keep it across account loads; the app
   // itself no longer depends on mocktail to tell (#177).
   isInjectedTestWrapper = (wrapper) => wrapper is Mock;
+  // Tests of single settings expect all of them on one page.
+  SettingsPageWidget.categorized = false;
   await testMain();
 }

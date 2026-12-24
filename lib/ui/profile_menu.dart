@@ -16,6 +16,7 @@
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
 import 'package:dr/i18n/app_localizations.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_surface.dart';
 import 'package:dr/ui/profile_avatar.dart';
 import 'package:dr/ui/sidebar.dart';
@@ -65,7 +66,7 @@ class ProfileMenu extends StatelessWidget {
     final navigator = Navigator.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => GlassAlertDialog(
         title: Text(l10n.text('profileMenu.logout.title')),
         content: Text(l10n.text(logoutKeepsAccount
             ? 'profileMenu.logout.keepsAccountBody'

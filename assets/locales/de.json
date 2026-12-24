@@ -1195,6 +1195,9 @@
   "schoolNotifications.settings.interval": "Prüfintervall",
   "settings.search": "Einstellungen durchsuchen",
   "settings.search.empty": "Keine Einstellungen gefunden",
+  "settings.glass.title": "Liquid Glass",
+  "settings.glass.subtitle": "Popups aus Glas, wo das Handy es kann",
+  "settings.allCategories": "Alle Einstellungen",
   "settings.seasonal.title": "Saisonale Dekoration",
   "settings.seasonal.subtitle": "Schnee, Feuerwerk, Konfetti und eine Fledermaus"
 }

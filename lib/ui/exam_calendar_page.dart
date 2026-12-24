@@ -10,6 +10,7 @@ import 'package:dr/theme/app_palette.dart';
 import 'package:dr/ui/dashboard_app_header.dart' show HeaderDiscButton;
 import 'package:dr/ui/dashboard_columns.dart';
 import 'package:dr/ui/exam_timeline.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart';
 import 'package:dr/ui/glass_surface.dart';
 import 'package:flutter/material.dart';
@@ -793,7 +794,7 @@ class _StudyPhaseEditorState extends State<_StudyPhaseEditor> {
   late final List<StudyPhase> _phases = [...widget.initial];
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => GlassAlertDialog(
         title: Text(context.l10n.text('exam.editPhases')),
         content: SizedBox(
           width: 520,
@@ -845,7 +846,7 @@ class _StudyPhaseEditorState extends State<_StudyPhaseEditor> {
     final result = await showDialog<StudyPhase>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
+        builder: (context, setDialogState) => GlassAlertDialog(
           scrollable: true,
           title: Text(context.l10n
               .text(index == null ? 'exam.addPhase' : 'exam.editPhase')),

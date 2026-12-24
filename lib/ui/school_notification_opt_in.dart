@@ -5,6 +5,7 @@ import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/school_notification_engine.dart';
 import 'package:dr/school_notification_service.dart';
 import 'package:dr/tutorial/tutorial_service.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart' show GlassPanel, glassSheetRoute;
 import 'package:dr/ui/glass_surface.dart' show NewDesignTheme;
 import 'package:dr/ui/settings_page_new.dart' show SettingsSheetActions;
@@ -318,7 +319,7 @@ class _SchoolNotificationOptInDialogState
     }
     return PopScope(
         canPop: false,
-        child: AlertDialog(
+        child: GlassAlertDialog(
           scrollable: true,
           constraints: const BoxConstraints(maxWidth: 480),
           icon: CircleAvatar(

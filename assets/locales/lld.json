@@ -1195,6 +1195,9 @@
   "schoolNotifications.settings.interval": "Check every",
   "settings.search": "Search settings",
   "settings.search.empty": "No settings found",
+  "settings.glass.title": "Liquid glass",
+  "settings.glass.subtitle": "Glass popups, where the phone supports it",
+  "settings.allCategories": "All settings",
   "settings.seasonal.title": "Seasonal decorations",
   "settings.seasonal.subtitle": "Snow, fireworks, confetti and one bat"
 }

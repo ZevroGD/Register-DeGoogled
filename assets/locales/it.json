@@ -1195,6 +1195,9 @@
   "schoolNotifications.settings.interval": "Controlla ogni",
   "settings.search": "Cerca nelle impostazioni",
   "settings.search.empty": "Nessuna impostazione trovata",
+  "settings.glass.title": "Vetro liquido",
+  "settings.glass.subtitle": "Popup in vetro, se il telefono lo supporta",
+  "settings.allCategories": "Tutte le impostazioni",
   "settings.seasonal.title": "Decorazioni stagionali",
   "settings.seasonal.subtitle": "Neve, fuochi, coriandoli e un pipistrello"
 }

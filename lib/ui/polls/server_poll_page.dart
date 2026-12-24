@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/polls/poll_models.dart';
 import 'package:dr/polls/server_polls.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart';
 import 'package:dr/ui/glass_surface.dart';
 import 'package:dr/ui/server_notifications/server_notification_visuals.dart'
@@ -169,7 +170,7 @@ class _ServerPollViewState extends State<ServerPollView> {
     }
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => GlassAlertDialog(
         title: Text(title),
         content: Text(body),
         actions: [

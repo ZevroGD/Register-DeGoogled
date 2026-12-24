@@ -6,6 +6,7 @@ import 'package:dr/export/export_data.dart';
 import 'package:dr/export/export_service.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/export_page_new.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:responsive_scaffold/responsive_scaffold.dart';
@@ -143,7 +144,7 @@ class _ExportPageState extends State<ExportPage> {
     final result = await showDialog<Set<String>>(
         context: context,
         builder: (context) => StatefulBuilder(
-            builder: (context, update) => AlertDialog(
+            builder: (context, update) => GlassAlertDialog(
                   title: Text(l10n.text('export.category.${category.name}')),
                   content: SizedBox(
                       width: 600,

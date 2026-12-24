@@ -5,6 +5,7 @@ import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/animated_number.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/pinned_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_built_redux/flutter_built_redux.dart';
@@ -118,7 +119,7 @@ class _WhatIfViewState extends State<_WhatIfView> {
     final save = await showDialog<bool>(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, update) => AlertDialog(
+        builder: (context, update) => GlassAlertDialog(
           title: Text(old?.label ?? context.t('whatIf.add')),
           content: Column(
             mainAxisSize: MainAxisSize.min,

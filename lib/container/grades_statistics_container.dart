@@ -3,6 +3,7 @@ import 'package:dr/app_clock.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/grades/grade_statistics.dart';
 import 'package:dr/i18n/app_localizations.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/grade_colors.dart';
 import 'package:dr/util.dart';
 import 'package:flutter/material.dart';
@@ -53,7 +54,7 @@ class _StatisticsDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return GlassAlertDialog(
       titlePadding: const EdgeInsets.fromLTRB(24, 20, 12, 8),
       title: Row(
         children: [
@@ -94,7 +95,7 @@ class _StatisticsDialog extends StatelessWidget {
   static void _showExplanation(BuildContext context) {
     showDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => GlassAlertDialog(
         title: Text(context.l10n.text('grades.statistics.how')),
         content: Text(context.l10n.text('grades.statistics.body')),
         actions: [

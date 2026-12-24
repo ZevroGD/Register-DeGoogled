@@ -589,6 +589,7 @@ void main() {
       },
       'lib/theme_controller.dart': {
         'seasonalDecorationsPreferenceKey',
+        'liquidGlassPreferenceKey',
         'accentPreferenceKey',
         'platformOverridePreferenceKey',
         '_followDeviceThemePreferenceKey',

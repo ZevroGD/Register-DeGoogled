@@ -21,6 +21,7 @@ import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/reminders/reminder_link.dart';
 import 'package:dr/reminders/reminder_notifications.dart';
 import 'package:dr/reminders/reminder_schedule.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart' show GlassPanel;
 import 'package:dr/ui/glass_surface.dart' show showGlassSheet;
 import 'package:dr/ui/settings_page_new.dart';
@@ -592,7 +593,7 @@ class _ReminderDayDialogState extends State<_ReminderDayDialog> {
         ),
       );
     }
-    return AlertDialog(
+    return GlassAlertDialog(
       title: Text(l10n.text('reminders.assessment.addDay')),
       content: field,
       actions: actions,

@@ -16,6 +16,7 @@
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
 import 'package:dr/i18n/app_localizations.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_scaffold/responsive_scaffold.dart';
 
@@ -51,7 +52,7 @@ class DebugPageWidget extends StatelessWidget {
               // Simuliere das Popup
               await showDialog<void>(
                 context: context,
-                builder: (context) => AlertDialog(
+                builder: (context) => GlassAlertDialog(
                   title: Text(l10n.text('update.title')),
                   content: Text(l10n.text('update.content')),
                   actions: [

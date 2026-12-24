@@ -188,12 +188,21 @@ class SettingsPageWidget extends StatefulWidget {
 
   @override
   _SettingsPageWidgetState createState() => _SettingsPageWidgetState();
+
+  /// Categories and a folded search. Tests of single settings turn this off to
+  /// find every tile on one page.
+  static bool categorized = true;
 }
 
 class _SettingsPageWidgetState extends State<SettingsPageWidget> {
   final _searchController = TextEditingController();
   String _query = '';
   bool _seasonal = themeController.seasonalDecorations;
+  bool _glass = themeController.liquidGlass;
+
+  /// The open category, by its title. None shows the list of categories.
+  String? _category;
+  bool _searching = false;
 
   @override
   void dispose() {
@@ -953,6 +962,16 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
       title: l10n.text('settings.section.appearance'),
       children: [
         if (newDesign) ..._newAppearanceControls(l10n, currentTheme),
+        SwitchListTile.adaptive(
+          key: const Key('settings-glass-tile'),
+          title: Text(l10n.text('settings.glass.title')),
+          subtitle: Text(l10n.text('settings.glass.subtitle')),
+          value: _glass,
+          onChanged: (value) {
+            setState(() => _glass = value);
+            unawaited(themeController.setLiquidGlass(value));
+          },
+        ),
         if (!newDesign) ...[
           RadioGroup<_Theme>(
             groupValue: currentTheme,
@@ -1462,44 +1481,153 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
         onShowDebug: widget.onShowDebug,
       );
     }
-    return Scaffold(
-      appBar: ResponsiveAppBar(
-        title: Text(l10n.text('settings.title')),
-      ),
-      body: NewDesignReadable(
-          child: ListView(
-        padding: EdgeInsets.fromLTRB(
-          16,
-          16,
-          16,
-          24 + ResponsiveNavigationScope.bottomInsetOf(context),
+    final categorized = SettingsPageWidget.categorized;
+    final searching = _searching || !categorized;
+    // A category that is gone (the demo one) falls back to the list.
+    final open = sections
+        .where((section) => _titleOf(l10n, section) == _category)
+        .firstOrNull;
+    final List<Widget> content;
+    if (!categorized || _query.trim().isNotEmpty) {
+      content = shown;
+    } else if (open != null) {
+      content = [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            key: const Key('settings-all-categories'),
+            onPressed: () => setState(() => _category = null),
+            icon: const Icon(Icons.arrow_back),
+            label: Text(l10n.text('settings.allCategories')),
+          ),
         ),
-        children: <Widget>[
-          _searchField(l10n),
-          const SizedBox(height: 16),
-          if (shown.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                l10n.text('settings.search.empty'),
-                textAlign: TextAlign.center,
+        open,
+      ];
+    } else {
+      content = [
+        Card(
+          margin: EdgeInsets.zero,
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              for (final section in sections)
+                ListTile(
+                  leading: Icon(_iconOf(l10n, section)),
+                  title: Text(_titleOf(l10n, section)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => setState(
+                    () => _category = _titleOf(l10n, section),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ];
+    }
+    return PopScope(
+      // Back leaves the category or the search before it leaves the page.
+      canPop: !categorized || (open == null && !_searching),
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        setState(() {
+          if (_searching) {
+            _closeSearch();
+          } else {
+            _category = null;
+          }
+        });
+      },
+      child: Scaffold(
+        appBar: ResponsiveAppBar(
+          title: Text(l10n.text('settings.title')),
+          actions: [
+            if (categorized)
+              IconButton(
+                key: const Key('settings-search-toggle'),
+                tooltip: l10n.text('settings.search'),
+                icon: Icon(_searching ? Icons.search_off : Icons.search),
+                onPressed: () => setState(() {
+                  if (_searching) {
+                    _closeSearch();
+                  } else {
+                    _searching = true;
+                  }
+                }),
               ),
-            ),
-          for (final (index, section) in shown.indexed) ...[
-            if (index > 0) const SizedBox(height: 16),
-            section,
           ],
-          if (widget.onShowDebug != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 16),
-              child: ElevatedButton(
-                onPressed: widget.onShowDebug,
-                child: Text(context.l10n.text('ui.debug')),
+        ),
+        body: NewDesignReadable(
+            child: ListView(
+          // Each view starts at its top.
+          key: ValueKey(open == null ? null : _category),
+          padding: EdgeInsets.fromLTRB(
+            16,
+            16,
+            16,
+            24 + ResponsiveNavigationScope.bottomInsetOf(context),
+          ),
+          children: <Widget>[
+            if (searching) ...[
+              _searchField(l10n),
+              const SizedBox(height: 16),
+            ],
+            if (content.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  l10n.text('settings.search.empty'),
+                  textAlign: TextAlign.center,
+                ),
               ),
-            ),
-        ],
-      )),
+            for (final (index, section) in content.indexed) ...[
+              if (index > 0) const SizedBox(height: 16),
+              section,
+            ],
+            if (widget.onShowDebug != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: ElevatedButton(
+                  onPressed: widget.onShowDebug,
+                  child: Text(context.l10n.text('ui.debug')),
+                ),
+              ),
+          ],
+        )),
+      ),
     );
+  }
+
+  void _closeSearch() {
+    _searching = false;
+    _query = '';
+    _searchController.clear();
+  }
+
+  String _titleOf(AppLocalizations l10n, Widget section) => switch (section) {
+        _SettingsSectionCard(:final title) => title,
+        _SearchableSection(:final terms) => terms.first,
+        _ => l10n.text('reminders.settings.title'),
+      };
+
+  IconData _iconOf(AppLocalizations l10n, Widget section) {
+    if (section is ReminderSettings) return Icons.alarm_outlined;
+    if (section is _SearchableSection) return Icons.notifications_outlined;
+    final title = _titleOf(l10n, section);
+    for (final (built, icon) in [
+      (_buildAccountSection(l10n), Icons.person_outline),
+      (_buildDashboardSection(l10n), Icons.dashboard_outlined),
+      (_buildCalendarSection(l10n), Icons.calendar_month_outlined),
+      (_buildTutorialSection(l10n), Icons.school_outlined),
+      (_buildPrivacySection(l10n), Icons.lock_outline),
+      (_buildAdvancedSection(l10n), Icons.tune),
+    ]) {
+      if (_titleOf(l10n, built) == title) return icon;
+    }
+    if (title == l10n.text('export.title')) return Icons.file_download_outlined;
+    if (title == l10n.text('settings.section.credits')) {
+      return Icons.favorite_outline_rounded;
+    }
+    return Icons.palette_outlined;
   }
 
   /// The sections of the main page, the same in both designs.

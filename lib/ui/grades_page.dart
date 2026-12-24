@@ -26,6 +26,7 @@ import 'package:dr/container/sorted_grades_container.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/animated_linear_progress_indicator.dart';
 import 'package:dr/ui/app_popup_button.dart';
+import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/grade_colors.dart';
 import 'package:dr/ui/last_fetched_overlay.dart';
 import 'package:dr/ui/no_internet.dart';
@@ -70,7 +71,7 @@ class _GradesPageState extends State<GradesPage> {
     final l10n = context.l10n;
     showDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => GlassAlertDialog(
         title: Text(l10n.text('grades.certificateAverage')),
         content: Text(l10n.text('grades.certificateAverageInfo')),
         actions: [
