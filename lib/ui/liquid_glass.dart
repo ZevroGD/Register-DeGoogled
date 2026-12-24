@@ -55,14 +55,18 @@ class _LiquidGlassState extends State<LiquidGlass> {
                 child: child,
               ),
             )
-          : _Refraction(
-              shader: shader,
-              radius: widget.radius,
-              tint: colors.surfaceContainerHigh.withValues(alpha: 0.5),
-              pixelRatio: MediaQuery.devicePixelRatioOf(context),
-              // The glass moves while the dialog opens.
-              moving: ModalRoute.of(context)?.animation,
-              child: child,
+          // A real Gaussian blur first, then the lens on top of its result.
+          : BackdropFilter(
+              filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+              child: _Refraction(
+                shader: shader,
+                radius: widget.radius,
+                tint: colors.surfaceContainerHigh.withValues(alpha: 0.5),
+                pixelRatio: MediaQuery.devicePixelRatioOf(context),
+                // The glass moves while the dialog opens.
+                moving: ModalRoute.of(context)?.animation,
+                child: child,
+              ),
             ),
     );
   }
