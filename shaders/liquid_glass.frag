@@ -77,7 +77,5 @@ void main() {
   float bottom = max(normal.y, 0.0);
   color += exp(distance / (5.0 * uDpr)) * along *
       (0.22 * top * top + 0.15 * bottom * bottom);
-  float second = (distance + 7.0 * uDpr) / (1.2 * uDpr);
-  color += exp(-second * second) * along * normal.y * normal.y * 0.07;
   fragColor = vec4(color, 1.0);
 }
