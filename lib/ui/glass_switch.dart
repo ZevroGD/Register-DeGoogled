@@ -2,12 +2,13 @@ import 'dart:async';
 
 import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/liquid_glass.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 
 /// A [SwitchListTile] whose switch is liquid glass while the glass setting is
 /// on. Otherwise it is the usual one.
-class GlassSwitchTile extends StatelessWidget {
+class GlassSwitchTile extends StatefulWidget {
   const GlassSwitchTile({
     super.key,
     required this.title,
@@ -26,7 +27,22 @@ class GlassSwitchTile extends StatelessWidget {
   final ValueChanged<bool>? onChanged;
 
   @override
+  State<GlassSwitchTile> createState() => _GlassSwitchTileState();
+}
+
+class _GlassSwitchTileState extends State<GlassSwitchTile> {
+  final _switch = GlobalKey<_GlassSwitchState>();
+
+  @override
   Widget build(BuildContext context) {
+    final GlassSwitchTile(
+      :title,
+      :subtitle,
+      :secondary,
+      :contentPadding,
+      :value,
+      :onChanged
+    ) = widget;
     if (!liquidGlassActive(context)) {
       return SwitchListTile.adaptive(
         title: title,
@@ -45,8 +61,8 @@ class GlassSwitchTile extends StatelessWidget {
         leading: secondary,
         contentPadding: contentPadding,
         enabled: change != null,
-        onTap: change == null ? null : () => change(!value),
-        trailing: GlassSwitch(value: value, onChanged: change),
+        onTap: change == null ? null : () => _switch.currentState?._toggle(),
+        trailing: GlassSwitch(key: _switch, value: value, onChanged: change),
       ),
     );
   }
@@ -79,7 +95,10 @@ class _GlassSwitchState extends State<GlassSwitch>
     reverseDuration: const Duration(milliseconds: 240),
   );
   bool _held = false;
-  Timer? _refused;
+
+  /// Where the knob went before the change behind it was made.
+  bool? _pending;
+  Timer? _timer;
 
   @override
   void initState() {
@@ -90,16 +109,42 @@ class _GlassSwitchState extends State<GlassSwitch>
   @override
   void didUpdateWidget(GlassSwitch old) {
     super.didUpdateWidget(old);
-    if (old.value != widget.value) _slide(widget.value);
+    if (old.value != widget.value) {
+      _timer?.cancel();
+      _pending = null;
+      _slide(widget.value);
+    }
   }
 
   @override
   void dispose() {
-    _refused?.cancel();
+    _timer?.cancel();
     _position.dispose();
     _lift.dispose();
     super.dispose();
   }
+
+  /// Slides first and makes the change once the knob has arrived. Changing a
+  /// setting can rebuild enough to stall the frames of the slide.
+  void _change(bool next) {
+    _timer?.cancel();
+    _pending = next;
+    _slide(next);
+    if (next == widget.value) {
+      _pending = null;
+      return;
+    }
+    _timer = Timer(const Duration(milliseconds: 300), () {
+      widget.onChanged?.call(next);
+      // Goes back if the change was not taken.
+      _timer = Timer(const Duration(milliseconds: 600), () {
+        _pending = null;
+        if (widget.value != next) _slide(widget.value);
+      });
+    });
+  }
+
+  void _toggle() => _change(!(_pending ?? widget.value));
 
   void _hold() {
     _held = true;
@@ -131,15 +176,7 @@ class _GlassSwitchState extends State<GlassSwitch>
   void _drop(DragEndDetails details) {
     _held = false;
     final speed = details.primaryVelocity ?? 0;
-    final next = speed.abs() > 200 ? speed > 0 : _position.value > 0.5;
-    _slide(next);
-    if (next == widget.value) return;
-    widget.onChanged?.call(next);
-    // Goes back if the change was not taken.
-    _refused?.cancel();
-    _refused = Timer(const Duration(milliseconds: 600), () {
-      if (widget.value != next) _slide(widget.value);
-    });
+    _change(speed.abs() > 200 ? speed > 0 : _position.value > 0.5);
   }
 
   @override
@@ -154,7 +191,9 @@ class _GlassSwitchState extends State<GlassSwitch>
         onTapDown: enabled ? (_) => _hold() : null,
         onTapUp: enabled ? (_) => _release() : null,
         onTapCancel: enabled ? _release : null,
-        onTap: enabled ? () => change(!widget.value) : null,
+        onTap: enabled ? _toggle : null,
+        // Counts the movement from where the finger came down.
+        dragStartBehavior: DragStartBehavior.down,
         onHorizontalDragStart: enabled ? (_) => _hold() : null,
         onHorizontalDragUpdate: enabled
             ? (details) => _position.value =
