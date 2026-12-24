@@ -49,11 +49,17 @@ void main() {
     await settleFor(tester);
 
     final tile = find.byKey(const Key('settings-credits-tile'));
-    await tester.scrollUntilVisible(tile, 400,
-        scrollable: find.byType(Scrollable).first);
+    // The search field above is a Scrollable too.
+    final list = find
+        .descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(tile, 400, scrollable: list);
     await tester.pumpAndSettle();
     final scrollable = tester.state<ScrollableState>(
-      find.byType(Scrollable).first,
+      list,
     );
     expect(scrollable.position.extentAfter, lessThan(200));
 
