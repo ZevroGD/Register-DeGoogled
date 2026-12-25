@@ -29,6 +29,7 @@ const _followDeviceThemePreferenceKey = "followDeviceTheme";
 const platformOverridePreferenceKey = "platformOverride";
 const seasonalDecorationsPreferenceKey = "seasonalDecorations";
 const liquidGlassPreferenceKey = "liquidGlass";
+const extraAnimationsPreferenceKey = "extraAnimations";
 
 enum AppThemePreference {
   light,
@@ -44,6 +45,7 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
   bool _platformOverride = false;
   bool _seasonalDecorations = true;
   bool _liquidGlass = true;
+  bool _extraAnimations = true;
 
   AppThemePreference get themePreference => _themePreference;
   AppAccent get accent => _accent;
@@ -54,6 +56,9 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Whether popups are drawn as liquid glass.
   bool get liquidGlass => _liquidGlass;
+
+  /// Haptic ticks, rounded press highlights and large titles.
+  bool get extraAnimations => _extraAnimations;
 
   ThemeMode get themeMode {
     switch (_themePreference) {
@@ -86,6 +91,7 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
         prefs.getBool(seasonalDecorationsPreferenceKey) ?? true;
 
     _liquidGlass = prefs.getBool(liquidGlassPreferenceKey) ?? true;
+    _extraAnimations = prefs.getBool(extraAnimationsPreferenceKey) ?? true;
 
     final followDevice = prefs.getBool(_followDeviceThemePreferenceKey) ?? true;
     if (followDevice) {
@@ -130,6 +136,13 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
       canvasColor: scheme.surface,
       dividerColor: scheme.outlineVariant,
       tabBarTheme: TabBarThemeData(indicatorColor: scheme.primary),
+      listTileTheme: _extraAnimations
+          ? ListTileThemeData(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            )
+          : null,
     );
     final appBarTheme = baseTheme.appBarTheme.copyWith(
       centerTitle: false,
@@ -228,6 +241,14 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(liquidGlassPreferenceKey, value);
+  }
+
+  Future<void> setExtraAnimations(bool value) async {
+    _extraAnimations = value;
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(extraAnimationsPreferenceKey, value);
   }
 
   Future<void> setPlatformOverride(bool value) async {

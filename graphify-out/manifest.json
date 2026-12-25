@@ -870,9 +870,9 @@
     "semantic_hash": ""
   },
   "lib/theme_controller.dart": {
-    "mtime": 1798141384.9413977,
-    "seen": 1798142738.286129,
-    "ast_hash": "55a6c4b8e6edcb301855695f80712736",
+    "mtime": 1798195947.7996066,
+    "seen": 1798195953.9036014,
+    "ast_hash": "24dedff979f945f810be46c803418c87",
     "semantic_hash": ""
   },
   "lib/tutorial/design_choice.dart": {
@@ -1218,9 +1218,9 @@
     "semantic_hash": ""
   },
   "lib/ui/grades_page.dart": {
-    "mtime": 1798141384.944318,
-    "seen": 1798142738.2861905,
-    "ast_hash": "e46e7fca506bbd156e51d946df0dc14a",
+    "mtime": 1798195947.8010368,
+    "seen": 1798195953.9036589,
+    "ast_hash": "d91926f142e8b4e552a95ccbcf566875",
     "semantic_hash": ""
   },
   "lib/ui/grades_page_new.dart": {
@@ -1464,9 +1464,9 @@
     "semantic_hash": ""
   },
   "lib/ui/settings_page_widget.dart": {
-    "mtime": 1798141384.9481301,
-    "seen": 1798142738.2862372,
-    "ast_hash": "434a506b69076ab8e2094e39751b50c8",
+    "mtime": 1798195947.8007216,
+    "seen": 1798195953.903703,
+    "ast_hash": "899d66894c1ae257b5fd6869fff383b2",
     "semantic_hash": ""
   },
   "lib/ui/sidebar.dart": {
@@ -4044,9 +4044,9 @@
     "semantic_hash": ""
   },
   "lib/ui/glass_switch.dart": {
-    "mtime": 1798143791.6547282,
-    "seen": 1798143798.746236,
-    "ast_hash": "f428db813c92ae49b86254fc5efe4d0c",
+    "mtime": 1798195947.8012035,
+    "seen": 1798195953.9036515,
+    "ast_hash": "3d4404d1ec7a24923c689720765872c8",
     "semantic_hash": ""
   },
   "lib/ui/liquid_glass.dart": {
@@ -4137,6 +4137,12 @@
     "mtime": 1798141384.889468,
     "seen": 1798142738.2865272,
     "ast_hash": "abb8788e7dbd899fbfd33262ccc82dee",
+    "semantic_hash": ""
+  },
+  "lib/ui/large_title.dart": {
+    "mtime": 1798195947.768347,
+    "seen": 1798195953.9036658,
+    "ast_hash": "1abe579a0fc31fdc85cbd6e02241f0fe",
     "semantic_hash": ""
   }
 }

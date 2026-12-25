@@ -28,6 +28,7 @@ import 'package:dr/ui/animated_linear_progress_indicator.dart';
 import 'package:dr/ui/app_popup_button.dart';
 import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/grade_colors.dart';
+import 'package:dr/ui/large_title.dart';
 import 'package:dr/ui/last_fetched_overlay.dart';
 import 'package:dr/ui/no_internet.dart';
 import 'package:dr/ui/readable_content.dart';
@@ -92,7 +93,9 @@ class _GradesPageState extends State<GradesPage> {
     final averageStyle = Theme.of(context).textTheme.titleMedium;
     return Scaffold(
       appBar: ResponsiveAppBar(
-        title: Text(l10n.text('sidebar.grades')),
+        title: !vm.hasData && (vm.noInternet || vm.loading)
+            ? Text(l10n.text('sidebar.grades'))
+            : FadingTitle(l10n.text('sidebar.grades')),
         actions: <Widget>[
           const GradesHistoryContainer(),
           Padding(
@@ -125,6 +128,7 @@ class _GradesPageState extends State<GradesPage> {
                               : 960,
                           child: ListView(
                             children: <Widget>[
+                              LargeTitle(l10n.text('sidebar.grades')),
                               if (vm.showGradesDiagram)
                                 Padding(
                                   padding:

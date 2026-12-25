@@ -1197,6 +1197,8 @@
   "settings.search.empty": "Nessuna impostazione trovata",
   "settings.glass.title": "Vetro liquido",
   "settings.glass.subtitle": "Popup in vetro, se il telefono lo supporta",
+  "settings.animations.title": "Animazioni extra",
+  "settings.animations.subtitle": "Vibrazione, evidenziazioni arrotondate e titoli grandi",
   "settings.allCategories": "Tutte le impostazioni",
   "settings.seasonal.title": "Decorazioni stagionali",
   "settings.seasonal.subtitle": "Neve, fuochi, coriandoli e un pipistrello"

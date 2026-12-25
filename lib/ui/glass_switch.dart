@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:dr/theme_controller.dart';
 import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/liquid_glass.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:flutter/services.dart';
 
 /// A [SwitchListTile] whose switch is liquid glass while the glass setting is
 /// on. Otherwise it is the usual one.
@@ -50,7 +52,12 @@ class _GlassSwitchTileState extends State<GlassSwitchTile> {
         secondary: secondary,
         contentPadding: contentPadding,
         value: value,
-        onChanged: onChanged,
+        onChanged: onChanged == null
+            ? null
+            : (next) {
+                _tick(true);
+                onChanged(next);
+              },
       );
     }
     final change = onChanged;
@@ -65,6 +72,13 @@ class _GlassSwitchTileState extends State<GlassSwitchTile> {
         trailing: GlassSwitch(key: _switch, value: value, onChanged: change),
       ),
     );
+  }
+}
+
+/// A light vibration when a switch changes.
+void _tick(bool changed) {
+  if (changed && themeController.extraAnimations) {
+    unawaited(HapticFeedback.lightImpact());
   }
 }
 
@@ -127,6 +141,7 @@ class _GlassSwitchState extends State<GlassSwitch>
   /// Slides first and makes the change once the knob has arrived. Changing a
   /// setting can rebuild enough to stall the frames of the slide.
   void _change(bool next) {
+    _tick(next != (_pending ?? widget.value));
     _timer?.cancel();
     _pending = next;
     _slide(next);

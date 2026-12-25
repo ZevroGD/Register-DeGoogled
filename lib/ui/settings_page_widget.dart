@@ -47,6 +47,7 @@ import 'package:dr/ui/glass_page.dart' show GlassPanel;
 import 'package:dr/ui/glass_segmented_control.dart';
 import 'package:dr/ui/glass_surface.dart' show DesignTokens, showGlassSheet;
 import 'package:dr/ui/glass_switch.dart';
+import 'package:dr/ui/large_title.dart';
 import 'package:dr/ui/network_protocol_page.dart';
 import 'package:dr/ui/readable_content.dart';
 import 'package:dr/ui/reminder_settings.dart';
@@ -201,6 +202,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
   String _query = '';
   bool _seasonal = themeController.seasonalDecorations;
   bool _glass = themeController.liquidGlass;
+  bool _extras = themeController.extraAnimations;
 
   /// The open category, by its title. None shows the list of categories.
   String? _category;
@@ -974,6 +976,16 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             unawaited(themeController.setLiquidGlass(value));
           },
         ),
+        GlassSwitchTile(
+          key: const Key('settings-animations-tile'),
+          title: Text(l10n.text('settings.animations.title')),
+          subtitle: Text(l10n.text('settings.animations.subtitle')),
+          value: _extras,
+          onChanged: (value) {
+            setState(() => _extras = value);
+            unawaited(themeController.setExtraAnimations(value));
+          },
+        ),
         if (!newDesign) ...[
           RadioGroup<_Theme>(
             groupValue: currentTheme,
@@ -1541,7 +1553,9 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
       },
       child: Scaffold(
         appBar: ResponsiveAppBar(
-          title: Text(l10n.text('settings.title')),
+          title: categorized && open == null
+              ? FadingTitle(l10n.text('settings.title'))
+              : Text(l10n.text('settings.title')),
           actions: [
             if (categorized)
               IconButton(
@@ -1606,6 +1620,8 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
                     24 + ResponsiveNavigationScope.bottomInsetOf(context),
                   ),
                   children: <Widget>[
+                    if (categorized && open == null)
+                      LargeTitle(l10n.text('settings.title')),
                     if (content.isEmpty)
                       Padding(
                         padding: const EdgeInsets.all(16),

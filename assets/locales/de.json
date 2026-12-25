@@ -1197,6 +1197,8 @@
   "settings.search.empty": "Keine Einstellungen gefunden",
   "settings.glass.title": "Liquid Glass",
   "settings.glass.subtitle": "Popups aus Glas, wo das Handy es kann",
+  "settings.animations.title": "Zusätzliche Animationen",
+  "settings.animations.subtitle": "Vibration, runde Markierungen und große Titel",
   "settings.allCategories": "Alle Einstellungen",
   "settings.seasonal.title": "Saisonale Dekoration",
   "settings.seasonal.subtitle": "Schnee, Feuerwerk, Konfetti und eine Fledermaus"
