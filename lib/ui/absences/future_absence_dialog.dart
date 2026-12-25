@@ -319,7 +319,7 @@ class _FutureAbsenceDialogState extends State<_FutureAbsenceDialog> {
           }
         },
       ),
-      SwitchListTile.adaptive(
+      GlassSwitchTile(
         contentPadding: EdgeInsets.zero,
         title: Text(l10n.text('absences.dialog.wholeDay')),
         value: _wholeDay,

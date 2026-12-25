@@ -25,6 +25,7 @@ import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/theme/app_palette.dart';
 import 'package:dr/ui/glass_page.dart';
 import 'package:dr/ui/glass_surface.dart';
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/grade_colors.dart';
 import 'package:dr/ui/grades_format.dart';
 import 'package:dr/util.dart';
@@ -569,7 +570,7 @@ void showGradesDisplayPanel(
             bool value,
             ValueChanged<bool> onChanged,
           ) =>
-              SwitchListTile.adaptive(
+              GlassSwitchTile(
                 key: Key(key),
                 contentPadding: EdgeInsets.zero,
                 title: Text(label),

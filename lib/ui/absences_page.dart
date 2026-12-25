@@ -26,6 +26,7 @@ import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/absence.dart';
 import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_surface.dart' show showGlassSheet;
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/last_fetched_overlay.dart';
 import 'package:dr/ui/no_internet.dart';
 import 'package:dr/utc_date_time.dart';

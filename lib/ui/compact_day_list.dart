@@ -30,6 +30,7 @@ import 'package:dr/ui/committed_deleteable.dart';
 import 'package:dr/ui/days.dart';
 import 'package:dr/ui/glass_page.dart' show GlassPanel;
 import 'package:dr/ui/glass_surface.dart';
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/grade_colors.dart';
 import 'package:dr/ui/linkified_text.dart';
 import 'package:dr/ui/notepad_mark.dart';
@@ -1033,7 +1034,7 @@ class _ConfirmDeleteSheetState extends State<_ConfirmDeleteSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SwitchListTile.adaptive(
+          GlassSwitchTile(
             key: const Key('reminder-delete-never-ask'),
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.text('dashboard.neverAsk')),

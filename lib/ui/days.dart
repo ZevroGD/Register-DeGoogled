@@ -54,6 +54,7 @@ import 'package:dr/ui/glass_dialog.dart';
 import 'package:dr/ui/glass_page.dart'
     show GlassPanel, glassHeaderFloatingWidth;
 import 'package:dr/ui/glass_surface.dart';
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/grade_colors.dart';
 import 'package:dr/ui/last_fetched_overlay.dart';
 import 'package:dr/ui/linkified_text.dart';

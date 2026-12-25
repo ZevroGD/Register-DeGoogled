@@ -15,6 +15,8 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/ui/glass_dialog.dart';
+import 'package:dr/ui/glass_menu.dart';
 import 'package:dr/ui/glass_surface.dart';
 import 'package:flutter/material.dart';
 
@@ -185,54 +187,63 @@ class _AppPopupButtonState<T> extends State<AppPopupButton<T>> {
       Offset.zero & overlay.size,
     );
 
-    final result = await showMenu<T>(
-      context: context,
-      position: position,
-      elevation: 10,
-      color: menuColor,
-      surfaceTintColor: Theme.of(context).brightness == Brightness.dark
-          ? Colors.transparent
-          : Theme.of(context).colorScheme.surfaceTint,
-      shadowColor: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.18),
-      shape: glassRimShape(
-        context,
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      ),
-      items: widget.entries
-          .map(
-            (entry) => PopupMenuItem<T>(
-              value: entry.value,
-              enabled: entry.enabled,
-              // The check mark below, for screen readers: in the account
-              // menu of the sidebar, the account that is open (#182).
-              child: Semantics(
-                selected: entry.value == widget.selectedValue,
-                child: Row(
-                  children: [
-                    if (entry.leading != null) ...[
-                      entry.leading!,
-                      const SizedBox(width: 10),
-                    ],
-                    Expanded(
-                      child: Text(
-                        entry.label,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                    ),
-                    if (entry.value == widget.selectedValue)
-                      Icon(
-                        Icons.check_rounded,
-                        size: 18,
-                        color: selectedIconColor,
-                      ),
+    final items = widget.entries
+        .map(
+          (entry) => PopupMenuItem<T>(
+            value: entry.value,
+            enabled: entry.enabled,
+            // The check mark below, for screen readers: in the account
+            // menu of the sidebar, the account that is open (#182).
+            child: Semantics(
+              selected: entry.value == widget.selectedValue,
+              child: Row(
+                children: [
+                  if (entry.leading != null) ...[
+                    entry.leading!,
+                    const SizedBox(width: 10),
                   ],
-                ),
+                  Expanded(
+                    child: Text(
+                      entry.label,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                  ),
+                  if (entry.value == widget.selectedValue)
+                    Icon(
+                      Icons.check_rounded,
+                      size: 18,
+                      color: selectedIconColor,
+                    ),
+                ],
               ),
             ),
+          ),
+        )
+        .toList();
+
+    final result = liquidGlassActive(context)
+        ? await showGlassMenu<T>(
+            context: context,
+            anchor: position.toRect(Offset.zero & overlay.size),
+            items: items,
           )
-          .toList(),
-    );
+        : await showMenu<T>(
+            context: context,
+            position: position,
+            elevation: 10,
+            color: menuColor,
+            surfaceTintColor: Theme.of(context).brightness == Brightness.dark
+                ? Colors.transparent
+                : Theme.of(context).colorScheme.surfaceTint,
+            shadowColor:
+                Theme.of(context).colorScheme.shadow.withValues(alpha: 0.18),
+            shape: glassRimShape(
+              context,
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            ),
+            items: items,
+          );
 
     if (!mounted) {
       return;

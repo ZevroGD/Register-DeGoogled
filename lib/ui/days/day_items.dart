@@ -583,7 +583,7 @@ Future<(bool, bool)> _showConfirmDelete(BuildContext context) async {
     builder: (context) {
       return InfoDialog(
         content: StatefulBuilder(
-          builder: (context, setState) => SwitchListTile.adaptive(
+          builder: (context, setState) => GlassSwitchTile(
             title: Text(l10n.text('dashboard.neverAsk')),
             onChanged: (bool value) {
               setState(() => ask = !value);
