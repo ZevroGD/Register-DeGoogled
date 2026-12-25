@@ -20,6 +20,7 @@ import 'package:dr/main.dart' show scaffoldKey;
 import 'package:dr/middleware/middleware.dart';
 import 'package:dr/serializers.dart';
 import 'package:dr/theme/app_palette.dart';
+import 'package:dr/theme_controller.dart';
 import 'package:dr/ui/app_navigation.dart';
 import 'package:dr/ui/compact_day_list.dart';
 import 'package:dr/ui/dashboard_app_header.dart';
@@ -2645,6 +2646,9 @@ void main() {
     });
 
     testWidgets('Legacy has no part in it', (tester) async {
+      // Legacy has glass buttons of its own with liquid glass on.
+      await themeController.setLiquidGlass(false);
+      addTearDown(() => themeController.setLiquidGlass(true));
       await _pumpDashboard(tester, _dashboardState(), newDesign: false);
 
       expect(find.byType(GlassEdge), findsNothing);
