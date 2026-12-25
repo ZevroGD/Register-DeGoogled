@@ -12,6 +12,7 @@ import 'package:dr/ui/app_navigation.dart';
 import 'package:dr/ui/favorite_subject_filter.dart';
 import 'package:dr/ui/glass_segmented_control.dart';
 import 'package:dr/ui/glass_surface.dart';
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/what_if_marks.dart';
 import 'package:dr/ui/grade_colors.dart';
 import 'package:dr/ui/grades_chart_page.dart';
@@ -745,7 +746,7 @@ void main() {
 
       expect(
         tester
-            .widget<SwitchListTile>(
+            .widget<GlassSwitchTile>(
                 find.byKey(const Key('grades-color-grades')))
             .value,
         isTrue,
