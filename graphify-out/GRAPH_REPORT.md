@@ -1,17 +1,17 @@
 # Graph Report - r  (2026-12-25)
 
 ## Corpus Check
-- 688 files · ~572,338 words
+- 688 files · ~572,342 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .hive 2, .frag 1)
 
 ## Summary
-- 13581 nodes · 22096 edges · 450 communities (367 shown, 83 thin omitted)
+- 13581 nodes · 22098 edges · 450 communities (368 shown, 82 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d061a034`
+- Built from commit: `74dc883c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -338,6 +338,7 @@
 - GradesSubjectList
 - reducer/pass_reset.dart
 - _GradeTypeGroup
+- _setConfig
 - 1. Long version
 - _
 - with
@@ -351,7 +352,6 @@
 - _CalendarState
 - local_data.dart
 - app_language_controller.dart
-- _RenderFitOrGrow
 - grade_parse_test.dart
 - chart_zero_width_scale_test.dart
 - package:dr/reminders/reminder_link.dart
@@ -443,8 +443,8 @@
 6. `_` - 42 edges
 7. `_` - 38 edges
 8. `Win32Window` - 26 edges
-9. `UtcDateTime` - 21 edges
-10. `Wrapper` - 21 edges
+9. `Wrapper` - 21 edges
+10. `UtcDateTime` - 21 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Plattformen` --references--> `MainActivity`  [INFERRED]
@@ -461,7 +461,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (450 total, 83 thin omitted)
+## Communities (450 total, 82 thin omitted)
 
 ### Community 0 - "middleware.dart"
 Cohesion: 0.02
@@ -753,7 +753,7 @@ Nodes (49): calendarDayEntries, calendarReducerBuilder, classPart, collect, comp
 
 ### Community 72 - "liquid_glass.dart"
 Cohesion: 0.06
-Nodes (26): _FitOrGrow, alwaysNeedsCompositing, attach, build, child, createRenderObject, createState, detach (+18 more)
+Nodes (28): _FitOrGrow, _RenderFitOrGrow, alwaysNeedsCompositing, attach, build, child, createRenderObject, createState (+20 more)
 
 ### Community 73 - "tutorial_service.dart"
 Cohesion: 0.10
@@ -1140,8 +1140,8 @@ Cohesion: 0.14
 Nodes (6): CertificateViewModel, build, Certificate, vm, main, school
 
 ### Community 169 - "reducer/grades.dart"
-Cohesion: 0.06
-Nodes (30): Competence, _addCancelledDescription, _afterAutoRelogin, _cancelledDescriptionLoaded, _containsEarlierSchoolYear, data, _detailsLoaded, false (+22 more)
+Cohesion: 0.07
+Nodes (27): Competence, _addCancelledDescription, _afterAutoRelogin, _cancelledDescriptionLoaded, _containsEarlierSchoolYear, data, _detailsLoaded, false (+19 more)
 
 ### Community 170 - "class_register_cache.dart"
 Cohesion: 0.12
@@ -1695,6 +1695,10 @@ Nodes (6): appReducerBuilder, _config, _loggingIn, _mountState, _noInternet, _se
 Cohesion: 0.29
 Nodes (5): _failed, resetPassReducerBuilder, _showRequest, _showReset, _succeeded
 
+### Community 323 - "_setConfig"
+Cohesion: 0.50
+Nodes (3): _setConfig, main, main
+
 ### Community 324 - "1. Long version"
 Cohesion: 0.25
 Nodes (7): 1. Long version, 2. Store versions ("What's new"), 3. Metainfo text (`linux/digitales_register.metainfo.xml`), Deutsch, English, Italiano, Release notes 2.0.1
@@ -1932,24 +1936,24 @@ Cohesion: 0.18
 Nodes (10): After the release, Android (Google Play), Before every release, iOS and iPadOS (App Store), Linux (Flathub, .deb, .tar.gz), macOS, Release checklist, Release notes (+2 more)
 
 ## Knowledge Gaps
-- **8819 isolated node(s):** `title`, `subtitle`, `secondary`, `contentPadding`, `value` (+8814 more)
+- **8819 isolated node(s):** `AsyncVoidCallback`, `UpdateCodiceFiscale`, `baseUrl`, `noInternet`, `biometricAppLockEnabled` (+8814 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 9842 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **83 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **82 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `_` connect `Domain Models (Absences, Homework)` to `App State Selectors`, `package:built_redux/built_redux.dart`, `center_new_design_test.dart`, `local_reminder_assessments.dart`, `calendar_actions.dart`, `notification_feed.dart`, `reducer/messages.dart`, `dashboard_actions.dart`, `messages_new_design_test.dart`, `package:dr/app_state.dart`, `reducer/grades.dart`, `calendar_week_container.dart`, `Built`, `package:flutter/material.dart`, `login_page.dart`, `grades_page_container.dart`, `app_clock.dart`, `int get`, `serializers.dart`, `sidebar_container.dart`, `../support/test_harness.dart`, `HomeworkType`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
-- **What connects `title`, `subtitle`, `secondary` to the rest of the system?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **What connects `AsyncVoidCallback`, `UpdateCodiceFiscale`, `baseUrl` to the rest of the system?**
   _8819 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `middleware.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.017872566606869974 - nodes in this community are weakly interconnected._
 - **Why does `_` connect `Design Tokens (Glass)` to `Design Token Palette`, `State`, `new_design_test.dart`, `package:dr/ui/glass_surface.dart`, `tutorial_service.dart`, `glass_dialog.dart`, `CustomPainter`, `server_notification_models.dart`, `animated_number.dart`, `dashboard_app_header.dart`, `grades_page_new.dart`, `app_popup_button.dart`, `VoidCallback?`, `dashboard_notifications.dart`, `package:flutter/material.dart`, `profile_picture.dart`, `profile_new_design_test.dart`, `int get`, `@visibleForTesting`, `autocomplete_options.dart`, `dart:math`, `String?`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Should `Domain Models (Absences, Homework)` be split into smaller, more focused modules?**
   _Cohesion score 0.011904761904761904 - nodes in this community are weakly interconnected._
-- **Why does `MainActivity` connect `MainActivity` to `MainActivity.kt`, `Biometric App Lock (Android)`, `Start-Animation`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `StatelessWidget` connect `StatelessWidget` to `Settings Page Logic`, `Auth Layout & Tokens`, `Login & Accounts UI`, `page_header_consistency_test.dart`, `exam_calendar_page.dart`, `Design Tokens (Glass)`, `package:built_redux/built_redux.dart`, `center_new_design_test.dart`, `Class Register Page`, `absences_page.dart`, `Calendar Week View`, `new_design_test.dart`, `Server Notification Center`, `grades_new_design_test.dart`, `Certificate Page`, `Glass Page Layout`, `Compact Day List`, `Grades Subject List`, `Absence Group Container`, `server_notification_center_new.dart`, `package:dr/ui/glass_surface.dart`, `settings_page.dart`, `day_items.dart`, `homework_summary_page.dart`, `server_notification_popup.dart`, `app_navigation.dart`, `main.dart`, `calendar_card.dart`, `ui/calendar.dart`, `sorted_grades_widget.dart`, `ui/messages.dart`, `messages_new.dart`, `calendar_actions.dart`, `profile_new.dart`, `dashboard_event_banner.dart`, `glass_dialog.dart`, `grades_overview.dart`, `intro_tour.dart`, `calendar_detail.dart`, `course_materials_page.dart`, `dashboard_edit_mode.dart`, `absence_statistics.dart`, `what_if_marks.dart`, `package:shared_preferences/shared_preferences.dart`, `course_materials_new_design_test.dart`, `export_page_new.dart`, `days_container.dart`, `grades_panels.dart`, `fixed_links_test.dart`, `teachino_page.dart`, `package:dr/main.dart`, `study_data.dart`, `dashboard_app_header.dart`, `grades_page_new.dart`, `VoidCallback?`, `package:dr/app_state.dart`, `absences_new_design_test.dart`, `school_countdown_overview.dart`, `course_materials_page_new.dart`, `ui/certificate.dart`, `calendar_week_container.dart`, `sorted_grades_container.dart`, `package:flutter/material.dart`, `_`, `login_page.dart`, `dashboard_events_container.dart`, `large_title.dart`, `reminder_entry.dart`, `List`, `profile_new_design_test.dart`, `grades_page_container.dart`, `int get`, `ui/network_protocol.dart`, `messages_new_design_test.dart`, `List`, `grade_colors.dart`, `class_register_page_new.dart`, `_`, `profile_menu_container.dart`, `glass_segmented_control.dart`, `subject_entry.dart`, `autocomplete_options.dart`, `sidebar.dart`, `export_container.dart`, `school_notification_icon_test.dart`, `launch_animation_test.dart`, `server_notification_bell.dart`, `dashboard_header.dart`, `calendar_sync_page.dart`, `certificate_container.dart`, `sidebar_container.dart`, `../support/test_harness.dart`, `_`, `AppLocalizations`, `String?`, `new_entries_indicator.dart`, `server_poll_page.dart`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `Settings Page Logic` be split into smaller, more focused modules?**
   _Cohesion score 0.015873015873015872 - nodes in this community are weakly interconnected._

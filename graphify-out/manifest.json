@@ -1356,9 +1356,9 @@
     "semantic_hash": ""
   },
   "lib/ui/profile.dart": {
-    "mtime": 1798141384.946349,
-    "seen": 1798142738.2862139,
-    "ast_hash": "d4cd4d66c35833774d69be0322d1b3e1",
+    "mtime": 1798203506.776618,
+    "seen": 1798203514.5438378,
+    "ast_hash": "0f1246796ff5c10f905a6b7d24ca459e",
     "semantic_hash": ""
   },
   "lib/ui/profile_avatar.dart": {
@@ -1476,9 +1476,9 @@
     "semantic_hash": ""
   },
   "lib/ui/sorted_grades_widget.dart": {
-    "mtime": 1798141384.9481301,
-    "seen": 1798142738.2862387,
-    "ast_hash": "5478ab2bf4dc545eb239b93c64900d8b",
+    "mtime": 1798203506.7762873,
+    "seen": 1798203514.5438828,
+    "ast_hash": "89d63407a12adcd33c886f959f8529dc",
     "semantic_hash": ""
   },
   "lib/ui/splash.dart": {

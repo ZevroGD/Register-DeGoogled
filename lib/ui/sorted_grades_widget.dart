@@ -23,6 +23,7 @@ import 'package:dr/data.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/ui/animated_linear_progress_indicator.dart';
 import 'package:dr/ui/favorite_subject_filter.dart';
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/grade_colors.dart';
 import 'package:dr/util.dart';
 import 'package:flutter/material.dart';
@@ -184,17 +185,17 @@ class _SortedGradesWidgetState extends State<SortedGradesWidget> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           ),
         Column(children: [
-          SwitchListTile.adaptive(
+          GlassSwitchTile(
             title: Text(context.t('grades.sortByType')),
             onChanged: widget.sortByTypeCallback,
             value: widget.vm.sortByType,
           ),
-          SwitchListTile.adaptive(
+          GlassSwitchTile(
             title: Text(context.t('grades.showDeleted')),
             onChanged: widget.showCancelledCallback,
             value: widget.vm.showCancelled!,
           ),
-          SwitchListTile.adaptive(
+          GlassSwitchTile(
             title: Text(context.t('grades.colorGrades')),
             onChanged: widget.colorGradesCallback,
             value: widget.vm.colorGrades,

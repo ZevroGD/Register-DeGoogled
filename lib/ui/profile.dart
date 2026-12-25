@@ -24,6 +24,7 @@ import 'package:dr/biometric_app_lock.dart';
 import 'package:dr/container/settings_page.dart';
 import 'package:dr/i18n/app_localizations.dart';
 import 'package:dr/profile_picture.dart';
+import 'package:dr/ui/glass_switch.dart';
 import 'package:dr/ui/no_internet.dart';
 import 'package:dr/ui/profile_new.dart';
 import 'package:dr/ui/user_profile.dart';
@@ -334,7 +335,7 @@ class _ProfileState extends State<Profile> {
                     ),
                   ),
                 ),
-                SwitchListTile.adaptive(
+                GlassSwitchTile(
                   title: Text(context.t('profile.notificationEmails')),
                   value: profileState.sendNotificationEmails ?? false,
                   onChanged: widget.noInternet
@@ -355,7 +356,7 @@ class _ProfileState extends State<Profile> {
                   enabled: !widget.noInternet,
                 ),
                 const Divider(),
-                SwitchListTile.adaptive(
+                GlassSwitchTile(
                   title: Text(context.t('profile.biometricLock')),
                   subtitle: Text(_biometricSubtitle),
                   value: widget.biometricAppLockEnabled,
