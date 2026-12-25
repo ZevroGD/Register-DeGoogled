@@ -9,6 +9,7 @@ import 'package:dr/container/grades_page_container.dart';
 import 'package:dr/data.dart';
 import 'package:dr/main.dart' show scaffoldKey;
 import 'package:dr/middleware/middleware.dart';
+import 'package:dr/theme_controller.dart';
 import 'package:dr/ui/course_materials_page.dart';
 import 'package:dr/ui/dashboard_app_header.dart';
 import 'package:dr/ui/notepad_mark.dart';
@@ -193,6 +194,11 @@ void main() {
   // (the menu on a phone, nothing beside the sidebar) and the title in the
   // same place.
   group('Legacy', () {
+    // With the extra animations the title of some pages starts in the list, so
+    // the bars are compared without them. See large_title_test.dart.
+    setUp(() => themeController.setExtraAnimations(false));
+    tearDown(() => themeController.setExtraAnimations(true));
+
     final legacyPages = <String, (Widget, Pages)?>{
       'grades': (const GradesPageContainer(), Pages.grades),
       'absences': (const AbsencesPageContainer(), Pages.absences),

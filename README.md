@@ -30,6 +30,8 @@ Alle Fächer sind mit deinen echten Noten schon geladen, zum Herumprobieren: Not
 - **Keine Google-Dienste:** kein Firebase, keine Statistik, keine Absturzberichte. Die App läuft auch ohne Google Play.
 - **Nur dein Schulserver:** die App spricht ausschließlich mit dem Server deiner Schule. Ankündigungen und Umfragen vom Server des Originalprojekts sind abgeschaltet.
 - **Liquid Glass:** Popups aus Glas, das den Hintergrund bricht, wo das Handy es unterstützt. In den Einstellungen abschaltbar.
+- **Glas-Schalter** (mit Liquid Glass): gleiten federnd, folgen dem Finger und werden beim Ziehen zur Linse.
+- **Zusätzliche Animationen:** kurze Vibration beim Umschalten, abgerundete Markierungen und große Titel bei Noten und Einstellungen (Legacy-Design). Mit einem Schalter abschaltbar.
 - **Übersichtliche Einstellungen** (Legacy-Design): Kategorien statt einer langen Liste, die Suche klappt über die Lupe auf.
 - **Schnellerer Start:** eine kurze Überblendung statt der langen Startanimation.
 - **Benachrichtigungen oben im Dashboard** (Legacy-Design), mit sanfter Animation beim Gelesen-Markieren.
@@ -42,5 +44,12 @@ Alle Fächer sind mit deinen echten Noten schon geladen, zum Herumprobieren: Not
 ## Projekt
 
 Unabhängiger Fork von [Tobias Bucci](https://github.com/Tobias-Bucci/digitales_register), der auf dem [Original von miDeb](https://github.com/miDeb/digitales_register) beruht. Nur Android, nur APK über [GitHub Releases](https://github.com/ZevroGD/Register-DeGoogled/releases). Fehler oder Ideen: [Issues](https://github.com/ZevroGD/Register-DeGoogled/issues). Datenschutz: [PRIVACY.md](PRIVACY.md). Technik: [Android-Build](docs/ANDROID_BUILD.md).
+
+### Build-Zeiten
+
+| | Vorher | Jetzt |
+| --- | --- | --- |
+| Prüfungen nach einem Push | ~10 min | 5,5 min |
+| Vom Push zum fertigen Release | ~20 min oder mehr | 12,5 min |
 
 Lizenz: [GNU General Public License v3.0](LICENSE.txt).
