@@ -31,8 +31,10 @@ vec3 behind(vec2 pos) {
 
 // Distance to the edge of the rounded rectangle, negative inside.
 float edge(vec2 p, vec2 extent) {
-  vec2 q = abs(p) - extent + uRadius;
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
+  // A radius larger than the glass makes a pill.
+  float radius = min(uRadius, min(extent.x, extent.y));
+  vec2 q = abs(p) - extent + radius;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
 }
 
 void main() {

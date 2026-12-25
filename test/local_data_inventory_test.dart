@@ -591,6 +591,7 @@ void main() {
         'seasonalDecorationsPreferenceKey',
         'liquidGlassPreferenceKey',
         'extraAnimationsPreferenceKey',
+        'fullGlassPreferenceKey',
         'accentPreferenceKey',
         'platformOverridePreferenceKey',
         '_followDeviceThemePreferenceKey',

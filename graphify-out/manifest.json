@@ -870,9 +870,9 @@
     "semantic_hash": ""
   },
   "lib/theme_controller.dart": {
-    "mtime": 1798205367.6132786,
-    "seen": 1798205375.1232476,
-    "ast_hash": "dd3a2bf460db83569e2860593597d0c8",
+    "mtime": 1798205469.6600766,
+    "seen": 1798205476.099752,
+    "ast_hash": "c0c090479fba1388ad9d364620bd9766",
     "semantic_hash": ""
   },
   "lib/tutorial/design_choice.dart": {
@@ -1464,9 +1464,9 @@
     "semantic_hash": ""
   },
   "lib/ui/settings_page_widget.dart": {
-    "mtime": 1798195947.8007216,
-    "seen": 1798195953.903703,
-    "ast_hash": "899d66894c1ae257b5fd6869fff383b2",
+    "mtime": 1798205469.356508,
+    "seen": 1798205476.0998583,
+    "ast_hash": "149a5997f573bb1b9611c43c750f0b55",
     "semantic_hash": ""
   },
   "lib/ui/sidebar.dart": {
@@ -1962,9 +1962,9 @@
     "semantic_hash": ""
   },
   "test/local_data_inventory_test.dart": {
-    "mtime": 1798196574.6918807,
-    "seen": 1798196578.7280202,
-    "ast_hash": "aaed4d81f2317a8378f5843846001b87",
+    "mtime": 1798205469.3567061,
+    "seen": 1798205476.0999506,
+    "ast_hash": "8ba74706f8be3e5d7510565b26b643a7",
     "semantic_hash": ""
   },
   "test/local_reminder_assessments_test.dart": {
@@ -3486,9 +3486,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798196574.6926782,
-    "seen": 1798196578.7282364,
-    "ast_hash": "58f898245cbc237c16ffae4cc8d8d406",
+    "mtime": 1798205469.3602579,
+    "seen": 1798205476.1001353,
+    "ast_hash": "ac648c7128067666d83af73ed51dad45",
     "semantic_hash": ""
   },
   "RELEASE_CHECKLIST.md": {

@@ -1197,6 +1197,8 @@
   "settings.search.empty": "Keine Einstellungen gefunden",
   "settings.glass.title": "Liquid Glass",
   "settings.glass.subtitle": "Popups aus Glas, wo das Handy es kann",
+  "settings.fullGlass.title": "Volles Liquid Glass",
+  "settings.fullGlass.subtitle": "Echtes Glas auch auf Knöpfen, für schnellere Handys",
   "settings.animations.title": "Zusätzliche Animationen",
   "settings.animations.subtitle": "Vibration, runde Markierungen und große Titel",
   "settings.allCategories": "Alle Einstellungen",
