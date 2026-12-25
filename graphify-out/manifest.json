@@ -870,9 +870,9 @@
     "semantic_hash": ""
   },
   "lib/theme_controller.dart": {
-    "mtime": 1798205469.6600766,
-    "seen": 1798205476.099752,
-    "ast_hash": "c0c090479fba1388ad9d364620bd9766",
+    "mtime": 1798214244.7407367,
+    "seen": 1798214251.3105323,
+    "ast_hash": "24dedff979f945f810be46c803418c87",
     "semantic_hash": ""
   },
   "lib/tutorial/design_choice.dart": {
@@ -1464,9 +1464,9 @@
     "semantic_hash": ""
   },
   "lib/ui/settings_page_widget.dart": {
-    "mtime": 1798205469.356508,
-    "seen": 1798205476.0998583,
-    "ast_hash": "149a5997f573bb1b9611c43c750f0b55",
+    "mtime": 1798214244.6767366,
+    "seen": 1798214251.3107848,
+    "ast_hash": "899d66894c1ae257b5fd6869fff383b2",
     "semantic_hash": ""
   },
   "lib/ui/sidebar.dart": {
@@ -1962,9 +1962,9 @@
     "semantic_hash": ""
   },
   "test/local_data_inventory_test.dart": {
-    "mtime": 1798205469.3567061,
-    "seen": 1798205476.0999506,
-    "ast_hash": "8ba74706f8be3e5d7510565b26b643a7",
+    "mtime": 1798214244.6767366,
+    "seen": 1798214251.3110838,
+    "ast_hash": "aaed4d81f2317a8378f5843846001b87",
     "semantic_hash": ""
   },
   "test/local_reminder_assessments_test.dart": {
@@ -2586,8 +2586,8 @@
     "semantic_hash": ""
   },
   "test/ui/dashboard/new_design_test.dart": {
-    "mtime": 1798141385.092318,
-    "seen": 1798142738.286442,
+    "mtime": 1798214244.6407366,
+    "seen": 1798214251.3113067,
     "ast_hash": "d023483deb5b9b950134f45b6ca7a86d",
     "semantic_hash": ""
   },
@@ -2647,7 +2647,7 @@
   },
   "test/ui/grades/grades_new_design_test.dart": {
     "mtime": 1798204110.749037,
-    "seen": 1798205375.123597,
+    "seen": 1798214251.3113286,
     "ast_hash": "8b51d717650334683ec5084d0f671594",
     "semantic_hash": ""
   },
@@ -3282,9 +3282,9 @@
     "semantic_hash": ""
   },
   "pubspec.yaml": {
-    "mtime": 1798205367.6165009,
-    "seen": 1798205375.1234112,
-    "ast_hash": "7bc6a3828779f6fb1421783a7cdfa1d6",
+    "mtime": 1798214244.7527366,
+    "seen": 1798214251.310833,
+    "ast_hash": "d1991242d5e0f2e8fe736855ac9aea57",
     "semantic_hash": ""
   },
   "tool/build_ios_release.sh": {
@@ -3486,9 +3486,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798205469.3602579,
-    "seen": 1798205476.1001353,
-    "ast_hash": "ac648c7128067666d83af73ed51dad45",
+    "mtime": 1798214244.646942,
+    "seen": 1798214251.3114724,
+    "ast_hash": "58f898245cbc237c16ffae4cc8d8d406",
     "semantic_hash": ""
   },
   "RELEASE_CHECKLIST.md": {

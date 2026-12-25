@@ -1197,8 +1197,6 @@
   "settings.search.empty": "No settings found",
   "settings.glass.title": "Liquid glass",
   "settings.glass.subtitle": "Glass popups, where the phone supports it",
-  "settings.fullGlass.title": "Full liquid glass",
-  "settings.fullGlass.subtitle": "Real glass on buttons too, for faster phones",
   "settings.animations.title": "Extra animations",
   "settings.animations.subtitle": "Haptics, rounded highlights and large titles",
   "settings.allCategories": "All settings",

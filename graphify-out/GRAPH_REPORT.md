@@ -1,17 +1,17 @@
 # Graph Report - r  (2026-12-25)
 
 ## Corpus Check
-- 689 files · ~572,928 words
+- 689 files · ~572,716 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .hive 2, .frag 1)
 
 ## Summary
-- 13608 nodes · 22142 edges · 437 communities (349 shown, 88 thin omitted)
+- 13604 nodes · 22135 edges · 434 communities (354 shown, 80 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e3fe5c60`
+- Built from commit: `f90609f3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -82,9 +82,9 @@
 - festive_burst.dart
 - profile_new.dart
 - settings_actions.dart
-- homework_summary_new_design_test.dart
+- return
 - dashboard_event_banner.dart
-- dart:convert
+- homework_summary_new_design_test.dart
 - seasonal_overlay.dart
 - app_selectors.dart
 - reducer/calendar.dart
@@ -132,7 +132,7 @@
 - session_boundary_test.dart
 - absence.dart
 - glass_switch.dart
-- course_materials_server_test.dart
+- course_materials_new_design_test.dart
 - animated_number.dart
 - teachino_api.dart
 - export_page_new.dart
@@ -177,11 +177,11 @@
 - dashboard_notifications.dart
 - settings_page_new.dart
 - course_materials_page_new.dart
-- String?
+- study_data_isolation_test.dart
 - school_config_parser.dart
 - server_poll_page_test.dart
 - account_downloads_test.dart
-- return
+- small_pages_new_design_test.dart
 - save_recovery_test.dart
 - export_new_design_test.dart
 - ui/certificate.dart
@@ -208,8 +208,8 @@
 - future_absence_dialog_test.dart
 - school_notification_icon_test.dart
 - persistence.dart
-- package:flutter/material.dart
-- MainActivity
+- package:flutter_built_redux/flutter_built_redux.dart
+- study_data_legacy_actions_test.dart
 - login_page.dart
 - dashboard_events_container.dart
 - theme_controller.dart
@@ -218,7 +218,7 @@
 - large_title.dart
 - teachino_parsing_test.dart
 - page_payload_cache.dart
-- reducer/login.dart
+- reducer.dart
 - fixed_links_test.dart
 - export_test.dart
 - announcement_poll_test.dart
@@ -228,7 +228,7 @@
 - profile_picture.dart
 - server_notification_config.dart
 - profile_new_design_test.dart
-- grades_semester_membership_test.dart
+- Map
 - bool get
 - DateTime
 - local_data_inventory.dart
@@ -239,7 +239,7 @@
 - messages_actions.dart
 - school_notification_debug_page.dart
 - server_poll_page.dart
-- DashboardCardLayout
+- chart_zero_width_scale_test.dart
 - homework_filter_container.dart
 - VoidCallback
 - demo_entry.dart
@@ -274,9 +274,7 @@
 - GradeDetail
 - Win32Window
 - export_container.dart
-- export_review_test.dart
 - project_links.dart
-- package:dr/config.dart
 - grades_settings_page.dart
 - launch_animation_test.dart
 - middleware/notifications.dart
@@ -291,7 +289,7 @@
 - pass.dart
 - dashboard_header.dart
 - PlanningEntry
-- package:dr/utc_date_time.dart
+- package:dr/data.dart
 - biometric_app_lock_overlay.dart
 - dart:async
 - calendar_sync_page.dart
@@ -302,18 +300,17 @@
 - export_csv.dart
 - favorite_subjects_page.dart
 - grades_format.dart
-- _RenderFitOrGrow
 - Personal school notifications — Issue #82
 - grade_parse_test.dart
 - package:dr/protocol_address.dart
 - Root-cause groups
 - FlutterWindow
 - study_data_migration_test.dart
-- DashboardCardEditor
 - reminder_link.dart
 - package:dr/ui/committed_deleteable.dart
 - extras_page_new_design_test.dart
 - server_notification_links.dart
+- MainActivity.kt
 - _AccountList
 - _ReminderDayDialog
 - school_api_endpoints.dart
@@ -325,26 +322,26 @@
 - ClassRegisterPage
 - calendar_date.dart
 - package:dr/external_links.dart
-- _ReminderLinkField
 - FakeNavigationDelegate
 - large_title_test.dart
 - _BarItem
 - grade_category.dart
 - school_notification_settings.dart
 - MainFlutterWindow.swift
-- FakeWebViewController
 - wrapper_retire_test.dart
 - _FakeCookieManager
-- _FakeWebViewWidget
+- _GradeTypeGroup
 - 1. Long version
 - with
 - legal_links.dart
 - study_data_migration.dart
 - AppLocalizations
+- dashboard_customize_dialog.dart
 - controlled_text_builder.dart
 - local_data.dart
 - app_language_controller.dart
-- message_plain_links_test.dart
+- package:dr/external_links.dart
+- package:dr/reminders/reminder_link.dart
 - two_factor_dialog.dart
 - Package Dependencies
 - CalendarSyncService
@@ -361,6 +358,7 @@
 - calendar_load_log_test.dart
 - file_open_portal.cc
 - Linux Runner
+- server_poll_page.dart
 - Android Widget Collection Views
 - Built-in Kotlin migration — 2026-10-13
 - Launch Asset Generator
@@ -429,8 +427,8 @@
 6. `_` - 42 edges
 7. `_` - 38 edges
 8. `Win32Window` - 26 edges
-9. `Wrapper` - 21 edges
-10. `UtcDateTime` - 21 edges
+9. `UtcDateTime` - 21 edges
+10. `Wrapper` - 21 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Plattformen` --references--> `MainActivity`  [INFERRED]
@@ -447,7 +445,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (437 total, 88 thin omitted)
+## Communities (434 total, 80 thin omitted)
 
 ### Community 0 - "middleware.dart"
 Cohesion: 0.02
@@ -459,11 +457,11 @@ Nodes (162): _, absences, absencesFor, archived, archiveMessageEnabled, archivin
 
 ### Community 2 - "Settings Page Logic"
 Cohesion: 0.02
-Nodes (121): _buildAccountSection, _buildAppearanceSection, _buildCalendarSection, _buildDashboardSection, _buildDemoDateSection, _buildDemoSection, _buildPrivacySection, _buildTutorialSection (+113 more)
+Nodes (120): _buildAccountSection, _buildAppearanceSection, _buildCalendarSection, _buildDashboardSection, _buildDemoDateSection, _buildDemoSection, _buildPrivacySection, _buildTutorialSection (+112 more)
 
 ### Community 3 - "Auth Layout & Tokens"
 Cohesion: 0.01
-Nodes (155): AuthTokens, _afterBuild, allowBack, _AnimatedGap, animateTo, animation, apply, AuthAppIcon (+147 more)
+Nodes (159): AuthTokens, _afterBuild, allowBack, _AnimatedGap, animateTo, animation, apply, AuthAppIcon (+151 more)
 
 ### Community 4 - "Demo Data Backend"
 Cohesion: 0.01
@@ -474,8 +472,8 @@ Cohesion: 0.01
 Nodes (127): absences, address, all, allDays, _allSubjectsCache, _allTeachersCache, amoledMode, askWhenDelete (+119 more)
 
 ### Community 6 - "shell_routing_test.dart"
-Cohesion: 0.07
-Nodes (26): FloatingNavigationBar, main, _back, _current, _finish, _highlighted, _inShell, main (+18 more)
+Cohesion: 0.06
+Nodes (27): build, ChangeEmailContainer, main, _back, _current, _finish, _highlighted, _inShell (+19 more)
 
 ### Community 7 - "School Notification Service"
 Cohesion: 0.02
@@ -483,7 +481,7 @@ Nodes (129): account, accountKey, activate, _activate, _activation, active, acti
 
 ### Community 8 - "Login & Accounts UI"
 Cohesion: 0.02
-Nodes (105): _AccountRow, accounts, _addressVisible, _appear, build, _buildRow, _canSubmit, ChangePassCallback (+97 more)
+Nodes (107): _AccountList, _AccountListState, _AccountRow, accounts, _addressVisible, _appear, build, _buildRow (+99 more)
 
 ### Community 9 - "days.dart"
 Cohesion: 0.03
@@ -495,7 +493,7 @@ Nodes (28): GlassHeaderShell, back, below, bodyTop, buttons, endInset, first, _H
 
 ### Community 11 - "exam_calendar_page.dart"
 Cohesion: 0.03
-Nodes (105): accent, _cardShape, child, confirm, confirmLabel, detail, _done, _durationDays (+97 more)
+Nodes (111): accent, _cardShape, child, confirm, confirmLabel, detail, _done, _durationDays (+103 more)
 
 ### Community 12 - "Design Tokens (Glass)"
 Cohesion: 0.02
@@ -503,11 +501,11 @@ Nodes (93): _, activeTint, aroundGradient, blur, blurAllowed, blurPaused, border
 
 ### Community 13 - "package:built_redux/built_redux.dart"
 Cohesion: 0.03
-Nodes (51): absences, absencesReducerBuilder, _applyLoaded, futureAbsences, _loaded, _parseAbsence, _parseAbsences, parsed (+43 more)
+Nodes (70): build, NewGradesPageContainer, NewGradesViewModel, certificateReducerBuilder, _loaded, _networkProtocol, networkProtocolReducerBuilder, _group (+62 more)
 
 ### Community 14 - "center_new_design_test.dart"
-Cohesion: 0.03
-Nodes (72): build, focusAppId, focusSchoolId, NotificationPageContainer, _SchoolFeedState, Notification, found, nested (+64 more)
+Cohesion: 0.02
+Nodes (77): build, focusAppId, focusSchoolId, NotificationPageContainer, _SchoolFeedState, Notification, NotificationFilter, _app (+69 more)
 
 ### Community 15 - "Design Token Palette"
 Cohesion: 0.02
@@ -518,12 +516,12 @@ Cohesion: 0.02
 Nodes (86): _applySnapshot, build, _buildBody, _ChipData, classComment, className, _ClassRegisterContent, _ClassRegisterError (+78 more)
 
 ### Community 17 - "State"
-Cohesion: 0.03
-Nodes (92): LifecycleObserver, ServerNotificationService, AppThemeController, DesignChoiceScreen, _DesignChoiceScreenState, offerDesignChoice, _AbsenceJustificationDialog, _AbsenceJustificationDialogState (+84 more)
+Cohesion: 0.05
+Nodes (68): DashboardAbsencesCard, _DashboardAbsencesCardState, DesignChoiceScreen, _DesignChoiceScreenState, _AbsenceJustificationDialog, _AbsenceJustificationDialogState, AbsencesPageNew, _AbsencesPageNewState (+60 more)
 
 ### Community 18 - "package:flutter_test/flutter_test.dart"
-Cohesion: 0.03
-Nodes (53): DatabaseKeyring, _PluginKeyring, main, main, main, _plugin, _attribute, main (+45 more)
+Cohesion: 0.04
+Nodes (35): main, main, _plugin, _attribute, main, match, _res, _strings (+27 more)
 
 ### Community 19 - "StatelessWidget"
 Cohesion: 0.03
@@ -546,12 +544,12 @@ Cohesion: 0.02
 Nodes (92): a, aList, b, backgroundColor, bList, build, c, calculateEaster (+84 more)
 
 ### Community 24 - "Launch Splash Tokens"
-Cohesion: 0.03
-Nodes (70): androidSplashIcon, androidSplashMask, at, background, breatheEnd, canvas, checkCorner, checkFirstLength (+62 more)
+Cohesion: 0.02
+Nodes (72): androidSplashIcon, androidSplashMask, at, background, breatheEnd, canvas, checkCorner, checkFirstLength (+64 more)
 
 ### Community 25 - "new_design_test.dart"
-Cohesion: 0.03
-Nodes (64): appNavigation, AppNavigationContainer, build, _build, current, _open, rail, FloatingGlass (+56 more)
+Cohesion: 0.02
+Nodes (73): appNavigation, AppNavigationContainer, build, _build, current, _open, rail, build (+65 more)
 
 ### Community 26 - "Calendar Sync Service"
 Cohesion: 0.03
@@ -563,7 +561,7 @@ Nodes (66): GradeGroupSubmission, attachments, buildAttachment, buildCalendarDay
 
 ### Community 28 - "Server Notification Center"
 Cohesion: 0.03
-Nodes (73): _clearSelection, colorGrades, confirmed, confirmServerNotificationDismissal, createState, action, body, build (+65 more)
+Nodes (79): _NewAppDetail, _NewCenter, _clearSelection, colorGrades, confirmed, confirmServerNotificationDismissal, createState, action (+71 more)
 
 ### Community 29 - "middleware/calendar.dart"
 Cohesion: 0.06
@@ -571,7 +569,7 @@ Nodes (32): _calendarMiddleware, _calendarWeekRequests, _clearSelection, _curren
 
 ### Community 30 - "grades_new_design_test.dart"
 Cohesion: 0.03
-Nodes (55): CourseMaterialOpenResult, GradeEntryRow, main, nicks, _today, amoled, _coursePayload, _courses (+47 more)
+Nodes (54): GradeEntryRow, main, nicks, _today, amoled, fromExtras, _key, languageCode (+46 more)
 
 ### Community 31 - "Certificate Page"
 Cohesion: 0.03
@@ -594,8 +592,8 @@ Cohesion: 0.03
 Nodes (61): _AbsencesBadge, _availableFavorites, build, _cancelled, child, colorGrades, competenceStarsScale, count (+53 more)
 
 ### Community 36 - "package:flutter/services.dart"
-Cohesion: 0.03
-Nodes (46): BiometricAppLockSetupException, bundledFontLicenses, registerBundledFontLicenses, calls, channel, controller, main, messenger (+38 more)
+Cohesion: 0.05
+Nodes (32): bundledFontLicenses, registerBundledFontLicenses, base, client, directory, entry, isRetired, logs (+24 more)
 
 ### Community 37 - "Absence Group Container"
 Cohesion: 0.04
@@ -603,7 +601,7 @@ Nodes (44): absence, _AbsenceCard, AbsenceEntry, _addFutureAbsence, _body, build
 
 ### Community 38 - "storage_read_failure_test.dart"
 Cohesion: 0.03
-Nodes (63): AppState, SettingsState, build, RequestPassResetContainer, actions, build, createState, dispose (+55 more)
+Nodes (61): AppState, SettingsState, adopt, dropLegacyStudyData, globalSettingsPreferenceKey, legacyStudyData, load, _readStored (+53 more)
 
 ### Community 39 - "server_notification_center_new.dart"
 Cohesion: 0.04
@@ -614,8 +612,8 @@ Cohesion: 0.03
 Nodes (61): applyLocalReminderAssessmentSuggestion, baseHours, cached, calendarDaysForWeekWithLocalReminderAssessments, calendarDayWithLocalReminderAssessments, command, date, dates (+53 more)
 
 ### Community 41 - "package:dr/i18n/app_localizations.dart"
-Cohesion: 0.04
-Nodes (49): SubjectTheme, build, _CreditsHeader, CreditsPage, _CreditsThanks, glass, _thanksMaxWidth, build (+41 more)
+Cohesion: 0.03
+Nodes (56): SubjectTheme, build, _CreditsHeader, CreditsPage, _CreditsThanks, glass, _thanksMaxWidth, build (+48 more)
 
 ### Community 42 - "app_palette.dart"
 Cohesion: 0.03
@@ -646,8 +644,8 @@ Cohesion: 0.03
 Nodes (55): accountName, _actions, _activate, AppDestination, appNavigationBarExtent, appNavigationBarHeight, AppNavigationRail, appNavigationRailExtent (+47 more)
 
 ### Community 49 - "main.dart"
-Cohesion: 0.03
-Nodes (56): actions, amoledMode, biometricAppLockEnabled, build, context, didChangeAppLifecycleState, extraWaitMs, _foreground (+48 more)
+Cohesion: 0.04
+Nodes (50): actions, amoledMode, biometricAppLockEnabled, build, context, didChangeAppLifecycleState, extraWaitMs, _foreground (+42 more)
 
 ### Community 50 - "calendar_card.dart"
 Cohesion: 0.06
@@ -659,7 +657,7 @@ Nodes (56): all, body, buildSchoolNotificationText, changes, count, day, days, d
 
 ### Community 52 - "reminder_settings.dart"
 Cohesion: 0.04
-Nodes (52): _addAssessmentDay, _anyEnabled, assessmentDays, _assessmentKinds, assessmentMinuteOfDay, assessmentsEnabled, build, _checkPermission (+44 more)
+Nodes (58): _addAssessmentDay, _anyEnabled, assessmentDays, _assessmentKinds, assessmentMinuteOfDay, assessmentsEnabled, build, _checkPermission (+50 more)
 
 ### Community 53 - "middleware/settings.dart"
 Cohesion: 0.03
@@ -679,7 +677,7 @@ Nodes (57): _allSubjectsAverage, _amoledMode, _askWhenDeleteReminder, _assessmen
 
 ### Community 57 - "sorted_grades_widget.dart"
 Cohesion: 0.04
-Nodes (48): _AbsencesBadge, build, cancelled, _cancelledStyle, closed, colorGrades, colorGradesCallback, competence (+40 more)
+Nodes (52): _AbsencesBadge, build, cancelled, _cancelledStyle, closed, colorGrades, colorGradesCallback, competence (+44 more)
 
 ### Community 58 - "ui/messages.dart"
 Cohesion: 0.04
@@ -687,7 +685,7 @@ Nodes (53): addRun, body, build, _buildMessageList, _buildNew, cached, _CachedMe
 
 ### Community 59 - "app_launch_animation.dart"
 Cohesion: 0.04
-Nodes (48): _advance, AppLaunchAnimation, _AppLaunchAnimationState, AppLaunchGate, appLaunchInProgress, build, _buildOverlay, checkEmphasis (+40 more)
+Nodes (49): _advance, AppLaunchAnimation, _AppLaunchAnimationState, AppLaunchGate, appLaunchInProgress, build, _buildOverlay, checkEmphasis (+41 more)
 
 ### Community 60 - "messages_new.dart"
 Cohesion: 0.04
@@ -703,7 +701,7 @@ Nodes (25): CalendarLoadedPayload, completedSchoolYear, config, data, enabled, f
 
 ### Community 63 - "festive_burst.dart"
 Cohesion: 0.06
-Nodes (32): a, b, _bat, beforeEaster, build, c, child, _colors (+24 more)
+Nodes (30): a, b, _bat, beforeEaster, build, c, child, _colors (+22 more)
 
 ### Community 64 - "profile_new.dart"
 Cohesion: 0.04
@@ -713,17 +711,17 @@ Nodes (44): baseUrl, biometricAppLockEnabled, biometricSubtitle, border, build, 
 Cohesion: 0.04
 Nodes (52): amoledMode, askWhenDeleteReminder, assessmentReminderDays, assessmentReminderMinuteOfDay, assessmentRemindersEnabled, biometricAppLockEnabled, calendarColorBackground, calendarSyncCalendarId (+44 more)
 
-### Community 66 - "homework_summary_new_design_test.dart"
+### Community 66 - "return"
 Cohesion: 0.02
-Nodes (99): _active, _checkingOffer, _chooseDesign, _designAskedThisRun, designChoiceKey, designChoicePending, _legacyPrefix, maybeOffer (+91 more)
+Nodes (76): normalized, _normalizeSchoolUrl, null, schoolNameForUrl, schools, main, _offer, offering (+68 more)
 
 ### Community 67 - "dashboard_event_banner.dart"
 Cohesion: 0.04
 Nodes (47): abbreviation, after, animation, average, bandGradient, _bandHalf, before, build (+39 more)
 
-### Community 68 - "dart:convert"
-Cohesion: 0.05
-Nodes (27): adopt, dropLegacyStudyData, globalSettingsPreferenceKey, legacyStudyData, load, _readStored, save, SettingsPersistenceService (+19 more)
+### Community 68 - "homework_summary_new_design_test.dart"
+Cohesion: 0.04
+Nodes (41): build, ExtrasPageContainer, showTeachinoPage, amoled, border, _finish, _html, main (+33 more)
 
 ### Community 69 - "seasonal_overlay.dart"
 Cohesion: 0.06
@@ -731,19 +729,19 @@ Nodes (29): _animationsOff, blurred, build, child, color, _controller, createSta
 
 ### Community 70 - "app_selectors.dart"
 Cohesion: 0.04
-Nodes (50): AbsenceMonthlyHistoryValue, absenceStatistics, _AbsenceStatsSelector, AbsenceStatsViewModel, allSubjectsAverage, _AllSubjectsAverageSelector, any, AppSelectors (+42 more)
+Nodes (48): AbsenceMonthlyHistoryValue, absenceStatistics, _AbsenceStatsSelector, AbsenceStatsViewModel, allSubjectsAverage, _AllSubjectsAverageSelector, any, AppSelectors (+40 more)
 
 ### Community 71 - "reducer/calendar.dart"
-Cohesion: 0.03
-Nodes (69): CalendarHour, HomeworkExam, LessonContent, LessonContentSubmission, Teacher, TimeSpan, countsTowardAverage, denominator (+61 more)
+Cohesion: 0.04
+Nodes (49): calendarDayEntries, calendarReducerBuilder, classPart, collect, completedSchoolYear, configuredPrimaryTeachers, _configuredPrimaryTeachersForSubject, _currentMonday (+41 more)
 
 ### Community 72 - "liquid_glass.dart"
 Cohesion: 0.06
-Nodes (26): _FitOrGrow, alwaysNeedsCompositing, attach, build, child, createRenderObject, createState, detach (+18 more)
+Nodes (28): _FitOrGrow, _RenderFitOrGrow, alwaysNeedsCompositing, attach, build, child, createRenderObject, createState (+20 more)
 
 ### Community 73 - "grades_actions.dart"
-Cohesion: 0.08
-Nodes (18): cancelledDescriptionLoaded, data, detailsLoaded, grade, GradeCancelledDescriptionLoadedPayload, implements, load, loadCancelledDescription (+10 more)
+Cohesion: 0.11
+Nodes (15): _active, _checkingOffer, _chooseDesign, _designAskedThisRun, designChoiceKey, designChoicePending, _legacyPrefix, maybeOffer (+7 more)
 
 ### Community 74 - "downloads.dart"
 Cohesion: 0.06
@@ -751,7 +749,7 @@ Nodes (35): _accountDownloadFolder, askShouldOverwriteFile, _attachmentDownloadD
 
 ### Community 75 - "school_notification_service_test.dart"
 Cohesion: 0.03
-Nodes (55): AppLocalizationsContext, SchoolNotificationService, _Native, _FakeContext, channel, handle, items, _Keychain (+47 more)
+Nodes (53): AppLocalizationsContext, SchoolNotificationService, _FakeContext, channel, handle, items, _Keychain, main (+45 more)
 
 ### Community 76 - "middleware/login.dart"
 Cohesion: 0.04
@@ -759,19 +757,19 @@ Nodes (54): _addAccount, args, bestEffort, _changePass, _deleteLocalAccountData,
 
 ### Community 77 - "glass_dialog.dart"
 Cohesion: 0.07
-Nodes (21): actions, barrierDismissible, build, buildTransitions, child, clipBehavior, constraints, content (+13 more)
+Nodes (22): actions, barrierDismissible, build, buildTransitions, child, clipBehavior, constraints, content (+14 more)
 
 ### Community 78 - "server_notification_api.dart"
-Cohesion: 0.04
-Nodes (45): baseUri, _client, etag, fetch, _get, _http, kind, maxBodyBytes (+37 more)
+Cohesion: 0.05
+Nodes (43): baseUri, _client, etag, fetch, _get, _http, kind, maxBodyBytes (+35 more)
 
 ### Community 79 - "package:dr/middleware/middleware.dart"
-Cohesion: 0.02
-Nodes (84): build, ExtrasPageContainer, showTeachinoPage, HomePageContentViewModel, account, build, DrawerCallback, HomePageContent (+76 more)
+Cohesion: 0.06
+Nodes (27): main, _scaffold, main, _noopDrawerCallback, _noopSelectAccount, _noopVoidCallback, _Calls, _expectReadable (+19 more)
 
 ### Community 80 - "grades_overview.dart"
-Cohesion: 0.04
-Nodes (41): Semester, asOf, _averagesBySubject, change, compareGradeSemesters, current, currentAverage, currentSemester (+33 more)
+Cohesion: 0.06
+Nodes (28): build, forecast, GradesForecastContainer, _GradesForecastRow, _showExplanation, GradeForecast, GlassTile, build (+20 more)
 
 ### Community 81 - "intro_tour.dart"
 Cohesion: 0.05
@@ -783,7 +781,7 @@ Nodes (39): _background, _check, _checkDot, checkEmphasis, checkProgress, _farth
 
 ### Community 83 - "calendar_detail.dart"
 Cohesion: 0.05
-Nodes (38): _animationController, build, _buildNew, CalendarDetail, CalendarDetailPage, _CalendarDetailPageState, _CalendarDetailState, CalendarDetailWrapper (+30 more)
+Nodes (40): _animationController, build, _buildNew, CalendarDetail, CalendarDetailPage, _CalendarDetailPageState, _CalendarDetailState, CalendarDetailWrapper (+32 more)
 
 ### Community 84 - "runtime_cache.dart"
 Cohesion: 0.06
@@ -803,7 +801,7 @@ Nodes (11): _HighlightPainter, EventEdgePainter, _BurstPainter, GlassFocusRingPa
 
 ### Community 88 - "course_materials_page.dart"
 Cohesion: 0.05
-Nodes (39): _applySnapshot, build, _buildBody, course, _CourseCard, _CourseEntryTile, _CourseMaterialsContent, _CourseMaterialsError (+31 more)
+Nodes (43): _applySnapshot, build, _buildBody, course, _CourseCard, _CourseEntryTile, _CourseMaterialsContent, _CourseMaterialsError (+35 more)
 
 ### Community 89 - "dashboard_edit_mode.dart"
 Cohesion: 0.05
@@ -818,8 +816,8 @@ Cohesion: 0.05
 Nodes (41): attentionRevision, body, _bodyMaxChars, _color, colorValue, compareNewestFirst, critical, _cursorMaxChars (+33 more)
 
 ### Community 92 - "test_harness.dart"
-Cohesion: 0.03
-Nodes (70): aOptions, _box, containsKey, _createKeyFile, delete, deleteAll, demo, DesktopSecureStorage (+62 more)
+Cohesion: 0.05
+Nodes (38): aOptions, binding, bootstrapTestEnvironment, buildTestApp, containsKey, count, createStore, delete (+30 more)
 
 ### Community 93 - "export_pdf.dart"
 Cohesion: 0.05
@@ -842,8 +840,8 @@ Cohesion: 0.05
 Nodes (41): AssessmentReminderKind, assessmentReminderTime, at, body, channel, channelName, contains, dailyReminderOccurrences (+33 more)
 
 ### Community 98 - "app_actions.dart"
-Cohesion: 0.05
-Nodes (26): absencesActions, addNetworkProtocolItem, assignLegacyStudyData, calendarActions, certificateActions, dashboardActions, deleteData, discardLegacyStudyData (+18 more)
+Cohesion: 0.04
+Nodes (32): absencesActions, addNetworkProtocolItem, assignLegacyStudyData, calendarActions, certificateActions, dashboardActions, deleteData, discardLegacyStudyData (+24 more)
 
 ### Community 99 - "auth_search_and_fit_test.dart"
 Cohesion: 0.08
@@ -854,8 +852,8 @@ Cohesion: 0.05
 Nodes (36): count, decoded, number, parseCompetenceList, parseCompetenceMap, parseStarCount, parseStarScale, toInt (+28 more)
 
 ### Community 101 - "study_data_legacy_flow_test.dart"
-Cohesion: 0.08
-Nodes (24): baseAddress, demoMode, dispatched, failing, legacy, legacyFile, loginAddress, logout (+16 more)
+Cohesion: 0.07
+Nodes (24): _calendarHeader, _calendarHeaderSurface, _current, _expectOneHeading, _finish, _headerNodes, _headerOf, headers (+16 more)
 
 ### Community 102 - "school_notification_engine.dart"
 Cohesion: 0.05
@@ -866,16 +864,16 @@ Cohesion: 0.05
 Nodes (40): absencesState, AppStatePersistenceService, calendarState, certificateState, clear, dashboardState, debounce, deletedData (+32 more)
 
 ### Community 104 - "Map"
-Cohesion: 0.05
-Nodes (35): normalized, _normalizeSchoolUrl, null, schoolNameForUrl, schools, _cached, _load, obtain (+27 more)
+Cohesion: 0.11
+Nodes (18): _cached, _load, obtain, PollInstallationId, pollInstallationIdKey, PollStorage, pollVotesKey, PollVoteStore (+10 more)
 
 ### Community 105 - "poll_api.dart"
-Cohesion: 0.07
-Nodes (35): alreadyVoted, baseUri, _client, close, fetch, _http, _json, _maxBodyBytes (+27 more)
+Cohesion: 0.04
+Nodes (52): alreadyVoted, baseUri, _client, close, fetch, _http, _json, _maxBodyBytes (+44 more)
 
 ### Community 106 - "support.dart"
-Cohesion: 0.04
-Nodes (54): ServerNotificationFailure, ServerNotificationStorage, SharedPreferencesServerNotificationStorage, appPackageInfo, c, failure, main, server (+46 more)
+Cohesion: 0.03
+Nodes (57): ServerNotificationFailure, ServerNotificationStorage, SharedPreferencesServerNotificationStorage, appPackageInfo, c, failure, main, server (+49 more)
 
 ### Community 107 - "server_notification_repository.dart"
 Cohesion: 0.05
@@ -902,8 +900,8 @@ Cohesion: 0.07
 Nodes (27): averageDifference, build, cents, _change, _changed, createState, _Difference, _edit (+19 more)
 
 ### Community 113 - "session_boundary_test.dart"
-Cohesion: 0.06
-Nodes (38): answer, _AnyPathWrapper, async, baseAddress, config, contentType, count, _delivered (+30 more)
+Cohesion: 0.04
+Nodes (53): account, async, config, demoMode, endedSessions, login, loginAddress, logout (+45 more)
 
 ### Community 114 - "absence.dart"
 Cohesion: 0.05
@@ -913,9 +911,9 @@ Nodes (38): AbsenceGroupContainer, _AbsenceGroupViewModel, AbsencesViewModel, bu
 Cohesion: 0.07
 Nodes (29): build, _change, contentPadding, createState, didUpdateWidget, dispose, _drop, GlassSwitch (+21 more)
 
-### Community 116 - "course_materials_server_test.dart"
-Cohesion: 0.07
-Nodes (24): CourseMaterialsIncompleteException, _art, cachedTitles, calendar, _course, courses, lessons, main (+16 more)
+### Community 116 - "course_materials_new_design_test.dart"
+Cohesion: 0.04
+Nodes (47): CourseMaterialOpenResult, build, currentSelected, drawerInitiallyFullyExpanded, goHome, otherAccounts, passwordSavingEnabled, showClassRegisterPage (+39 more)
 
 ### Community 117 - "animated_number.dart"
 Cohesion: 0.13
@@ -934,8 +932,8 @@ Cohesion: 0.06
 Nodes (33): _active, _attempt, backoff, backoffBase, backoffMax, clampInterval, defaultInterval, _delayAfter (+25 more)
 
 ### Community 121 - "test/school_notification_opt_in_test.dart"
-Cohesion: 0.04
-Nodes (53): allowed, canAsk, clear, create, _data, directory, _Disk, event (+45 more)
+Cohesion: 0.06
+Nodes (31): allowed, canAsk, clear, create, _data, directory, _Disk, event (+23 more)
 
 ### Community 122 - "days_container.dart"
 Cohesion: 0.06
@@ -951,7 +949,7 @@ Nodes (35): AppFeedEntry, appType, colorGrades, combinedNotificationFeed, copyWi
 
 ### Community 125 - "study_data_service.dart"
 Cohesion: 0.06
-Nodes (32): applyTo, attachments, contains, decode, delete, deleteKey, empty, encode (+24 more)
+Nodes (34): applyTo, attachments, contains, decode, delete, deleteKey, empty, encode (+26 more)
 
 ### Community 126 - "export_page.dart"
 Cohesion: 0.06
@@ -982,20 +980,20 @@ Cohesion: 0.06
 Nodes (32): ProfileState, OnSettingChanged, AsyncVoidCallback, baseUrl, biometricAppLockEnabled, _biometricAvailability, _biometricSupported, _biometricToggleInProgress (+24 more)
 
 ### Community 133 - "auth_redesign_test.dart"
-Cohesion: 0.08
-Nodes (15): AuthMessage, capturePreview, ensureVisible, field, layouts, loadPreviewFonts, login, main (+7 more)
+Cohesion: 0.06
+Nodes (23): build, PassResetContainer, AuthMessage, buttonFill, entranceOpacities, field, host, main (+15 more)
 
 ### Community 134 - "local_data_inventory_test.dart"
 Cohesion: 0.03
-Nodes (55): main, main, main, answer, attachments, baseAddress, cacheKeys, demoMode (+47 more)
+Nodes (56): main, main, answer, attachments, baseAddress, cacheKeys, demoMode, downloads (+48 more)
 
 ### Community 135 - "assessment_attachments.dart"
 Cohesion: 0.06
 Nodes (32): _absolutePath, AssessmentAttachment, assessmentAttachmentFolder, assessmentAttachmentsRoot, bytes, _copyToExternalCacheForOpening, create, decodeAssessmentAttachments (+24 more)
 
 ### Community 136 - "parse_test.dart"
-Cohesion: 0.05
-Nodes (37): build, createState, DashboardCustomizeDialog, _DashboardCustomizeDialogState, _failed, initState, items, _save (+29 more)
+Cohesion: 0.07
+Nodes (27): absencesJson, baseStartMinutes, _calendarLoaded, calendarPageOne, calendarPageTwo, _calendarPayloadForDate, enabled, _flushAsyncActions (+19 more)
 
 ### Community 137 - "teachino_page.dart"
 Cohesion: 0.03
@@ -1010,8 +1008,8 @@ Cohesion: 0.06
 Nodes (34): SchoolNotificationOptInOffer, account, accountLabel, _available, build, _busy, _changed, _check (+26 more)
 
 ### Community 140 - "localized_history_test.dart"
-Cohesion: 0.09
-Nodes (18): build, MessagesPageContainer, _delete, _deleteAll, _loaded, _markMessageAsRead, notificationsReducerBuilder, _parseNotifications (+10 more)
+Cohesion: 0.08
+Nodes (24): _contrast, date, _eight, _fill, first, _four, _grade, _inBanner (+16 more)
 
 ### Community 141 - "study_data.dart"
 Cohesion: 0.06
@@ -1019,27 +1017,27 @@ Nodes (33): actions, _actOnLegacyStudyChoice, _assignLegacyStudyData, build, cho
 
 ### Community 142 - "fake_web_view.dart"
 Cohesion: 0.04
-Nodes (39): build, cacheClears, canGoBack, clearCache, clearCookies, clearLocalStorage, controller, controllers (+31 more)
+Nodes (43): build, cacheClears, canGoBack, clearCache, clearCookies, clearLocalStorage, controller, controllers (+35 more)
 
 ### Community 143 - "reducer/dashboard.dart"
 Cohesion: 0.06
 Nodes (30): _attachmentReady, dashboardReducerBuilder, date, daysToDelete, _downloadAttachment, _homeworkAdded, _homeworkRemoved, isSeen (+22 more)
 
 ### Community 144 - "app_popup_button.dart"
-Cohesion: 0.10
-Nodes (19): AppPopupButton, AppPopupButtonEntry, _AppPopupButtonState, borderRadius, build, createState, enabled, entries (+11 more)
+Cohesion: 0.05
+Nodes (30): aOptions, _box, containsKey, _createKeyFile, delete, deleteAll, demo, DesktopSecureStorage (+22 more)
 
 ### Community 145 - "dashboard_app_header.dart"
 Cohesion: 0.06
 Nodes (31): build, buttonInset, child, contentInset, DashboardBackdrop, _discSize, fadedAt, floatingButtonInset (+23 more)
 
 ### Community 146 - "grades_page_new.dart"
-Cohesion: 0.06
-Nodes (27): GlassStateCard, _body, build, callbacks, changeSemester, chartHeight, floatingMaxWidth, GradesPageNew (+19 more)
+Cohesion: 0.05
+Nodes (32): build, CalendarViewSwitcher, exams, maxWidth, _reservedWidth, GlassStateCard, _body, build (+24 more)
 
 ### Community 147 - "messages_new_design_test.dart"
-Cohesion: 0.06
-Nodes (27): amoled, archived, _Calls, _entry, _header, main, _messages, _messagesState (+19 more)
+Cohesion: 0.04
+Nodes (43): Message, main, messagePayload, main, mockWrapper, main, finish, _long (+35 more)
 
 ### Community 148 - "android_widget_service.dart"
 Cohesion: 0.06
@@ -1050,68 +1048,68 @@ Cohesion: 0.06
 Nodes (32): _addNick, _complete, _editNick, EditSubjectsNicks, _EditSubjectsNicksState, forNewNick, nameFocusNode, nickController (+24 more)
 
 ### Community 150 - "List"
-Cohesion: 0.04
-Nodes (42): PreparationWidget, .body, build, child, _EmptyStatistics, GradesStatisticsContainer, icon, _SectionCard (+34 more)
+Cohesion: 0.03
+Nodes (64): All Android widgets, Home-screen preparation widgets, iOS signing and verification, PlanningWidgets, .body, PreparationWidget, .body, build (+56 more)
 
 ### Community 151 - "package:dr/theme/app_palette.dart"
 Cohesion: 0.03
-Nodes (56): build, _channelValue, _chartColor, color, colorGrades, createDomainAxisTags, date, dateTimeExtents (+48 more)
+Nodes (54): AppAccent, AppStatusColors, AccentPicker, _AccentSwatch, build, label, onSelected, onTap (+46 more)
 
 ### Community 152 - "package:dr/data.dart"
 Cohesion: 0.02
-Nodes (96): CalendarDay, Day, Homework, Message, main, populatedState, _dateOnly, _day (+88 more)
+Nodes (109): build, NetworkProtocolContainer, Absence, AbsenceGroup, CalendarDay, CalendarHour, Day, FutureAbsence (+101 more)
 
 ### Community 153 - "absences_new_design_test.dart"
-Cohesion: 0.04
-Nodes (40): AbsencesPageContainer, build, Absence, AbsenceGroup, FutureAbsence, GlassPage, main, mockWrapper (+32 more)
+Cohesion: 0.05
+Nodes (34): AbsencesPageContainer, build, GlassPage, main, amoled, ensureVisible, _group, _key (+26 more)
 
 ### Community 154 - "lib/course_materials.dart"
 Cohesion: 0.06
-Nodes (32): classId, className, contentVersion, courseContentId, CourseMaterialCourse, CourseMaterialSource, courseMaterialSourcesFromPayload, CourseMaterialTopic (+24 more)
+Nodes (30): classId, className, contentVersion, courseContentId, CourseMaterialSource, courseMaterialSourcesFromPayload, displayTitle, entries (+22 more)
 
 ### Community 155 - "exam_study_plan.dart"
 Cohesion: 0.06
-Nodes (32): completedPhaseIds, countdownLabel, date, daysUntil, decodeStudyPhases, durationDays, effort, encodeCompletedPhaseIds (+24 more)
+Nodes (33): completedPhaseIds, countdownLabel, date, daysUntil, decodeStudyPhases, durationDays, effort, encodeCompletedPhaseIds (+25 more)
 
 ### Community 156 - "school_countdown_overview.dart"
-Cohesion: 0.06
-Nodes (31): GradeDeadlineCountdown, HolidayCountdown, SchoolTimeline, DashboardCardDecorator, additionalCards, build, _cardShape, compactSecondary (+23 more)
+Cohesion: 0.04
+Nodes (53): AbsencesState, _AbsencesSummary, build, counterText, createState, DashboardCustomizeButton, DashboardCustomizeTile, DashboardOverview (+45 more)
 
 ### Community 157 - "export_page_test.dart"
-Cohesion: 0.11
-Nodes (15): ExportFile, ExportService, main, _Service, app, boundaryKey, create, fail (+7 more)
+Cohesion: 0.13
+Nodes (14): ExportFile, ExportService, _Service, app, boundaryKey, create, fail, main (+6 more)
 
 ### Community 158 - "dashboard_notifications.dart"
 Cohesion: 0.13
 Nodes (14): build, _controller, createState, _curve, DashboardNotificationsSection, _DashboardNotificationsSectionState, dispose, initState (+6 more)
 
 ### Community 159 - "settings_page_new.dart"
-Cohesion: 0.05
-Nodes (33): build, child, children, color, count, description, icon, key (+25 more)
+Cohesion: 0.06
+Nodes (30): build, child, children, color, count, description, icon, key (+22 more)
 
 ### Community 160 - "course_materials_page_new.dart"
-Cohesion: 0.05
-Nodes (36): CourseMaterialEntry, AppAccent, AppStatusColors, AccentPicker, _AccentSwatch, build, label, onSelected (+28 more)
+Cohesion: 0.07
+Nodes (28): CourseMaterialCourse, CourseMaterialEntry, CourseMaterialTopic, _body, build, count, _Course, _courseGap (+20 more)
 
-### Community 161 - "String?"
-Cohesion: 0.10
-Nodes (17): build, child, formatTimeAgo, lastFetched, LastFetchedOverlay, message, noInternet, RawLastFetchedOverlay (+9 more)
+### Community 161 - "study_data_isolation_test.dart"
+Cohesion: 0.05
+Nodes (35): dir, _key, main, base, directory, _failure, _fileName, main (+27 more)
 
 ### Community 162 - "school_config_parser.dart"
 Cohesion: 0.07
 Nodes (26): afterImgId, end, _isLoginRedirectPage, isSchoolLoginPage, marker, matches, parse, parseSchoolConfig (+18 more)
 
 ### Community 163 - "server_poll_page_test.dart"
-Cohesion: 0.07
-Nodes (24): _choose, ensureVisible, _Fixture, json, main, _optionA, _optionB, page (+16 more)
+Cohesion: 0.04
+Nodes (38): _close, done, _drive, _id, main, _pumpDetail, pumpWidget, repository (+30 more)
 
 ### Community 164 - "account_downloads_test.dart"
-Cohesion: 0.03
-Nodes (71): SchoolNotificationKeychain, MemorySecureStorage, Wrapper, base, client, _entry, fileOf, folderOf (+63 more)
+Cohesion: 0.04
+Nodes (50): Wrapper, base, client, _entry, fileOf, folderOf, isRetired, main (+42 more)
 
-### Community 165 - "return"
-Cohesion: 0.03
-Nodes (55): accurate, between, isGradeInRange, less, matchesWholeInput, more, null, tryParseFormattedGrade (+47 more)
+### Community 165 - "small_pages_new_design_test.dart"
+Cohesion: 0.06
+Nodes (23): GlassRimBorder, _backdropLayers, _layerOf, layers, _longList, main, render, _today (+15 more)
 
 ### Community 166 - "save_recovery_test.dart"
 Cohesion: 0.06
@@ -1134,12 +1132,16 @@ Cohesion: 0.12
 Nodes (16): ClassRegisterCacheService, ClassRegisterPayloadSnapshot, encode, fetchedAt, fingerprint, fingerprintForPayload, fromPayload, load (+8 more)
 
 ### Community 171 - "reminder_sync.dart"
-Cohesion: 0.08
-Nodes (24): assessments, attach, debounce, dispose, _hadSession, _inputs, isOpenHomework, link (+16 more)
+Cohesion: 0.06
+Nodes (29): CalendarLoadEvent, logCalendarLoad, verbose, assessments, attach, debounce, dispose, _hadSession (+21 more)
 
 ### Community 172 - "teachino_parsing.dart"
+Cohesion: 0.08
+Nodes (24): clientId, code, decoded, _decodeHtmlAttribute, findTeachinoLaunchUrl, isTeachinoUri, _launchLinkPattern, null (+16 more)
+
+### Community 173 - "FakeWebViewPlatform"
 Cohesion: 0.06
-Nodes (29): CalendarLoadEvent, logCalendarLoad, verbose, runtimeTrace, _runtimeTraceClock, clientId, code, decoded (+21 more)
+Nodes (27): FakeWebViewPlatform, _browseToCourse, call, calls, _clears, _coursePage, _coursesPage, error (+19 more)
 
 ### Community 174 - "calendar_week_container.dart"
 Cohesion: 0.11
@@ -1150,20 +1152,20 @@ Cohesion: 0.08
 Nodes (20): ReminderNotificationService, assessmentMinute, assessments, build, createState, days, enabled, exams (+12 more)
 
 ### Community 176 - "Built"
-Cohesion: 0.04
-Nodes (51): addReminder, AddReminderPayload, attachmentReady, data, date, DaysLoadedPayload, deduplicateEntries, deleteHomework (+43 more)
+Cohesion: 0.03
+Nodes (69): addReminder, AddReminderPayload, attachmentReady, data, date, DaysLoadedPayload, deduplicateEntries, deleteHomework (+61 more)
 
 ### Community 177 - "int?"
-Cohesion: 0.06
-Nodes (27): build, iconSize, NotificationIconContainer, style, build, child, enabled, hideWhenEmpty (+19 more)
+Cohesion: 0.14
+Nodes (12): close, fakeClientId, fakeCode, fakeLaunchUrl, fakeOAuthCodeBody, fakeRegisterLoginLocation, fakeSignInUrl, fakeTenant (+4 more)
 
 ### Community 178 - "grades_page_container.dart"
-Cohesion: 0.05
-Nodes (29): build, ChartLegendEntryContainer, ChartLegendEntryVM, config, from, name, subjectName, allSubjectsAverage (+21 more)
+Cohesion: 0.07
+Nodes (22): changeEmail, ChangeEmailPayload, email, load, loaded, pass, pickAndUploadProfilePicture, ProfileActions (+14 more)
 
 ### Community 179 - "reminder_notifications_test.dart"
-Cohesion: 0.08
-Nodes (20): cancel, cancelled, create, _daily, date, initialize, main, mode (+12 more)
+Cohesion: 0.07
+Nodes (23): DBusPortalNotifications, PortalNotifications, cancel, cancelled, create, _daily, date, initialize (+15 more)
 
 ### Community 180 - "startup_timeline.dart"
 Cohesion: 0.08
@@ -1174,12 +1176,12 @@ Cohesion: 0.08
 Nodes (18): anchor, barrierColor, barrierDismissible, barrierLabel, buildPage, getConstraintsForChild, getPositionForChild, _GlassMenuRoute (+10 more)
 
 ### Community 182 - "school_notification_background.dart"
-Cohesion: 0.05
-Nodes (33): _android, background, cancel, feed, fetch, fetchAll, future, initialize (+25 more)
+Cohesion: 0.04
+Nodes (40): _android, background, cancel, feed, fetch, fetchAll, future, initialize (+32 more)
 
 ### Community 183 - "school_proxy.dart"
-Cohesion: 0.07
-Nodes (25): _clearClient, clearProxyCookies, _fromCloudflareInstead, isProxiedSchoolHost, isProxyQuotaResponse, newProxySlot, onError, onRequest (+17 more)
+Cohesion: 0.06
+Nodes (29): bytes, hex, randomUuidV4, source, _clearClient, clearProxyCookies, _fromCloudflareInstead, isProxiedSchoolHost (+21 more)
 
 ### Community 184 - "middleware/messages.dart"
 Cohesion: 0.08
@@ -1194,44 +1196,48 @@ Cohesion: 0.06
 Nodes (30): _closingBrackets, end, _foreignScheme, hashCode, hasScheme, _launch, launchCheckedUri, launchExternalLink (+22 more)
 
 ### Community 187 - "portal_notifications.dart"
-Cohesion: 0.12
-Nodes (13): _client, DBusPortalNotifications, _defaultAction, initialize, _interface, _payloads, _portal, _portalId (+5 more)
+Cohesion: 0.13
+Nodes (13): archive, bytes, create, _csvFiles, ExportSaveDialog, extension, l10n, name (+5 more)
 
 ### Community 188 - "server_notification_store.dart"
 Cohesion: 0.08
 Nodes (24): alertedAttentionRevision, baselined, collectionIds, copyWith, decode, dismissed, encode, etag (+16 more)
 
 ### Community 189 - "future_absence_dialog_test.dart"
-Cohesion: 0.12
-Nodes (14): chooseEndHour, _day, dropdown, _friday, main, _monday, _nextMonday, openDialog (+6 more)
+Cohesion: 0.14
+Nodes (8): HomePageContentViewModel, account, build, DrawerCallback, HomePageContent, vm, main, main
 
 ### Community 190 - "school_notification_icon_test.dart"
-Cohesion: 0.13
-Nodes (11): brightness, container, _contrast, first, _grade, _inIcon, main, _pumpIcon (+3 more)
+Cohesion: 0.07
+Nodes (26): _, background, build, colorGrades, _contrast, first, foreground, formatSchoolNotificationTime (+18 more)
 
 ### Community 191 - "persistence.dart"
 Cohesion: 0.06
 Nodes (30): _deleteData, deleting, encode, escapeKey, getStorageKey, _lastUnreadableRetry, _persistWriter, _readFromStorage (+22 more)
 
-### Community 192 - "package:flutter/material.dart"
-Cohesion: 0.02
-Nodes (109): AbsencesState, ActiveAccountNameBuilder, activeAccountNameOf, build, login, build, CalendarCardContainer, CalendarCardViewModel (+101 more)
+### Community 192 - "package:flutter_built_redux/flutter_built_redux.dart"
+Cohesion: 0.04
+Nodes (38): ActiveAccountNameBuilder, activeAccountNameOf, build, login, build, CalendarCardContainer, CalendarCardViewModel, day (+30 more)
+
+### Community 193 - "study_data_legacy_actions_test.dart"
+Cohesion: 0.06
+Nodes (30): actions, build, createState, dispose, initState, _load, _reload, _summary (+22 more)
 
 ### Community 194 - "login_page.dart"
-Cohesion: 0.13
-Nodes (13): build, _collectionEquality, error, hashCode, LoginCallback, LoginPage, LoginPageViewModel, operator (+5 more)
+Cohesion: 0.10
+Nodes (15): build, _collectionEquality, error, hashCode, LoginCallback, LoginPage, LoginPageViewModel, operator (+7 more)
 
 ### Community 195 - "dashboard_events_container.dart"
 Cohesion: 0.10
 Nodes (17): build, colorGrades, _dashboard, DashboardEventsContainer, _EventSource, _grades, hashCode, homework (+9 more)
 
 ### Community 196 - "theme_controller.dart"
-Cohesion: 0.06
-Nodes (29): _accent, accentPreferenceKey, AppThemePreference, buildTheme, didChangePlatformBrightness, dispose, _extraAnimations, extraAnimationsPreferenceKey (+21 more)
+Cohesion: 0.07
+Nodes (26): _accent, accentPreferenceKey, AppThemePreference, buildTheme, didChangePlatformBrightness, dispose, _extraAnimations, extraAnimationsPreferenceKey (+18 more)
 
 ### Community 197 - "ui_test.dart"
-Cohesion: 0.05
-Nodes (29): main, _pollId, _webVote, main, a, app, b, build (+21 more)
+Cohesion: 0.04
+Nodes (40): build, iconSize, NotificationIconContainer, style, build, child, enabled, hideWhenEmpty (+32 more)
 
 ### Community 198 - "Release Tooling (iOS, Linux)"
 Cohesion: 0.06
@@ -1249,29 +1255,29 @@ Nodes (7): _classify, main, _registerBase, class, href, main, _registerBase
 Cohesion: 0.07
 Nodes (27): accountCacheKey, encode, fetchedAt, fingerprint, fingerprintForPagePayload, fromPayload, gradeDeadlineOverridesKey, gradeDeadlineOverridesNamespace (+19 more)
 
-### Community 202 - "reducer/login.dart"
-Cohesion: 0.15
-Nodes (11): _addAfterLoginCallback, _changePass, _clearAfterLoginCallbacks, _loggedIn, _loggingIn, _loginFailed, loginReducerBuilder, _logout (+3 more)
+### Community 202 - "reducer.dart"
+Cohesion: 0.12
+Nodes (6): appReducerBuilder, _config, _loggingIn, _mountState, _noInternet, _setUrl
 
 ### Community 203 - "fixed_links_test.dart"
 Cohesion: 0.09
 Nodes (19): browser, canLaunch, _contact, defaultHost, englishStore, _failed, _FakeLauncher, _feedbackForm (+11 more)
 
 ### Community 204 - "export_test.dart"
-Cohesion: 0.06
-Nodes (27): archive, bytes, create, _csvFiles, ExportSaveDialog, ExportTooLargeException, extension, l10n (+19 more)
+Cohesion: 0.08
+Nodes (16): ExportTooLargeException, input, main, record, _syntheticExport, day, de, exportFixture (+8 more)
 
 ### Community 205 - "announcement_poll_test.dart"
-Cohesion: 0.15
-Nodes (11): _close, done, _drive, _id, main, _pumpDetail, pumpWidget, repository (+3 more)
+Cohesion: 0.10
+Nodes (19): Semester, asOf, _averagesBySubject, change, compareGradeSemesters, current, currentAverage, currentSemester (+11 more)
 
 ### Community 206 - "package:dr/wrapper.dart"
-Cohesion: 0.03
-Nodes (55): _SchoolServer, _DelayedGrades, main, release, requested, requests, send, LoginAdapter (+47 more)
+Cohesion: 0.04
+Nodes (38): main, _isDay, _isVenetoClosure, _isWithin, main, _DelayedGrades, main, release (+30 more)
 
 ### Community 207 - "server_notification_service.dart"
-Cohesion: 0.03
-Nodes (56): NotificationFilter, ServerNotificationPoller, ServerNotificationRepository, _baseUri, _client, didChangeAppLifecycleState, dispose, enabled (+48 more)
+Cohesion: 0.04
+Nodes (41): ServerNotificationPoller, ServerNotificationRepository, _baseUri, _client, didChangeAppLifecycleState, dispose, enabled, _enabledByBuild (+33 more)
 
 ### Community 208 - "utils.cpp"
 Cohesion: 0.12
@@ -1286,24 +1292,24 @@ Cohesion: 0.10
 Nodes (19): appVersion, cacheKey, _configuredBaseUrl, configuredServerNotificationBaseUri, defaultServerNotificationBaseUrl, hashCode, language, normalizeServerNotificationVersion (+11 more)
 
 ### Community 211 - "profile_new_design_test.dart"
-Cohesion: 0.07
-Nodes (23): GlassCard, amoled, _Calls, changeEmail, _full, _key, languageCode, main (+15 more)
+Cohesion: 0.06
+Nodes (26): build, ProfileContainer, GlassCard, amoled, _Calls, changeEmail, _full, _key (+18 more)
 
-### Community 212 - "grades_semester_membership_test.dart"
+### Community 212 - "Map"
 Cohesion: 0.18
-Nodes (10): _byName, current, _detail, _load, null, requests, _SemesterServer, send (+2 more)
+Nodes (8): failReads, failWrites, forget, main, read, _v4, values, write
 
 ### Community 213 - "bool get"
-Cohesion: 0.06
-Nodes (27): AppSubjectTranslationController, _enabled, load, setEnabled, _subjectTranslationEnabledPreferenceKey, build, from, HomePage (+19 more)
+Cohesion: 0.04
+Nodes (45): AppSubjectTranslationController, _enabled, load, setEnabled, _subjectTranslationEnabledPreferenceKey, allSubjectsAverage, build, certificateAverage (+37 more)
 
 ### Community 214 - "DateTime"
 Cohesion: 0.22
 Nodes (8): add, MakeUtc, now, parse, stripTime, subtract, tryParse, UtcDateTime
 
 ### Community 215 - "local_data_inventory.dart"
-Cohesion: 0.10
-Nodes (19): AccountScope, category, dataDeletionActive, deletedBy, deleteForAccount, entries, gatedByNoDataSaving, id (+11 more)
+Cohesion: 0.05
+Nodes (31): AccountScope, category, dataDeletionActive, deletedBy, deleteForAccount, entries, gatedByNoDataSaving, id (+23 more)
 
 ### Community 216 - "app_clock.dart"
 Cohesion: 0.10
@@ -1322,60 +1328,60 @@ Cohesion: 0.07
 Nodes (29): NetworkProtocolItem, address, addressInfo, build, content, _contentLength, _contentPreview, _formatProtocolContent (+21 more)
 
 ### Community 220 - "messages_actions.dart"
-Cohesion: 0.04
-Nodes (53): AbsencesActions, addFutureAbsence, justifyAbsence, load, loaded, notLoaded, removeFutureAbsence, AppActions (+45 more)
+Cohesion: 0.05
+Nodes (42): AbsencesActions, addFutureAbsence, justifyAbsence, load, loaded, notLoaded, removeFutureAbsence, AppActions (+34 more)
 
 ### Community 221 - "school_notification_debug_page.dart"
 Cohesion: 0.09
 Nodes (20): AnimatedLinearProgressIndicator, _AnimatedLinearProgressIndicatorState, animation, _animationStatusChanged, build, createState, didUpdateWidget, dispose (+12 more)
 
 ### Community 222 - "server_poll_page.dart"
-Cohesion: 0.04
-Nodes (52): AppClock, BiometricAppLockController, ServerPoll, _api, _baseUri, _changed, dispose, _disposed (+44 more)
+Cohesion: 0.07
+Nodes (24): _api, _baseUri, _changed, dispose, _disposed, installationId, language, load (+16 more)
 
-### Community 223 - "DashboardCardLayout"
-Cohesion: 0.27
-Nodes (5): _FillOrScrollLayout, _FillOrScrollParentData, _RenderFillOrScroll, DashboardCardLayout, _DashboardCardParentData
+### Community 223 - "chart_zero_width_scale_test.dart"
+Cohesion: 0.25
+Nodes (3): first, last, main
 
 ### Community 224 - "homework_filter_container.dart"
 Cohesion: 0.12
 Nodes (11): allTypes, build, currentBlacklist, HomeworkBlacklistCallback, HomeworkFilterContainer, HomeworkFilterVM, onShowEmptyDaysChanged, showEmptyDays (+3 more)
 
 ### Community 225 - "VoidCallback"
-Cohesion: 0.05
-Nodes (35): body, build, header, onToggle, open, PinnedSection, build, color (+27 more)
+Cohesion: 0.11
+Nodes (16): actionIcon, actionLabel, build, ErrorPage, _goHome, messageKey, newDesignChosen, onAction (+8 more)
 
 ### Community 226 - "demo_entry.dart"
 Cohesion: 0.10
 Nodes (16): _active, containsKey, delete, deleteAll, DemoEntry, isDemoPath, path, read (+8 more)
 
 ### Community 227 - "grade_colors.dart"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (8): build, cancelled, colorized, GradeBadge, gradeColor, hundredths, style, text
 
 ### Community 228 - "auth_motion_test.dart"
-Cohesion: 0.20
-Nodes (6): buttonFill, entranceOpacities, field, host, main, sampleShake
+Cohesion: 0.08
+Nodes (21): AppClock, BiometricAppLockController, BiometricAppLockSetupException, LifecycleObserver, ServerPollController, ChangeNotifier, ServerNotificationService, AppThemeController (+13 more)
 
 ### Community 229 - "biometric_app_lock_overlay_test.dart"
 Cohesion: 0.12
 Nodes (14): _android, authentication, buttonNode, buttonPresses, channel, fieldNode, keysReceived, lock (+6 more)
 
 ### Community 230 - "dashboard_card_layout.dart"
-Cohesion: 0.14
-Nodes (11): createRenderObject, gap, hitTestChildren, paint, performLayout, preferredCardWidth, setupParentData, textScale (+3 more)
+Cohesion: 0.10
+Nodes (16): _FillOrScrollLayout, _FillOrScrollParentData, _RenderFillOrScroll, createRenderObject, DashboardCardLayout, _DashboardCardParentData, gap, hitTestChildren (+8 more)
 
 ### Community 231 - "_"
 Cohesion: 0.10
 Nodes (20): CalendarSelection, _, build, CalendarContainer, _calendarDays, CalendarViewModel, clockRevision, currentDays (+12 more)
 
 ### Community 232 - "grade_forecast.dart"
-Cohesion: 0.05
-Nodes (34): asOf, byDay, calculateGradeForecast, changePerMonth, current, currentAverage, currentTotal, distinctDates (+26 more)
+Cohesion: 0.08
+Nodes (23): asOf, byDay, calculateGradeForecast, changePerMonth, current, currentAverage, currentTotal, distinctDates (+15 more)
 
 ### Community 233 - "school_notification_grade.dart"
-Cohesion: 0.09
-Nodes (21): _clean, _dashes, decoded, grade, _gradeOf, hundredths, kind, known (+13 more)
+Cohesion: 0.08
+Nodes (22): _clean, _dashes, decoded, grade, _gradeOf, hundredths, kind, known (+14 more)
 
 ### Community 234 - "Project Engineering Guidelines"
 Cohesion: 0.12
@@ -1390,8 +1396,8 @@ Cohesion: 0.09
 Nodes (18): _actions, _activate, build, createState, _focused, fullLabel, GlassSegment, GlassSegmentedControl (+10 more)
 
 ### Community 237 - "welcome_dialog_test.dart"
-Cohesion: 0.20
-Nodes (8): dialog, launched, launches, links, main, _newProject, _oldProject, open
+Cohesion: 0.22
+Nodes (8): accurate, between, isGradeInRange, less, matchesWholeInput, more, null, tryParseFormattedGrade
 
 ### Community 238 - "flutter_icons"
 Cohesion: 0.33
@@ -1402,8 +1408,8 @@ Cohesion: 0.12
 Nodes (15): capture, currentAccountScope, _currentWrapper, ensureCurrent, generation, sendBytes, _sessionGeneration, StaleSessionException (+7 more)
 
 ### Community 240 - "Root-cause groups"
-Cohesion: 0.22
-Nodes (9): G1 – Crash reports lose their stack trace (C1, C2, C16, C17) – `confirmed`, G2 – Grade loads dereference `config` before the online sign-in loaded it (C3, C4, part of C1) – `confirmed`, G3 – Grade chart with a zero-width plot area (C5) – `confirmed (static)`, G4 – Chart drag that ends without an update (C6) – `confirmed (static)`, G5 – Calendar provider without an `isPrimary` column name (C7) – `confirmed (static)`, G6 – Already fixed, waiting for users to update (C8–C14) – `outdated / already fixed`, G7 – Not app crashes (C2, C15, C16) – `documented`, G8 – Too little data (C17, A1) – `needs more data` (+1 more)
+Cohesion: 0.12
+Nodes (10): characters, customSubjectNick, first, key, _letter, nick, subjectAbbreviation, subjectLetters (+2 more)
 
 ### Community 241 - "package:flutter/foundation.dart"
 Cohesion: 0.12
@@ -1414,15 +1420,15 @@ Cohesion: 0.17
 Nodes (11): classifyTeachinoNavigation, contains, dot, _fileExtensions, host, isTeachinoWebUri, last, _looksLikeFile (+3 more)
 
 ### Community 243 - "homework_filter.dart"
-Cohesion: 0.06
-Nodes (28): build, _commit, CommittedDeleteable, _CommittedDeleteableState, _controller, createState, _delete, _deletion (+20 more)
+Cohesion: 0.13
+Nodes (13): build, callback, createState, HomeworkBlacklistCallback, HomeworkFilter, _HomeworkFilterState, onShowEmptyDaysChanged, _openFilterSheet (+5 more)
 
 ### Community 244 - "middleware/certificate.dart"
 Cohesion: 0.40
 Nodes (4): _certificateMiddleware, _loadCertificate, _syncCertificateLanguageToApp, _runCoalescedLoad
 
 ### Community 245 - "linkified_text.dart"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (13): build, createState, didUpdateWidget, dispose, _disposeRecognizers, initState, LinkifiedText, _LinkifiedTextState (+5 more)
 
 ### Community 246 - "subject_entry.dart"
@@ -1437,13 +1443,17 @@ Nodes (21): deletedData, rememberCourseMaterialVersion, shouldPrefetchSubstitute
 Cohesion: 0.15
 Nodes (8): AutocompleteOptions, borderRadius, build, displayStringForOption, maxOptionsHeight, onSelected, options, width
 
+### Community 249 - ".updateWidgets"
+Cohesion: 0.23
+Nodes (3): DigitalesRegisterWidgetContract, GradesWidgetProvider, _ProtectedIntent
+
 ### Community 250 - "substitute_settings_page.dart"
 Cohesion: 0.10
 Nodes (21): allTeachers, _applySubstituteTeachersUpdate, _expandedSubstituteSubjects, lockedSubjects, _newSubjectRow, _removeTeacher, _showAddTeacherDialog, _showSubstituteSubjects (+13 more)
 
 ### Community 251 - "PlanningWidgets"
-Cohesion: 0.29
-Nodes (5): All Android widgets, Home-screen preparation widgets, iOS signing and verification, PlanningWidgets, .body
+Cohesion: 0.11
+Nodes (14): build, confirmed, confirmRemoveAccount, _confirmRemoveCurrentAccount, currentSelected, l10n, onDrawerExpansionChange, otherAccounts (+6 more)
 
 ### Community 252 - "ui/pass_reset.dart"
 Cohesion: 0.14
@@ -1454,12 +1464,12 @@ Cohesion: 0.10
 Nodes (19): _cacheScopeFor, _classRegisterCacheKey, _courseMaterialsCacheKey, currentLegacyGradeDeadlineOverridesKey, _homeworkSummaryCacheKey, loadCachedClassRegisterLessonPayload, loadCachedHomeworkSummaryHtmlPayload, loadClassRegisterLessonPayload (+11 more)
 
 ### Community 254 - "reducer/pass_reset.dart"
-Cohesion: 0.29
-Nodes (5): _failed, resetPassReducerBuilder, _showRequest, _showReset, _succeeded
+Cohesion: 0.13
+Nodes (11): asOf, average, averages, calculateGradeStatistics, GradeStatistics, ignored, name, subjectAverages (+3 more)
 
 ### Community 255 - "GradeDetail"
-Cohesion: 0.50
-Nodes (4): _BasicGrade, DetailEntry, GradeDetail, Observation
+Cohesion: 0.13
+Nodes (11): _BasicGrade, DetailEntry, GradeDetail, Observation, DateTimeSerializer, deserialize, serialize, serializers (+3 more)
 
 ### Community 256 - "Win32Window"
 Cohesion: 0.06
@@ -1468,10 +1478,6 @@ Nodes (24): FlutterWindow::OnCreate(), Win32Window::Destroy(), Win32Window::GetC
 ### Community 257 - "export_container.dart"
 Cohesion: 0.14
 Nodes (14): actions, build, createState, ExportContainer, failed, _HydratedExport, _HydratedExportState, initialCategory (+6 more)
-
-### Community 258 - "export_review_test.dart"
-Cohesion: 0.29
-Nodes (4): input, main, record, _syntheticExport
 
 ### Community 259 - "project_links.dart"
 Cohesion: 0.50
@@ -1506,12 +1512,12 @@ Cohesion: 0.12
 Nodes (15): DashboardConfiguration, DashboardItem, DashboardItemWidth, dashboardShowsWidgets, defaultDashboardItems, fromSpan, id, items (+7 more)
 
 ### Community 268 - "school_notification_engine_test.dart"
-Cohesion: 0.15
-Nodes (12): SchoolNotificationEngine, SchoolNotificationPreferences, account, baseline, delivered, disk, engine, event (+4 more)
+Cohesion: 0.10
+Nodes (16): SchoolNotificationEngine, SchoolNotificationPreferences, build, catalogs, _grade, main, account, baseline (+8 more)
 
 ### Community 269 - "_ServerNotificationDetailViewState"
-Cohesion: 0.67
-Nodes (3): _NewAppDetail, ServerNotificationDetailView, _ServerNotificationDetailViewState
+Cohesion: 0.25
+Nodes (6): BackgroundTasks, Flutter, registerSchoolNotificationChannel(), UIKit, UserNotifications, workmanager_apple
 
 ### Community 270 - "subject_colors_page.dart"
 Cohesion: 0.14
@@ -1529,37 +1535,37 @@ Nodes (11): _deletePass, keepPasswords, _passMiddleware, _savePass, _setSavePass
 Cohesion: 0.12
 Nodes (16): _buildControlsOnly, _buildHeader, _controls, _dashboardHeader, _favoriteFilter, favoriteSubjects, future, modern (+8 more)
 
-### Community 275 - "package:dr/utc_date_time.dart"
+### Community 275 - "package:dr/data.dart"
 Cohesion: 0.03
-Nodes (49): GradeAll, Subject, certificateReducerBuilder, _loaded, DateTimeSerializer, deserialize, serialize, serializers (+41 more)
+Nodes (61): build, MessagesPageContainer, GradeAll, countsTowardAverage, denominator, numerator, rounded, roundedGradeAverage (+53 more)
 
 ### Community 276 - "biometric_app_lock_overlay.dart"
 Cohesion: 0.13
 Nodes (15): AppLockSync, _AppLockSyncState, BiometricAppLockOverlay, _BiometricAppLockOverlayState, build, child, createState, didUpdateWidget (+7 more)
 
 ### Community 277 - "dart:async"
-Cohesion: 0.05
-Nodes (29): isAndroidPlatform, defaultHost, loggedIn, main, planningSnapshots, refreshWidgets, snapshots, writePlanningSnapshot (+21 more)
+Cohesion: 0.07
+Nodes (20): isAndroidPlatform, _client, _defaultAction, initialize, _interface, _payloads, _portal, _portalId (+12 more)
 
 ### Community 278 - "calendar_sync_page.dart"
 Cohesion: 0.29
 Nodes (6): calendarsFuture, calendarSyncCalendarId, calendarSyncEnabled, _CalendarSyncSettingsDetailPage, _newDesignBuild, build
 
 ### Community 279 - "_ServerNotificationCenterPageState"
-Cohesion: 0.67
-Nodes (3): _NewCenter, ServerNotificationCenterPage, _ServerNotificationCenterPageState
+Cohesion: 0.08
+Nodes (21): build, _commit, _controller, createState, _delete, _deletion, dispose, duration (+13 more)
 
 ### Community 280 - "exam_calendar_new_design_test.dart"
 Cohesion: 0.03
-Nodes (50): GlassRimBorder, all, amoled, _card, date, _day, _detailHeader, _exam (+42 more)
+Nodes (51): build, DashboardStudyPlanCard, _openStudyPlan, build, calendarView, ExamCalendarContainer, app, main (+43 more)
 
 ### Community 282 - "certificate_container.dart"
 Cohesion: 0.18
 Nodes (8): baseUrl, build, CertificateContainer, hashCode, html, lastFetched, noInternet, operator
 
 ### Community 283 - "export_csv.dart"
-Cohesion: 0.20
-Nodes (8): cell, createExportCsv, fieldValue, fromList, keys, lines, localizedField, value
+Cohesion: 0.13
+Nodes (10): cell, createExportCsv, fieldValue, fromList, keys, lines, localizedField, value (+2 more)
 
 ### Community 284 - "favorite_subjects_page.dart"
 Cohesion: 0.18
@@ -1573,29 +1579,37 @@ Nodes (14): average, category, change, estimate, grade, GradesFormat, _l10n, lon
 Cohesion: 0.20
 Nodes (9): Account opt-in (2026-10-25), Accounts, credentials and settings, Background execution, authentication and retries, Delivery semantics and navigation, Event identities, persistence and states, Foreground/background behavior, Limits and verification, Personal school notifications — Issue #82 (+1 more)
 
+### Community 289 - "package:dr/protocol_address.dart"
+Cohesion: 0.05
+Nodes (35): close, config, _configPage, _course, courses, currentUserId, fetch, id (+27 more)
+
 ### Community 290 - "Root-cause groups"
-Cohesion: 0.13
-Nodes (10): Final status, Findings, Fix plan (impact × effort), Issue #23 – Crash, load-time and memory triage, Load time, Load time and memory: before/after, Memory, Release mix (Android, 30 days, fatal + ANR) (+2 more)
+Cohesion: 0.11
+Nodes (18): Final status, Fix plan (impact × effort), G1 – Crash reports lose their stack trace (C1, C2, C16, C17) – `confirmed`, G2 – Grade loads dereference `config` before the online sign-in loaded it (C3, C4, part of C1) – `confirmed`, G3 – Grade chart with a zero-width plot area (C5) – `confirmed (static)`, G4 – Chart drag that ends without an update (C6) – `confirmed (static)`, G5 – Calendar provider without an `isPrimary` column name (C7) – `confirmed (static)`, G6 – Already fixed, waiting for users to update (C8–C14) – `outdated / already fixed` (+10 more)
 
 ### Community 291 - "FlutterWindow"
 Cohesion: 0.09
 Nodes (6): FlutterWindow::OnDestroy(), FlutterWindow, flutter_controller_, FlutterWindow::FlutterWindow(), project_, Win32Window::OnDestroy()
 
 ### Community 292 - "study_data_migration_test.dart"
-Cohesion: 0.04
-Nodes (48): AuthenticatedBytesUnavailable, CourseMaterialsLoadException, ExportEmptyException, SchoolNotificationAuthenticationRequired, _StaleCursor, ServerNotificationSchemaException, StudyDataCorrupt, StudyDataUnreadable (+40 more)
+Cohesion: 0.05
+Nodes (34): abortAt, _account, attachments, contents, _count, createFiles, delete, expectNothingLost (+26 more)
 
 ### Community 294 - "reminder_link.dart"
 Cohesion: 0.20
 Nodes (9): hasScheme, host, _leadingScheme, normalizeReminderLink, _otherScheme, text, toString, uri (+1 more)
 
 ### Community 296 - "extras_page_new_design_test.dart"
-Cohesion: 0.04
-Nodes (50): amoled, fromExtras, _key, languageCode, _lesson, _lessons, main, newDesign (+42 more)
+Cohesion: 0.06
+Nodes (33): amoled, _entries, _entry, languageCode, main, page, _phone, pumpApp (+25 more)
 
 ### Community 297 - "server_notification_links.dart"
 Cohesion: 0.06
 Nodes (32): _alphabeticTld, every, ExternalNotificationLink, _hostLabel, InternalNotificationLink, labels, routeKey, ServerNotificationLink (+24 more)
+
+### Community 299 - "_AccountList"
+Cohesion: 0.12
+Nodes (14): found, nested, open, _openCenter, openServerNotificationLink, route, _select, serverNotificationDestinations (+6 more)
 
 ### Community 301 - "school_api_endpoints.dart"
 Cohesion: 0.40
@@ -1614,20 +1628,24 @@ Cohesion: 0.20
 Nodes (7): baseUrl, CertificateImageFactory, imageProviderFromFileUri, imageProviderFromNetwork, resolveCertificateImageUri, uri, _GlassCertificateFactory
 
 ### Community 310 - "package:dr/external_links.dart"
-Cohesion: 0.13
-Nodes (12): AboutAppDialog, build, _link, version, build, createState, dispose, _forkProject (+4 more)
+Cohesion: 0.29
+Nodes (4): AboutAppDialog, build, _link, version
+
+### Community 312 - "FakeNavigationDelegate"
+Cohesion: 0.16
+Nodes (13): DatabaseKeyring, _PluginKeyring, _EmptyKeyringSilentOnWrite, home, keyFile, main, previousPlatform, read (+5 more)
 
 ### Community 316 - "school_notification_settings.dart"
-Cohesion: 0.11
-Nodes (13): build, _busy, createState, demoMode, _diagnostic, didChangeAppLifecycleState, dispose, _failed (+5 more)
+Cohesion: 0.10
+Nodes (15): build, _busy, createState, demoMode, _diagnostic, didChangeAppLifecycleState, dispose, _failed (+7 more)
 
 ### Community 317 - "MainFlutterWindow.swift"
 Cohesion: 0.15
 Nodes (6): Cocoa, FirebaseAnalytics, FlutterMacOS, AppDelegate, MainFlutterWindow, resetPrivacySDKDefaults()
 
 ### Community 319 - "wrapper_retire_test.dart"
-Cohesion: 0.06
-Nodes (24): authentication, channel, main, messenger, observer, promptCount, refreshCount, _lessonPayload (+16 more)
+Cohesion: 0.05
+Nodes (33): build, RequestPassResetContainer, _addAfterLoginCallback, _changePass, _clearAfterLoginCallbacks, _loggedIn, _loggingIn, _loginFailed (+25 more)
 
 ### Community 324 - "1. Long version"
 Cohesion: 0.25
@@ -1638,12 +1656,16 @@ Cohesion: 0.05
 Nodes (47): if, name, runs-on, steps, name, runs-on, steps, timeout-minutes (+39 more)
 
 ### Community 331 - "study_data_migration.dart"
-Cohesion: 0.04
-Nodes (48): ServerPollOption, ServerNotification, ServerNotificationPage, ServerNotificationType, ServerNotificationPollPolicy, assign, _copyIntoAccount, _deleteQuietly (+40 more)
+Cohesion: 0.06
+Nodes (31): assign, _copyIntoAccount, _deleteQuietly, discard, ensureQuarantined, _equalEntries, exams, files (+23 more)
 
 ### Community 332 - "AppLocalizations"
 Cohesion: 0.32
 Nodes (6): AppLocalizations, _AppLocalizationsDelegate, of, build, BuildFailurePlaceholder, installBuildFailurePlaceholder
+
+### Community 333 - "dashboard_customize_dialog.dart"
+Cohesion: 0.18
+Nodes (10): build, createState, DashboardCustomizeDialog, _DashboardCustomizeDialogState, _failed, initState, items, _save (+2 more)
 
 ### Community 335 - "controlled_text_builder.dart"
 Cohesion: 0.25
@@ -1657,21 +1679,21 @@ Nodes (10): _currentLocalDataAccount, localDataInventory, _pageCacheEntry, remov
 Cohesion: 0.25
 Nodes (6): AppLanguageController, _appLanguagePreferenceKey, _language, load, setLanguage, AppLanguage
 
-### Community 347 - "message_plain_links_test.dart"
-Cohesion: 0.14
-Nodes (11): launched, main, _body, launched, launches, _links, main, show (+3 more)
+### Community 347 - "package:dr/external_links.dart"
+Cohesion: 0.07
+Nodes (25): build, createState, dispose, _forkProject, _originalProject, showWelcomeDialog, _entry, main (+17 more)
 
 ### Community 352 - "Package Dependencies"
 Cohesion: 0.05
 Nodes (39): dependencies, archive, badges, built_collection, built_value, collection, cookie_jar, crypto (+31 more)
 
 ### Community 355 - "VoidCallback?"
-Cohesion: 0.07
-Nodes (20): build, NewGradesPageContainer, NewGradesViewModel, _AverageRow, build, _buildAverageValue, changeSemester, createState (+12 more)
+Cohesion: 0.05
+Nodes (29): _AverageRow, build, _buildAverageValue, changeSemester, createState, icon, label, onChanged (+21 more)
 
 ### Community 358 - "star_rating_test.dart"
-Cohesion: 0.04
-Nodes (40): ParseException, _group, _lesson, main, _payload, store, _config, loggedIn (+32 more)
+Cohesion: 0.06
+Nodes (27): AuthenticatedBytesUnavailable, CourseMaterialsLoadException, ExportEmptyException, SchoolNotificationAuthenticationRequired, SchoolProxyUnavailable, _StaleCursor, ServerNotificationSchemaException, ClassRegisterLoadException (+19 more)
 
 ### Community 364 - "iOS Planning Widgets"
 Cohesion: 0.19
@@ -1679,19 +1701,19 @@ Nodes (13): Foundation, planningConfiguration(), PlanningRow, PlanningSection, P
 
 ### Community 379 - "package:dr/ui/glass_surface.dart"
 Cohesion: 0.05
-Nodes (32): build, CalendarViewSwitcher, exams, maxWidth, _reservedWidth, _, build, columns (+24 more)
+Nodes (32): _, build, columns, DashboardColumns, DashboardColumnsView, forWindow, listPadding, main (+24 more)
 
 ### Community 392 - "Flatpak Build Manifest"
 Cohesion: 0.07
 Nodes (28): env, aarch64, x86_64, append-path, arch, env, prepend-ld-library-path, command (+20 more)
 
 ### Community 393 - "export_font.dart"
-Cohesion: 0.22
-Nodes (4): buildFont, ExportTtfFont, prepare, _Utf16Cmap
+Cohesion: 0.15
+Nodes (5): buildFont, ExportTtfFont, prepare, _Utf16Cmap, main
 
 ### Community 394 - "package:dr/util.dart"
 Cohesion: 0.02
-Nodes (93): Pages, blockAt, blocked, _DelayedCalendar, failFirst, main, release, requestedWeeks (+85 more)
+Nodes (86): Pages, absences, absencesReducerBuilder, _applyLoaded, futureAbsences, _loaded, _parseAbsence, _parseAbsences (+78 more)
 
 ### Community 399 - "Flatpak App Manifest"
 Cohesion: 0.07
@@ -1705,29 +1727,29 @@ Nodes (12): bus_ready(), destroy_pending(), finish(), in_flatpak(), method_call(
 Cohesion: 0.09
 Nodes (13): register_file_open_portal(), main(), first_frame_cb(), my_application_activate(), my_application_class_init(), my_application_dispose(), my_application_init(), my_application_local_command_line() (+5 more)
 
-### Community 433 - "Android Widget Collection Views"
-Cohesion: 0.12
-Nodes (3): widgetGradeTextColor(), WidgetCollectionRemoteViewsFactory, WidgetCollectionRemoteViewsService
+### Community 420 - "server_poll_page.dart"
+Cohesion: 0.07
+Nodes (27): ServerPoll, action, build, _build, _confirm, _controller, createState, dispose (+19 more)
 
 ### Community 435 - "Built-in Kotlin migration — 2026-10-13"
 Cohesion: 0.25
 Nodes (7): Built-in Kotlin migration — 2026-10-13, Cause and fix, Files changed in this follow-up, References, Result, Verification, Versions
 
 ### Community 436 - "Launch Asset Generator"
-Cohesion: 0.09
-Nodes (22): LaunchLogoGeometry, buffer, bytes, canvas, file, _G, _hex, image (+14 more)
+Cohesion: 0.10
+Nodes (20): buffer, bytes, canvas, file, _hex, image, indent, main (+12 more)
 
 ### Community 443 - "Requirements matrix"
 Cohesion: 0.10
 Nodes (20): Analytics and privacy, API contract and configuration, Baseline, Checking on iOS and Linux, Deferred or dropped by decision, Edge cases from the audit brief, Final status (2026-11-13), Fixed or added during the audit (+12 more)
 
 ### Community 444 - "ios/Runner/AppDelegate.swift"
-Cohesion: 0.11
-Nodes (10): BackgroundTasks, Flutter, AppDelegate, registerSchoolNotificationChannel(), resetPrivacySDKDefaults(), SchoolNotificationPayload, writePlanningSnapshot(), UIKit (+2 more)
+Cohesion: 0.16
+Nodes (4): AppDelegate, resetPrivacySDKDefaults(), SchoolNotificationPayload, writePlanningSnapshot()
 
 ### Community 448 - "Android Widget Snapshot"
-Cohesion: 0.25
-Nodes (8): DigitalesRegisterWidgetSnapshot, DashboardItem, DashboardSection, GradeItem, GradesSection, TodayItem, TodaySection, DigitalesRegisterWidgetSnapshotStore
+Cohesion: 0.21
+Nodes (9): DigitalesRegisterWidgetSnapshot, DashboardItem, DashboardSection, GradeItem, GradesSection, TodayItem, TodaySection, DigitalesRegisterWidgetSnapshotStore (+1 more)
 
 ### Community 461 - "App announcements"
 Cohesion: 0.11
@@ -1801,10 +1823,6 @@ Nodes (9): GALLIUM_DRIVER, GDK_BACKEND, LIBGL_ALWAYS_SOFTWARE, position_preview(
 Cohesion: 0.09
 Nodes (20): Data contract and limits, Entry points and formats, Implementation map, Local revision after user review, Native data export — Issue #12, Privacy and platform handling, Verification, Verified on 2026-10-23 (Windows host) (+12 more)
 
-### Community 682 - ".updateWidgets"
-Cohesion: 0.23
-Nodes (3): DigitalesRegisterWidgetContract, TodayWidgetProvider, _ProtectedIntent
-
 ### Community 686 - "Login-Redesign – Issue #76"
 Cohesion: 0.25
 Nodes (7): Ausgangslage und Umsetzung, Bestandsaufnahme vor der Implementierung, Ergebnis und Designentscheidungen, Login-Redesign – Issue #76, Prüfgrenzen und optionale Weiterentwicklung, Technische Änderungen, Verifikation
@@ -1846,24 +1864,24 @@ Cohesion: 0.18
 Nodes (10): After the release, Android (Google Play), Before every release, iOS and iPadOS (App Store), Linux (Flathub, .deb, .tar.gz), macOS, Release checklist, Release notes (+2 more)
 
 ## Knowledge Gaps
-- **8839 isolated node(s):** `accentPreferenceKey`, `legacyContrastColorPreferenceKey`, `_themeBrightnessPreferenceKey`, `_followDeviceThemePreferenceKey`, `platformOverridePreferenceKey` (+8834 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 9864 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **88 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8835 isolated node(s):** `_phone`, `favoriteSubjects`, `size`, `newDesign`, `withMiddleware` (+8830 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 9860 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **80 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `StatelessWidget` connect `StatelessWidget` to `Settings Page Logic`, `Auth Layout & Tokens`, `shell_routing_test.dart`, `Login & Accounts UI`, `days.dart`, `page_header_consistency_test.dart`, `exam_calendar_page.dart`, `Design Tokens (Glass)`, `center_new_design_test.dart`, `Class Register Page`, `absences_page.dart`, `Calendar Week View`, `new_design_test.dart`, `Server Notification Center`, `grades_new_design_test.dart`, `Certificate Page`, `Glass Page Layout`, `Compact Day List`, `Grades Subject List`, `Absence Group Container`, `storage_read_failure_test.dart`, `server_notification_center_new.dart`, `package:dr/i18n/app_localizations.dart`, `settings_page.dart`, `day_items.dart`, `homework_summary_page.dart`, `server_notification_popup.dart`, `app_navigation.dart`, `main.dart`, `calendar_card.dart`, `ui/calendar.dart`, `sorted_grades_widget.dart`, `ui/messages.dart`, `messages_new.dart`, `calendar_actions.dart`, `profile_new.dart`, `dashboard_event_banner.dart`, `reducer/calendar.dart`, `glass_dialog.dart`, `package:dr/middleware/middleware.dart`, `grades_overview.dart`, `intro_tour.dart`, `calendar_detail.dart`, `course_materials_page.dart`, `dashboard_edit_mode.dart`, `absence_statistics.dart`, `what_if_marks.dart`, `absence.dart`, `export_page_new.dart`, `days_container.dart`, `grades_panels.dart`, `auth_redesign_test.dart`, `teachino_page.dart`, `localized_history_test.dart`, `study_data.dart`, `dashboard_app_header.dart`, `grades_page_new.dart`, `List`, `package:dr/theme/app_palette.dart`, `absences_new_design_test.dart`, `school_countdown_overview.dart`, `settings_page_new.dart`, `course_materials_page_new.dart`, `String?`, `ui/certificate.dart`, `calendar_week_container.dart`, `int?`, `grades_page_container.dart`, `package:flutter/material.dart`, `login_page.dart`, `dashboard_events_container.dart`, `large_title.dart`, `profile_new_design_test.dart`, `bool get`, `int get`, `ui/network_protocol.dart`, `server_poll_page.dart`, `homework_filter_container.dart`, `VoidCallback`, `grade_colors.dart`, `_`, `glass_segmented_control.dart`, `subject_entry.dart`, `autocomplete_options.dart`, `export_container.dart`, `launch_animation_test.dart`, `dashboard_header.dart`, `calendar_sync_page.dart`, `certificate_container.dart`, `extras_page_new_design_test.dart`, `package:dr/external_links.dart`, `AppLocalizations`, `VoidCallback?`, `package:dr/ui/glass_surface.dart`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
-- **What connects `accentPreferenceKey`, `legacyContrastColorPreferenceKey`, `_themeBrightnessPreferenceKey` to the rest of the system?**
-  _8839 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `_` connect `Domain Models (Absences, Homework)` to `App State Selectors`, `package:built_redux/built_redux.dart`, `center_new_design_test.dart`, `Homework & Grade Payloads`, `local_reminder_assessments.dart`, `package:dr/i18n/app_localizations.dart`, `calendar_actions.dart`, `return`, `app_selectors.dart`, `notification_feed.dart`, `reducer/messages.dart`, `messages_new_design_test.dart`, `package:dr/data.dart`, `reducer/grades.dart`, `Built`, `grades_page_container.dart`, `login_page.dart`, `bool get`, `int get`, `homework_filter_container.dart`, `reducer/pass_reset.dart`, `GradeDetail`, `package:dr/data.dart`, `_ReminderDayDialog`, `package:dr/util.dart`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+- **What connects `_phone`, `favoriteSubjects`, `size` to the rest of the system?**
+  _8835 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `middleware.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.017872566606869974 - nodes in this community are weakly interconnected._
-- **Why does `_` connect `Design Tokens (Glass)` to `Design Token Palette`, `State`, `new_design_test.dart`, `package:flutter/services.dart`, `package:dr/i18n/app_localizations.dart`, `calendar_actions.dart`, `glass_dialog.dart`, `CustomPainter`, `Map`, `animated_number.dart`, `dashboard_app_header.dart`, `List`, `package:dr/theme/app_palette.dart`, `dashboard_notifications.dart`, `package:flutter/material.dart`, `profile_picture.dart`, `profile_new_design_test.dart`, `int get`, `dashboard_card_layout.dart`, `@visibleForTesting`, `autocomplete_options.dart`, `exam_calendar_new_design_test.dart`, `study_data_migration.dart`, `package:dr/ui/glass_surface.dart`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **Why does `UtcDateTime` connect `DateTime` to `android_widget_snapshot.dart`, `Calendar Week View`, `Calendar Sync Service`, `Homework & Grade Payloads`, `package:dr/i18n/app_localizations.dart`, `util.dart`, `ui/calendar.dart`, `app_selectors.dart`, `calendar_detail.dart`, `dashboard_events.dart`, `notification_feed.dart`, `package:dr/theme/app_palette.dart`, `exam_study_plan.dart`, `reducer/grades.dart`, `calendar_week_container.dart`, `package:flutter_built_redux/flutter_built_redux.dart`, `int get`, `_`, `certificate_container.dart`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `Domain Models (Absences, Homework)` be split into smaller, more focused modules?**
   _Cohesion score 0.011904761904761904 - nodes in this community are weakly interconnected._
-- **Why does `_` connect `Domain Models (Absences, Homework)` to `App State Selectors`, `center_new_design_test.dart`, `Homework & Grade Payloads`, `local_reminder_assessments.dart`, `package:dr/i18n/app_localizations.dart`, `calendar_actions.dart`, `app_selectors.dart`, `reducer/calendar.dart`, `notification_feed.dart`, `reducer/messages.dart`, `package:dr/data.dart`, `absences_new_design_test.dart`, `return`, `reducer/grades.dart`, `Built`, `grades_page_container.dart`, `package:flutter/material.dart`, `login_page.dart`, `bool get`, `int get`, `homework_filter_container.dart`, `grade_forecast.dart`, `GradeDetail`, `package:dr/utc_date_time.dart`, `package:dr/util.dart`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `_` connect `Design Tokens (Glass)` to `Design Token Palette`, `State`, `new_design_test.dart`, `package:dr/i18n/app_localizations.dart`, `calendar_actions.dart`, `glass_dialog.dart`, `CustomPainter`, `poll_api.dart`, `animated_number.dart`, `dashboard_app_header.dart`, `grades_page_new.dart`, `List`, `package:dr/theme/app_palette.dart`, `dashboard_notifications.dart`, `small_pages_new_design_test.dart`, `school_proxy.dart`, `profile_picture.dart`, `profile_new_design_test.dart`, `int get`, `@visibleForTesting`, `autocomplete_options.dart`, `dart:async`, `exam_calendar_new_design_test.dart`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `Settings Page Logic` be split into smaller, more focused modules?**
-  _Cohesion score 0.015748031496062992 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.015873015873015872 - nodes in this community are weakly interconnected._

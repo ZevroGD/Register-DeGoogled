@@ -203,7 +203,6 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
   bool _seasonal = themeController.seasonalDecorations;
   bool _glass = themeController.liquidGlass;
   bool _extras = themeController.extraAnimations;
-  bool _fullGlass = themeController.fullGlass;
 
   /// The open category, by its title. None shows the list of categories.
   String? _category;
@@ -977,17 +976,6 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             unawaited(themeController.setLiquidGlass(value));
           },
         ),
-        if (_glass)
-          GlassSwitchTile(
-            key: const Key('settings-full-glass-tile'),
-            title: Text(l10n.text('settings.fullGlass.title')),
-            subtitle: Text(l10n.text('settings.fullGlass.subtitle')),
-            value: _fullGlass,
-            onChanged: (value) {
-              setState(() => _fullGlass = value);
-              unawaited(themeController.setFullGlass(value));
-            },
-          ),
         GlassSwitchTile(
           key: const Key('settings-animations-tile'),
           title: Text(l10n.text('settings.animations.title')),

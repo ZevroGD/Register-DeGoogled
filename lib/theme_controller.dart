@@ -16,9 +16,6 @@
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
 import 'package:dr/theme/app_palette.dart';
-import 'package:dr/ui/glass_dialog.dart';
-import 'package:dr/ui/glass_surface.dart';
-import 'package:dr/ui/liquid_glass.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,7 +30,6 @@ const platformOverridePreferenceKey = "platformOverride";
 const seasonalDecorationsPreferenceKey = "seasonalDecorations";
 const liquidGlassPreferenceKey = "liquidGlass";
 const extraAnimationsPreferenceKey = "extraAnimations";
-const fullGlassPreferenceKey = "fullLiquidGlass";
 
 enum AppThemePreference {
   light,
@@ -50,7 +46,6 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
   bool _seasonalDecorations = true;
   bool _liquidGlass = true;
   bool _extraAnimations = true;
-  bool _fullGlass = false;
 
   AppThemePreference get themePreference => _themePreference;
   AppAccent get accent => _accent;
@@ -64,9 +59,6 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Haptic ticks, rounded press highlights and large titles.
   bool get extraAnimations => _extraAnimations;
-
-  /// Whether buttons bend what is behind them too, for faster phones.
-  bool get fullGlass => _fullGlass;
 
   ThemeMode get themeMode {
     switch (_themePreference) {
@@ -100,7 +92,6 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
     _liquidGlass = prefs.getBool(liquidGlassPreferenceKey) ?? true;
     _extraAnimations = prefs.getBool(extraAnimationsPreferenceKey) ?? true;
-    _fullGlass = prefs.getBool(fullGlassPreferenceKey) ?? false;
 
     final followDevice = prefs.getBool(_followDeviceThemePreferenceKey) ?? true;
     if (followDevice) {
@@ -137,41 +128,7 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
       amoled: amoled,
       accent: _accent,
     );
-    // Buttons get the sheen and rim of glass. Painted, not the shader of the
-    // popups: that would cost a pass over the screen for every button.
-    final glassButton = _liquidGlass
-        ? ButtonStyle(
-            backgroundBuilder: (context, states, child) {
-              final content = child ?? const SizedBox.shrink();
-              if (_fullGlass && liquidGlassActive(context)) {
-                return LiquidGlass(
-                  radius: 999,
-                  lens: true,
-                  tint: scheme.onSurface.withValues(alpha: 0.08),
-                  child: content,
-                );
-              }
-              return DecoratedBox(
-                decoration: ShapeDecoration(
-                  color: scheme.onSurface.withValues(
-                    alpha: states.contains(WidgetState.disabled) ? 0.03 : 0.08,
-                  ),
-                  shape: const StadiumBorder(),
-                ),
-                child: GlassEdge(
-                  shape: const StadiumBorder(),
-                  child: content,
-                ),
-              );
-            },
-          )
-        : null;
     final baseTheme = ThemeData(
-      filledButtonTheme: FilledButtonThemeData(style: glassButton),
-      elevatedButtonTheme: ElevatedButtonThemeData(style: glassButton),
-      outlinedButtonTheme: OutlinedButtonThemeData(style: glassButton),
-      textButtonTheme: TextButtonThemeData(style: glassButton),
-      iconButtonTheme: IconButtonThemeData(style: glassButton),
       colorScheme: scheme,
       brightness: brightness,
       primaryColor: scheme.primary,
@@ -292,14 +249,6 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(extraAnimationsPreferenceKey, value);
-  }
-
-  Future<void> setFullGlass(bool value) async {
-    _fullGlass = value;
-    notifyListeners();
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(fullGlassPreferenceKey, value);
   }
 
   Future<void> setPlatformOverride(bool value) async {

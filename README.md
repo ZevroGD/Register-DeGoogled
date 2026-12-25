@@ -31,7 +31,6 @@ Alle Fächer sind mit deinen echten Noten schon geladen, zum Herumprobieren: Not
 - **Nur dein Schulserver:** die App spricht ausschließlich mit dem Server deiner Schule. Ankündigungen und Umfragen vom Server des Originalprojekts sind abgeschaltet.
 - **Liquid Glass:** Popups aus Glas, das den Hintergrund bricht, wo das Handy es unterstützt. In den Einstellungen abschaltbar.
 - **Glas-Schalter** (mit Liquid Glass): gleiten federnd, folgen dem Finger und werden beim Ziehen zur Linse.
-- **Glas-Knöpfe:** Knöpfe mit Glanz und Glasrand. „Volles Liquid Glass“ (für schnellere Handys, standardmäßig aus) lässt sie auch den Hintergrund brechen.
 - **Zusätzliche Animationen:** kurze Vibration beim Umschalten, abgerundete Markierungen und große Titel bei Noten und Einstellungen (Legacy-Design). Mit einem Schalter abschaltbar.
 - **Übersichtliche Einstellungen** (Legacy-Design): Kategorien statt einer langen Liste, die Suche klappt über die Lupe auf.
 - **Schnellerer Start:** eine kurze Überblendung statt der langen Startanimation.
