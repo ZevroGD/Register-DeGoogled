@@ -16,6 +16,7 @@
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
 import 'package:dr/theme/app_palette.dart';
+import 'package:dr/ui/glass_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -128,7 +129,30 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
       amoled: amoled,
       accent: _accent,
     );
+    // Buttons get the sheen and rim of glass. Painted, not the shader of the
+    // popups: that would cost a pass over the screen for every button.
+    final glassButton = _liquidGlass
+        ? ButtonStyle(
+            backgroundBuilder: (context, states, child) => DecoratedBox(
+              decoration: ShapeDecoration(
+                color: scheme.onSurface.withValues(
+                  alpha: states.contains(WidgetState.disabled) ? 0.03 : 0.08,
+                ),
+                shape: const StadiumBorder(),
+              ),
+              child: GlassEdge(
+                shape: const StadiumBorder(),
+                child: child ?? const SizedBox.shrink(),
+              ),
+            ),
+          )
+        : null;
     final baseTheme = ThemeData(
+      filledButtonTheme: FilledButtonThemeData(style: glassButton),
+      elevatedButtonTheme: ElevatedButtonThemeData(style: glassButton),
+      outlinedButtonTheme: OutlinedButtonThemeData(style: glassButton),
+      textButtonTheme: TextButtonThemeData(style: glassButton),
+      iconButtonTheme: IconButtonThemeData(style: glassButton),
       colorScheme: scheme,
       brightness: brightness,
       primaryColor: scheme.primary,
